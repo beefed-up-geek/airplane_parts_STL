@@ -1,33 +1,36 @@
 """Interactive viewer for scene.xml with the runtime logic the assets need.
 
-  - bolt threads (airplane_lib.Thread): screw coupling, load-dependent thread friction, stick-slip lock
+  - bolt holes (airplane_lib.Sockets): a loose bolt pushed into a hole is captured, threads in when turned clockwise
+    (screw coupling, load-dependent thread friction, stick-slip lock) and comes free again when unscrewed and pulled out
   - drill (drill_lib.DrillController): trigger switch (on at 60 % travel) -> spindle 1 rev/s, 0.08 N m ratcheting clutch
 
 Try it: double-click the yellow drill trigger and Ctrl + right-drag to press it: the chuck spins.
 Double-click the propeller and Ctrl + right-drag sideways to spin it.
 
-usage: python view.py [scene.xml]
+usage: python view.py [scene.xml] [--assembled]      (--assembled: start with the three bolts tightened)
 """
 import os, sys, time
 import mujoco, mujoco.viewer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from airplane_lib import Thread
+from airplane_lib import Sockets
 from drill_lib import DrillController
 
-path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "scene.xml")
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+path = args[0] if args else os.path.join(HERE, "scene.xml")
 m = mujoco.MjModel.from_xml_path(path)
 d = mujoco.MjData(m)
-threads = [Thread(m, d, b) for b in ("bolt_upper_wing", "bolt_lower_wing")]
+sockets = Sockets(m, d)
+if "--assembled" in sys.argv:
+    sockets.assemble(d, tight=True)
 prefix = "drill/" if m.njnt and any(m.joint(i).name.startswith("drill/") for i in range(m.njnt)) else ""
 drill = DrillController(m, prefix=prefix)
 
 with mujoco.viewer.launch_passive(m, d) as v:
     while v.is_running():
         t0 = time.time()
-        for th in threads:
-            th.update(d)
+        sockets.update(d)
         drill.apply(d)
         mujoco.mj_step(m, d)
         v.sync()

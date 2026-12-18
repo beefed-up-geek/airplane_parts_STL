@@ -1,86 +1,142 @@
 """Runtime helpers for the biplane MuJoCo asset.
 
-Thread:   switches a bolt's screw coupling (tendon L = slide - lead*hinge held at L0) on when the bolt reaches the first thread and is
-          turned in the tightening direction, and off again if it is unscrewed past that point.  While disengaged the
-          bolt slides freely along its axis but cannot pass the first thread (joint limit).
-Driver:   speed-controlled screwdriver/drill motor with a torque limit (slip clutch).
-hold():   moves a free body kinematically (used for "hands" during assembly and for the jig/shaker).
+The three bolts (bolt_1..3) are free bodies.  Each threaded hole has a hidden "socket": a light carrier body on a
+slide + hinge along the hole axis that carries the thread model (screw coupling, thread friction, flange/seat contact).
+
+Socket:   update(d) once per step before mj_step.
+          - empty hole: the carrier is parked; a free bolt that is pushed into the hole mouth (tip within
+            capture tolerance, roughly aligned) is captured: a weld ties it to the carrier, after which it can only slide
+            along and turn about the hole axis.
+          - the screw coupling (slide = lead * hinge) switches on when the bolt reaches the first thread and is turned in
+            the tightening direction, and off again when it is unscrewed past that point.
+          - pulled out past the release distance, the bolt is let go and is a free body again.
+Sockets:  all sockets of the model + the bolt collision bookkeeping (bolts ghost through the part hulls only inside a
+          hole's entry funnel / while captured).
+Hand:     mocap weld "hold_<body>" for scripted grasps of the parts and bolts.
 """
 import numpy as np, mujoco, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INFO = json.load(open(os.path.join(HERE, "airplane_threads.json")))
 LEAD = INFO["screw_lead_m_per_rad"]
+TIP = INFO["bolt_length_below_flange_m"]
+CAP = INFO["capture"]
+EQ = mujoco.mjtConstraint.mjCNSTR_EQUALITY
 
 
-class Thread:
-    def __init__(self, m, d, bolt, prefix=""):
-        self.m, self.bolt = m, bolt
-        self.js = m.joint(f"{prefix}{bolt}_slide").id
-        self.jh = m.joint(f"{prefix}{bolt}_hinge").id
+def _quat(R):
+    q = np.zeros(4); mujoco.mju_mat2Quat(q, np.asarray(R).ravel()); return q
+
+
+class Socket:
+    def __init__(self, m, d, name, bolts, prefix=""):
+        self.m, self.name, self.prefix = m, name, prefix
+        info = INFO["sockets"][name]
+        self.bid = m.body(prefix + name).id
+        self.pid = m.body_parentid[self.bid]
+        self.js = m.joint(f"{prefix}{name}_slide").id
+        self.jh = m.joint(f"{prefix}{name}_hinge").id
         self.qs, self.qh = m.jnt_qposadr[self.js], m.jnt_qposadr[self.jh]
-        self.vh = m.jnt_dofadr[self.jh]
-        self.eq = m.equality(f"{prefix}{bolt}_thread").id
-        self.s_eng = INFO["bolts"][bolt]["s_engage_m"]
-        self.range0 = m.jnt_range[self.js].copy()
-        self.engaged = bool(d.eq_active[self.eq])
-        self.f0 = float(m.dof_frictionloss[self.vh])                       # no-load thread friction (N m)
-        self.mu_r = INFO["bolts"][bolt].get("thread_friction_per_axial_load_m", 0.0)
-        self.axial = 0.0                                                   # thread axial load (N), from the coupling force
-        self.stick_eq = m.equality(f"{prefix}{bolt}_stick").id
-        self.stuck = False
-        self.static_ratio = 1.2        # static / kinetic thread friction
-        self.w_stick = 0.03            # rad/s: re-stick below this hinge speed
+        self.vs, self.vh = m.jnt_dofadr[self.js], m.jnt_dofadr[self.jh]
+        self.eq = m.equality(f"{prefix}{name}_thread").id
+        self.stick_eq = m.equality(f"{prefix}{name}_stick").id
+        self.park_eq = m.equality(f"{prefix}{name}_park").id
+        self.grip_eq = m.equality(f"{prefix}{name}_grip").id
+        self.L0 = float(m.tendon_length0[m.tendon(f"{prefix}{name}_helix").id])   # tendon equality is relative to qpos0
+        self.geoms = {k: m.geom(f"{prefix}{name}_{k}").id for k in ("flange", "shank")}
+        self.s_eng, self.s_cap, self.s_rel, self.s_park = (info[k] for k in ("s_engage_m", "s_capture_m", "s_release_m", "s_park_m"))
+        self.range0 = np.array([-0.0005, m.jnt_range[self.js][1]])
+        self.f0 = info["thread_friction_Nm"]                               # no-load thread friction (N m)
+        self.mu_r = info.get("thread_friction_per_axial_load_m", 0.0)
+        # seated frame (slide 0, hinge 0) in the parent body frame
+        self.R0 = np.zeros(9); mujoco.mju_quat2Mat(self.R0, m.body_quat[self.bid]); self.R0 = self.R0.reshape(3, 3)
+        self.p0 = m.body_pos[self.bid] - self.R0[:, 2] * m.qpos0[self.qs]
+        self.bolts = bolts                # {name: body id}, shared
+        self.bolt = None                  # captured bolt name
+        self.engaged = False; self.stuck = False; self.axial = 0.0
+        self.static_ratio = 1.2           # static / kinetic thread friction
+        self.w_stick = 0.03               # rad/s: re-stick below this hinge speed
+        self.cooldown = 0.0
+        self._park(d)
 
-    def set_state(self, d, s, theta=0.0, engaged=None):
-        """Place the bolt at slide s (m from seated, + = backed out) and hinge angle theta."""
+    # ---- frames
+    def frame(self, d):
+        """Seated frame in the world: origin on the bearing face, +z out of the hole (towards the bolt head)."""
+        Rp = d.xmat[self.pid].reshape(3, 3)
+        return d.xpos[self.pid] + Rp @ self.p0, Rp @ self.R0
+
+    def bolt_coords(self, d, bolt):
+        """(s, lateral offset of the tip, tilt deg, twist) of a bolt relative to this hole."""
+        o, R = self.frame(d); b = self.bolts[bolt]
+        Rb = R.T @ d.xmat[b].reshape(3, 3); pb = R.T @ (d.xpos[b] - o)
+        tip = pb - Rb[:, 2] * TIP
+        tilt = np.degrees(np.arccos(np.clip(Rb[2, 2], -1, 1)))
+        return pb[2], float(np.hypot(tip[0], tip[1])), float(tilt), float(np.arctan2(Rb[1, 0], Rb[0, 0])), float(np.hypot(pb[0], pb[1]))
+
+    # ---- state changes
+    def _park(self, d):
+        m = self.m
+        d.eq_active[self.grip_eq] = 0; d.eq_active[self.eq] = 0; d.eq_active[self.stick_eq] = 0
+        d.eq_active[self.park_eq] = 1
+        d.qpos[self.qs] = self.s_park; d.qvel[self.vs] = 0.0; d.qvel[self.vh] = 0.0
+        m.jnt_range[self.js] = self.range0
+        m.dof_frictionloss[self.vh] = self.f0
+        self.bolt = None; self.engaged = False; self.stuck = False; self.axial = 0.0
+        self._solid(False)
+
+    def _solid(self, on):
+        """The carrier's flange / shank geoms have their real size only while a bolt is in the hole; an empty socket's
+        are shrunk to nothing so that parts pass through the parked carrier."""
+        m = self.m
+        for k, g in self.geoms.items():
+            r, h = INFO["socket_geom_size_m"][k] if on else (1e-5, 1e-5)
+            m.geom_size[g, :2] = r, h
+            m.geom_rbound[g] = float(np.hypot(r, h))
+            m.geom_aabb[g] = 0, 0, 0, r, r, h
+
+    def capture(self, d, bolt, s=None, theta=None, engaged=None):
+        """Tie a bolt to this hole.  With s/theta given the bolt is also placed there (s: m from seated)."""
+        m = self.m; b = self.bolts[bolt]
+        if s is None:
+            s, _, _, theta, _ = self.bolt_coords(d, bolt)
+            v = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, b, v, 0)
+            vp = np.zeros(6); mujoco.mj_objectVelocity(m, d, mujoco.mjtObj.mjOBJ_BODY, self.pid, vp, 0)
+            _, R = self.frame(d); z = R[:, 2]
+            r = d.xpos[b] - d.xpos[self.pid]
+            d.qvel[self.vs] = float(z @ (v[3:] - (vp[3:] + np.cross(vp[:3], r))))
+            d.qvel[self.vh] = float(z @ (v[:3] - vp[:3]))
+            place = False
+        else:
+            theta = 0.0 if theta is None else theta
+            d.qvel[self.vs] = 0.0; d.qvel[self.vh] = 0.0; place = True
         d.qpos[self.qs], d.qpos[self.qh] = s, theta
-        if getattr(self, "stuck", False):
-            self._stick(d, False)
+        d.eq_active[self.park_eq] = 0
+        m.eq_obj2id[self.grip_eq] = b
+        m.eq_data[self.grip_eq, :] = 0; m.eq_data[self.grip_eq, 6] = 1.0; m.eq_data[self.grip_eq, 10] = 1.0
+        d.eq_active[self.grip_eq] = 1
+        self.bolt = bolt; self._solid(True)
+        if place:
+            mujoco.mj_kinematics(m, d)
+            ja = m.body_jntadr[b]; qa, va = m.jnt_qposadr[ja], m.jnt_dofadr[ja]
+            d.qpos[qa:qa + 3] = d.xpos[self.bid]; d.qpos[qa + 3:qa + 7] = d.xquat[self.bid]; d.qvel[va:va + 6] = 0
         if engaged is None:
             engaged = s <= self.s_eng + 1e-6
-        self._engage(d, engaged, theta, s)
+        self._engage(d, engaged)
 
-    def _engage(self, d, on, theta=None, s=None):
+    def release(self, d):
+        self._park(d); self.cooldown = 0.3
+
+    def _engage(self, d, on):
         m = self.m
         if on:
-            theta = d.qpos[self.qh] if theta is None else theta
-            s = d.qpos[self.qs] if s is None else s
-            m.eq_data[self.eq, 0] = s - LEAD * theta          # helix tendon length to hold (L = slide - lead*hinge)
+            m.eq_data[self.eq, 0] = d.qpos[self.qs] - LEAD * d.qpos[self.qh] - self.L0   # helix tendon length to hold
             m.jnt_range[self.js] = self.range0
         else:
-            m.jnt_range[self.js] = [self.s_eng, self.range0[1]]  # rests on the first thread
+            m.jnt_range[self.js] = [self.s_eng, self.range0[1]]                # rests on the first thread
+            if self.stuck:
+                self._stick(d, False)
         d.eq_active[self.eq] = 1 if on else 0
         self.engaged = on
-        if not on and getattr(self, "stuck", False):
-            self._stick(d, False)
-
-    def update(self, d):
-        """Call once per step (before mj_step): engagement logic + load-dependent thread friction."""
-        s, w = d.qpos[self.qs], d.qvel[self.vh]
-        if self.engaged and d.nefc:
-            n = d.nefc
-            sel = (d.efc_type[:n] == mujoco.mjtConstraint.mjCNSTR_EQUALITY) & (d.efc_id[:n] == self.eq)
-            self.axial = float(np.abs(d.efc_force[:n][sel]).sum()) if sel.any() else 0.0
-        else:
-            self.axial = 0.0
-        tau_k = self.f0 + self.mu_r * self.axial                           # kinetic thread friction
-        self.m.dof_frictionloss[self.vh] = tau_k
-        # stick-slip: lock the thread while it is at rest; break away when the lock torque exceeds static friction
-        if self.stuck:
-            n = d.nefc
-            sel = (d.efc_type[:n] == mujoco.mjtConstraint.mjCNSTR_EQUALITY) & (d.efc_id[:n] == self.stick_eq)
-            tau_lock = float(np.abs(d.efc_force[:n][sel]).sum()) if sel.any() else 0.0
-            if tau_lock > self.static_ratio * tau_k or not self.engaged:
-                self._stick(d, False)
-        elif self.engaged and abs(w) < self.w_stick:
-            self._stick(d, True)
-        if not self.engaged:
-            if s <= self.s_eng + 2e-4 and w < -0.05:           # sitting on the thread and turned clockwise
-                self._engage(d, True)
-        else:
-            if s > self.s_eng + 3e-4:                          # unscrewed past the first thread
-                self._engage(d, False)
 
     def _stick(self, d, on):
         if on:
@@ -88,47 +144,104 @@ class Thread:
         d.eq_active[self.stick_eq] = 1 if on else 0
         self.stuck = on
 
+    def _eq_force(self, d, eq):
+        n = d.nefc
+        if not n: return 0.0
+        sel = (d.efc_type[:n] == EQ) & (d.efc_id[:n] == eq)
+        return float(np.abs(d.efc_force[:n][sel]).sum()) if sel.any() else 0.0
 
-class Driver:
-    """Speed-controlled driver with a ratcheting slip clutch, on a <velocity> actuator (integrated implicitly, so it is
-    stable even on the light bolt).
-      on=True : tau = clip(kv (w_ref - w), +-tau_lim).  While the output is stalled (seated bolt) the clutch ratchets:
-                tau_lim follows a sawtooth between (1-ratchet_depth) and 1 times tau_max, n_teeth times per motor turn,
-                which gives the "drr-drr" pulsing of a drill slip clutch.
-      on=False: actuator force range 0 (free).
-    rotor_inertia: reflected inertia of the driver's geared motor, added to the joint while engaged."""
-    def __init__(self, m, actuator, joint=None, tau_max=0.08, rotor_inertia=2.5e-4, n_teeth=6, ratchet_depth=0.35):
-        self.m = m
-        self.a = m.actuator(actuator).id
-        self.dof = m.jnt_dofadr[m.actuator_trnid[self.a, 0]]
-        self.arm0 = float(m.dof_armature[self.dof])
-        self.rotor = rotor_inertia
-        self.tau_max, self.n_teeth, self.depth = tau_max, n_teeth, ratchet_depth
-        self.w_ref = 0.0
-        self.on = False
-        self.motor_phase = 0.0      # rad, the motor side of the clutch (keeps turning while the clutch slips)
-        self.slipping = False
-
-    def apply(self, d, dt=None):
+    # ---- per step
+    def update(self, d, free_bolts=()):
         m = self.m
-        dt = m.opt.timestep if dt is None else dt
-        w = d.qvel[self.dof]
-        lim = 0.0
-        if self.on:
-            self.motor_phase += self.w_ref * dt
-            self.slipping = abs(w) < 0.25 * abs(self.w_ref) and abs(d.actuator_force[self.a]) > 0.9 * self.tau_max * (1 - self.depth)
-            lim = self.tau_max
-            if self.slipping:
-                saw = (abs(self.motor_phase) * self.n_teeth / (2 * np.pi)) % 1.0
-                lim = self.tau_max * (1.0 - self.depth * saw)
-        m.actuator_forcerange[self.a] = [-max(lim, 1e-9), max(lim, 1e-9)]
-        m.dof_armature[self.dof] = self.arm0 + (self.rotor if self.on else 0.0)
-        d.ctrl[self.a] = self.w_ref if self.on else 0.0
-        return d.actuator_force[self.a]
+        self.cooldown = max(0.0, self.cooldown - m.opt.timestep)
+        if self.bolt is None:
+            d.qpos[self.qh] = 0.0
+            if self.cooldown > 0: return
+            for bolt in free_bolts:
+                s, tip, tilt, _, _ = self.bolt_coords(d, bolt)
+                if self.s_eng - 0.001 < s < self.s_cap and tip < CAP["max_tip_offset_m"] and tilt < CAP["max_tilt_deg"]:
+                    self.capture(d, bolt); break
+            return
+        s, w = d.qpos[self.qs], d.qvel[self.vh]
+        self.axial = self._eq_force(d, self.eq) if self.engaged else 0.0
+        tau_k = self.f0 + self.mu_r * self.axial                           # kinetic thread friction
+        m.dof_frictionloss[self.vh] = tau_k
+        # stick-slip: lock the thread while it is at rest; break away when the lock torque exceeds static friction
+        if self.stuck:
+            if self._eq_force(d, self.stick_eq) > self.static_ratio * tau_k or not self.engaged:
+                self._stick(d, False)
+        elif self.engaged and abs(w) < self.w_stick:
+            self._stick(d, True)
+        if not self.engaged:
+            if s <= self.s_eng + 2e-4 and w < -0.05:           # sitting on the thread and turned clockwise
+                self._engage(d, True)
+            elif s > self.s_rel:                               # pulled out of the hole
+                self.release(d)
+        elif s > self.s_eng + 3e-4:                            # unscrewed past the first thread
+            self._engage(d, False)
+
+    @property
+    def turns(self):
+        return 0.0
+
+
+class Sockets:
+    """All sockets and bolts of one airplane.  Call update(d) once per step before mj_step."""
+    def __init__(self, m, d, prefix=""):
+        self.m = m
+        self.bolts = {b: m.body(prefix + b).id for b in INFO["bolts"]}
+        self.sockets = {s: Socket(m, d, s, self.bolts, prefix) for s in INFO["sockets"]}
+        self.cgeoms = {b: [m.geom(f"{prefix}{b}_c_{k}").id for k in ("head", "flange", "shank")] for b in self.bolts}
+
+    def __getitem__(self, k): return self.sockets[k]
+    def __iter__(self): return iter(self.sockets.values())
+
+    def where(self, bolt):
+        for s in self.sockets.values():
+            if s.bolt == bolt: return s
+        return None
+
+    def update(self, d):
+        held = {s.bolt for s in self.sockets.values() if s.bolt}
+        free = [b for b in self.bolts if b not in held]
+        for s in self.sockets.values():
+            s.update(d, free)
+            if s.bolt in free: free.remove(s.bolt)
+        # bolt collisions with the part hulls: off while captured; shank + flange off inside a hole's entry funnel
+        for b, (gh, gf, gs) in self.cgeoms.items():
+            st = 2
+            if self.where(b) is not None: st = 0
+            else:
+                for s in self.sockets.values():
+                    if s.bolt is not None: continue
+                    sb, tip, tilt, _, lat = s.bolt_coords(d, b)
+                    if (s.s_eng - 0.002 < sb < TIP + CAP["funnel_height_m"] and tip < CAP["funnel_radius_m"] and tilt < 30.0) or \
+                       (sb < TIP and lat < CAP["funnel_radius_m"] and tilt < 30.0 and sb > s.s_eng - 0.002):
+                        st = 1; break
+            self.m.geom_conaffinity[gh] = 0 if st == 0 else 1
+            self.m.geom_conaffinity[gf] = 1 if st == 2 else 0
+            self.m.geom_conaffinity[gs] = 1 if st == 2 else 0
+
+    def assemble(self, d, tight=True):
+        """Put the parts and bolts into the assembled pose (fuselage stays where it is): bolt_1 -> upper wing,
+        bolt_2 -> top rear, bolt_3 -> lower wing.  tight=True: seated; False: resting on the first thread."""
+        m = self.m; f = m.body("fuselage").id
+        mujoco.mj_kinematics(m, d)
+        Rf, pf = d.xmat[f].reshape(3, 3).copy(), d.xpos[f].copy()
+        for u, (p, q) in INFO["assembled_pose_in_fuselage_frame"].items():
+            R = np.zeros(9); mujoco.mju_quat2Mat(R, np.array(q)); R = Rf @ R.reshape(3, 3)
+            hold(m, d, u, pf + Rf @ np.array(p), _quat(R))
+        mujoco.mj_kinematics(m, d)
+        for bolt, s in zip(INFO["bolts"], ("socket_upper_wing", "socket_top_rear", "socket_lower_wing")):
+            so = self.sockets[s]
+            if so.bolt: so.release(d)
+            so.cooldown = 0.0
+            so.capture(d, bolt, s=0.0 if tight else so.s_eng, theta=0.0, engaged=tight)
+        mujoco.mj_forward(m, d)
 
 
 class Hand:
-    """Mocap weld 'hold_<part>': grab() snaps the mocap to the part's current pose and activates the weld;
+    """Mocap weld 'hold_<body>': grab() snaps the mocap to the body's current pose and activates the weld;
     move() sets the mocap target pose; release() deactivates it."""
     def __init__(self, m, part, prefix=""):
         self.m, self.part = m, part
@@ -147,10 +260,6 @@ class Hand:
     def release(self, d):
         d.eq_active[self.eq] = 0
 
-    @property
-    def held(self):
-        return None
-
 
 def free_adr(m, body):
     j = m.body(body).jntadr[0]
@@ -161,7 +270,7 @@ def hold(m, d, body, pos, quat, vel=np.zeros(3), angvel=np.zeros(3)):
     """Kinematically set a free body's pose/velocity (world frame; angvel in world frame)."""
     qa, va = free_adr(m, body)
     d.qpos[qa:qa + 3], d.qpos[qa + 3:qa + 7] = pos, quat
-    R = np.zeros(9); mujoco.mju_quat2Mat(R, quat); R = R.reshape(3, 3)
+    R = np.zeros(9); mujoco.mju_quat2Mat(R, np.asarray(quat, float)); R = R.reshape(3, 3)
     d.qvel[va:va + 3], d.qvel[va + 3:va + 6] = vel, R.T @ angvel   # free-joint angular velocity is in the body frame
 
 

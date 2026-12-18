@@ -1,15 +1,21 @@
-"""Airplane asset test: assemble the three units with the two bolts, flip and shake, spin the propeller, drop on a table.
+"""Airplane asset test: everything starts loose on a table; assemble with three bolts and the drill; flip, shake, drop.
 
-  1. fuselage (with propeller) held on a jig; the lower wing + landing gear unit comes up from below and the lower-wing
-     bolt is screwed in; the upper wing comes down and the upper-wing bolt (upper wing -> fuselage -> landing-gear post)
-     is screwed in.  Hands are mocap welds; the screwdriver is an ideal 1 rev/s driver with a 0.08 N m slip clutch.
-  2. all hands released, the jig flips the airplane (upside down, nose down, nose up, wing down) and shakes it
+  0. the fuselage (with propeller), the lower wing + landing gear unit, the upper wing and three bolts lie apart on the
+     table.  The fuselage is lifted: nothing else may move (the parts are not attached to each other).
+  1. assembly.  Hands are mocap welds (hold_<body>); bolts are tightened by the drill model (drill.xml): it is held on the
+     bolt head, its trigger is pressed, the motor turns the bit at 1 rev/s until the clutch ratchets.
+       - lower wing unit comes up under the fuselage; bolt_3 goes in from below (bottom centre hole)
+       - upper wing comes down; bolt_1 goes in from above (front top hole: upper wing -> fuselage -> landing-gear post);
+         the hand under the lower wing unit lets go just before this bolt's head touches down
+       - bolt_2 goes into the second top hole (behind the wing)
+  2. all hands released except the jig on the fuselage: flip (upside down, nose down, nose up, wing down) and shake
      (0.8 g and 2.2 g with 12-20 deg wobble).
-  3. propeller: spun up to ~5 rev/s by a torque pulse, then left to coast; it must turn freely and stay on its axis.
-  4. the jig lets go 3 cm above a table: the airplane lands on its wheels and tail and must stay in one piece.
+  3. propeller: spun up by a torque pulse, then left to coast.
+  4. the jig lets go 3 cm above the table.
 
-Pass: bolts back off < 5 deg and creep < 0.1 mm, parts stay within 2 mm / 2 deg of their assembled pose (and settle back
-within 1 mm), the propeller coasts > 1 s with its axis tilting < 1 deg, no MuJoCo warnings.
+Pass: parts separate before assembly; every bolt is captured, threads in and seats under the drill; bolts back off
+< 5 deg and creep < 0.1 mm; parts stay within 2 mm / 2 deg of their assembled pose (and settle back within 1 mm); the
+propeller coasts > 1 s with its axis tilting < 1 deg; no MuJoCo warnings.
 
 usage: python test_airplane.py [--video]     -> results/airplane.json (+ videos/airplane.mp4)
 """
@@ -20,11 +26,14 @@ from scipy.spatial.transform import Rotation as Rot, Slerp
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
-from airplane_lib import Thread, Driver, Hand, rel_pose
+from airplane_lib import Sockets, Hand, rel_pose, INFO
+from drill_lib import DrillController
 
 VIDEO = "--video" in sys.argv
 UNITS = ["fuselage", "lower_wing", "upper_wing"]
-BOLTS = ["bolt_lower_wing", "bolt_upper_wing"]
+PLAN = [("bolt_3", "socket_lower_wing"), ("bolt_1", "socket_upper_wing"), ("bolt_2", "socket_top_rear")]
+BOLTS = [b for b, _ in PLAN]
+SOCK_OF = dict(PLAN)
 
 
 def build():
@@ -32,70 +41,50 @@ def build():
     spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 720
     wb = spec.worldbody
     wb.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[2, 2, 0.1], pos=[0, 0, -0.75], rgba=[0.78, 0.78, 0.78, 1])
-    wb.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.35, 0.3, 0.02], pos=[0, 0, -0.02],
+    wb.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.5, 0.45, 0.02], pos=[0.05, 0, -0.02],
                 rgba=[0.62, 0.5, 0.38, 1], friction=[0.6, 0.01, 0.0005])
     wb.add_light(pos=[0.6, -0.8, 1.4], dir=[-0.4, 0.6, -1], diffuse=[0.6, 0.6, 0.6], castshadow=True)
-    tool = wb.add_body(name="tool", mocap=True, pos=[0, 0, -2])      # visual-only screwdriver
-    for e in (0.5236, 2.0944):
-        tool.add_geom(type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.0078, 0.0018, 0.006], pos=[0, 0, 0.006], euler=[0, 0, e],
-                      contype=0, conaffinity=0, rgba=[0.72, 0.74, 0.76, 1])
-    tool.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.0035, 0.03, 0], pos=[0, 0, 0.04], contype=0, conaffinity=0, rgba=[0.72, 0.74, 0.76, 1])
-    tool.add_geom(type=mujoco.mjtGeom.mjGEOM_CYLINDER, size=[0.013, 0.045, 0], pos=[0, 0, 0.115], contype=0, conaffinity=0, rgba=[0.95, 0.65, 0.1, 1])
+    dspec = mujoco.MjSpec.from_file(os.path.join(ROOT, "drill.xml"))
+    fr = wb.add_frame(pos=[0.36, 0.22, 0.05], quat=[0.5, 0.5, 0.5, 0.5])
+    fr.attach_body(dspec.body("drill"), "drill/", "")
+    wb.add_body(name="drill_hand", mocap=True, pos=[0.36, 0.22, 0.05], quat=[0.5, 0.5, 0.5, 0.5])
+    e = spec.add_equality(name="hold_drill", type=mujoco.mjtEq.mjEQ_WELD, name1="drill_hand", name2="drill/drill",
+                          objtype=mujoco.mjtObj.mjOBJ_BODY, active=False)
+    e.data = [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1.0, 0]
+    e.solref = [0.005, 1]
     return spec.compile()
 
 
 m = build()
 d = mujoco.MjData(m)
 DT = m.opt.timestep
-TH = {b: Thread(m, d, b) for b in BOLTS}
-DR = {b: Driver(m, f"{b}_drive", tau_max=0.08) for b in BOLTS}
-PUSH = {b: m.actuator(f"{b}_push").id for b in BOLTS}
-H = {u: Hand(m, u) for u in UNITS}
-tool = m.body_mocapid[m.body("tool").id]
+S = Sockets(m, d)
+DC = DrillController(m, prefix="drill/")
+H = {u: Hand(m, u) for u in UNITS + BOLTS}
+DRILL = m.body("drill/drill").id; DH = m.body_mocapid[m.body("drill_hand").id]; DEQ = m.equality("hold_drill").id
+TIP = m.site("drill/drill_bit_tip").id
+TRIG = m.jnt_dofadr[m.joint("drill/drill_trigger").id]
 PROP = m.joint("propeller_spin"); PV = m.jnt_dofadr[PROP.id]
-
+BID = {b: m.body(b).id for b in UNITS + BOLTS}
 mujoco.mj_forward(m, d)
-REL = {u: rel_pose(m, d, "fuselage", u) for u in UNITS}
-P0 = np.array([0.0, 0.0, 0.30])
-def qadr(body):
-    return m.jnt_qposadr[m.body(body).jntadr[0]]
-lift0 = P0 - d.xpos[m.body("fuselage").id]
-for u in UNITS:
-    a = qadr(u); d.qpos[a:a + 3] += lift0
-for b in BOLTS:
-    TH[b].set_state(d, 0.09, 0.0, engaged=False)
-bolt_vis = {b: [i for i in range(m.ngeom) if m.geom_bodyid[i] == m.body(b).id and m.geom_group[i] == 2] for b in BOLTS}
-def show_bolt(b, on):
-    for i in bolt_vis[b]:
-        m.geom_rgba[i, 3] = 1.0 if on else 0.0
-for b in BOLTS:
-    show_bolt(b, False)
-mujoco.mj_forward(m, d)
+TIP_LOCAL = d.xmat[DRILL].reshape(3, 3).T @ (d.site_xpos[TIP] - d.xpos[DRILL])
+P0 = np.array([0.0, 0.0, 0.36])
+REL = {u: (np.array(p), Rot.from_quat(np.r_[q[1:], q[0]]).as_matrix()) for u, (p, q) in INFO["assembled_pose_in_fuselage_frame"].items()}
+REL["fuselage"] = (np.zeros(3), np.eye(3))
 FUS = [P0.copy(), np.array([1.0, 0, 0, 0])]
 
-def world_target(u):
-    Rf = Rot.from_quat(np.r_[FUS[1][1:], FUS[1][0]]); r, R = REL[u]
-    q = (Rf * Rot.from_matrix(R)).as_quat()
-    return FUS[0] + Rf.apply(r), np.r_[q[3], q[:3]]
-
-STAGE = {"lower_wing": [(0, 0.30, -0.12), (0, 0, -0.12), (0, 0, 0)],
-         "upper_wing": [(0, 0.30, 0.13), (0, 0, 0.13), (0, 0, 0)]}
-for u, wp in STAGE.items():
-    pos, quat = world_target(u); a = qadr(u)
-    d.qpos[a:a + 3] = pos + np.array(wp[0]); d.qpos[a + 3:a + 7] = quat
-mujoco.mj_forward(m, d)
-for u in UNITS:
-    H[u].grab(d)
-
 # ---------------- logging / video ----------------
-T = [0.0]; log = []; state = {"phase": "", "caption": ""}; baseline = {}
+T = [0.0]; log = []; state = {"phase": "", "caption": ""}; baseline = {}; trigger = [False]
 if VIDEO:
     from render_util import VideoWriter, Overlay, CamRig
     frames = VideoWriter(os.path.join(HERE, "videos", "airplane.mp4"), fps=30)
-    renderer = mujoco.Renderer(m, 720, 1280); cam = CamRig(lookat=P0, distance=0.75, azimuth=135, elevation=-22); ov = Overlay()
+    renderer = mujoco.Renderer(m, 720, 1280); cam = CamRig(lookat=[0.05, 0, 0.05], distance=1.0, azimuth=140, elevation=-30); ov = Overlay()
 
 def minjerk(s):
     s = np.clip(s, 0, 1); return s ** 3 * (10 - 15 * s + 6 * s * s)
+
+def wxyz(R):
+    q = Rot.from_matrix(R).as_quat(); return np.r_[q[3], q[:3]]
 
 def part_dev(ref):
     out = {}
@@ -107,15 +96,17 @@ def part_dev(ref):
 def prop_axis_tilt():
     jid = PROP.id; b = m.jnt_bodyid[jid]
     ax_w = d.xmat[b].reshape(3, 3) @ m.jnt_axis[jid]
-    ax_f = d.xmat[m.body("fuselage").id].reshape(3, 3).T @ ax_w
+    ax_f = d.xmat[BID["fuselage"]].reshape(3, 3).T @ ax_w
     return float(np.degrees(np.arccos(np.clip(ax_f @ baseline["prop_axis"], -1, 1))))
 
+def turns(b):
+    return float(-d.qpos[S[SOCK_OF[b]].qh] / (2 * np.pi))
+
 def record():
-    row = {"t": round(T[0], 3), "phase": state["phase"], "prop_rev_s": round(float(d.qvel[PV] / (2 * np.pi)), 3),
-           "bolt_turns": {b: round(-d.qpos[TH[b].qh] / (2 * np.pi), 3) for b in BOLTS}}
+    row = {"t": round(T[0], 3), "phase": state["phase"], "prop_rev_s": round(float(d.qvel[PV] / (2 * np.pi)), 3)}
     if baseline:
         row["dev"] = {u: [round(v[0], 4), round(v[1], 4)] for u, v in part_dev(baseline["rel"]).items()}
-        row["bolt_backoff_deg"] = {b: round(float(np.degrees(d.qpos[TH[b].qh] - baseline["hinge"][b])), 4) for b in BOLTS}
+        row["bolt_backoff_deg"] = {b: round(float(np.degrees(d.qpos[S[SOCK_OF[b]].qh] - baseline["hinge"][b])), 4) for b in BOLTS}
         row["prop_tilt_deg"] = round(prop_axis_tilt(), 4)
     log.append(row)
     if VIDEO:
@@ -130,78 +121,169 @@ def record():
 def step(n=1, ctrl=None):
     for _ in range(n):
         if ctrl: ctrl(T[0])
-        for b in BOLTS:
-            DR[b].apply(d); TH[b].update(d)
+        d.qfrc_applied[TRIG] = 0.06 if trigger[0] else 0.0       # a finger on the trigger
+        S.update(d); DC.apply(d)
         mujoco.mj_step(m, d); T[0] += DT
         if not np.all(np.isfinite(d.qacc)):
             raise FloatingPointError(f"non-finite at t={T[0]:.3f}")
         if int(round(T[0] / DT)) % 33 == 0:
             record()
 
-def move_unit(u, dur, k0, k1):
-    w0, w1 = np.array(STAGE[u][k0]), np.array(STAGE[u][k1]); t0 = T[0]
+def hold_fus(t=None):
+    H["fuselage"].move(d, *FUS)
+
+def target(u):
+    """World pose of unit u in its assembled place on the fuselage jig pose."""
+    Rf = Rot.from_quat(np.r_[FUS[1][1:], FUS[1][0]]).as_matrix(); r, R = REL[u]
+    return FUS[0] + Rf @ r, Rf @ R
+
+def move(name, waypoints, also=None):
+    """Move the hand of `name` through [(pos, R, duration)] from its current mocap pose."""
+    h = H[name]
+    for pos, R, dur in waypoints:
+        p0, q0 = d.mocap_pos[h.mid].copy(), d.mocap_quat[h.mid].copy(); t0 = T[0]
+        sl = Slerp([0, 1], Rot.from_quat([np.r_[q0[1:], q0[0]], Rot.from_matrix(R).as_quat()]))
+        def c(t):
+            s = minjerk((t - t0) / dur); q = sl(s).as_quat()
+            h.move(d, p0 + (np.asarray(pos) - p0) * s, np.r_[q[3], q[:3]]); hold_fus()
+            if also: also(t)
+        step(int(dur / DT), c)
+
+# ---------------- drill handling ----------------
+def drill_pose(tip, bit_dir, handle_dir):
+    x = bit_dir / np.linalg.norm(bit_dir); z = -np.asarray(handle_dir, float); z = z - (z @ x) * x; z /= np.linalg.norm(z)
+    R = np.stack([x, np.cross(z, x), z], axis=1)
+    return tip - R @ TIP_LOCAL, R
+
+def drill_to(tip, bit_dir, handle_dir, dur, also=None):
+    pos, R = drill_pose(np.asarray(tip, float), np.asarray(bit_dir, float), handle_dir)
+    p0, q0 = d.mocap_pos[DH].copy(), d.mocap_quat[DH].copy(); t0 = T[0]
+    sl = Slerp([0, 1], Rot.from_quat([np.r_[q0[1:], q0[0]], Rot.from_matrix(R).as_quat()]))
     def c(t):
-        s = minjerk((t - t0) / dur); pos, quat = world_target(u)
-        H[u].move(d, pos + w0 + (w1 - w0) * s, quat)
+        s = minjerk((t - t0) / dur); q = sl(s).as_quat()
+        d.mocap_pos[DH], d.mocap_quat[DH] = p0 + (pos - p0) * s, np.r_[q[3], q[:3]]; hold_fus()
+        if also: also(t)
     step(int(dur / DT), c)
 
-def place_tool(b, lift=0.0):
-    bid = m.body(b).id; R = d.xmat[bid].reshape(3, 3)
-    q = Rot.from_matrix(R).as_quat()
-    d.mocap_pos[tool], d.mocap_quat[tool] = d.xpos[bid] + R @ np.array([0, 0, 0.0017 + lift]), np.r_[q[3], q[:3]]
+def grab_drill():
+    d.mocap_pos[DH], d.mocap_quat[DH] = d.xpos[DRILL], d.xquat[DRILL]; d.eq_active[DEQ] = 1
 
-def drive_bolt(b, caption):
-    state["caption"] = caption; th = TH[b]; show_bolt(b, True)
-    s0, s1 = th.s_eng + 0.035, th.s_eng; t0 = T[0]; dur = 0.8
-    def approach(t):
-        s = minjerk((t - t0) / dur); v = (minjerk((t + DT - t0) / dur) - s) / DT
-        d.qpos[th.qs] = s0 + (s1 - s0) * s; d.qvel[th.qs] = (s1 - s0) * v
-        d.qpos[th.qh] = 0.0; d.qvel[th.vh] = 0.0; place_tool(b)
-    step(int(dur / DT), approach)
-    DR[b].on, DR[b].w_ref = True, -2 * np.pi; d.ctrl[PUSH[b]] = -1.0
-    slip_t = None; t0 = T[0]
+FIRM = [True]
+def press(bolt, handle_dir, lead=None):
+    """Keep the bit on the bolt axis, pressing `lead` ahead of where the tip is (compliant push)."""
+    b = BID[bolt]; Rb = d.xmat[b].reshape(3, 3); z = Rb[:, 2]
+    floor = d.xpos[b] + z * 0.0017
+    depth = float((d.site_xpos[TIP] - floor) @ z)                 # tip height above the recess floor
+    if lead is None:                                              # push firmly until the bit has dropped into the cross
+        if S[SOCK_OF[bolt]].engaged: FIRM[0] = False              # recess and the thread has caught (~40 N), then lightly (~10 N)
+        lead = 0.0006 if FIRM[0] else 0.00015
+    tip = floor + z * max(depth - lead, -0.0004)
+    pos, R = drill_pose(tip, -z, handle_dir)
+    d.mocap_pos[DH], d.mocap_quat[DH] = pos, wxyz(R)
+    return depth
+
+def drive(bolt, handle_dir, caption, bolt_hand_until_contact=False, let_go=None):
+    """Bring the drill to the bolt head, press, pull the trigger until the clutch ratchets on the seated bolt."""
+    so = S[SOCK_OF[bolt]]; state["caption"] = caption
+    b = BID[bolt]; z = d.xmat[b].reshape(3, 3)[:, 2].copy(); head = d.xpos[b] + z * 0.0152
+    keep = (lambda t: None)
+    drill_to(head + z * 0.20 + np.asarray(handle_dir) * 0.0, -z, handle_dir, 1.2)
+    drill_to(d.xpos[b] + d.xmat[b].reshape(3, 3)[:, 2] * 0.019, -z, handle_dir, 0.8)
+    FIRM[0] = True
+    t0 = T[0]; trigger[0] = True; slip_t = None; contact_t = None; s_start = float(d.qpos[so.qs]); th0 = float(d.qpos[so.qh])
+    peak_push = 0.0
     while True:
-        step(10, lambda t: place_tool(b))
-        if DR[b].slipping and T[0] - t0 > 0.3:
+        def c(t):
+            press(bolt, handle_dir); hold_fus()
+        step(10, c)
+        depth = float((d.site_xpos[TIP] - (d.xpos[b] + d.xmat[b].reshape(3, 3)[:, 2] * 0.0017)) @ d.xmat[b].reshape(3, 3)[:, 2])
+        if bolt_hand_until_contact and contact_t is None and depth < 0.0125:
+            contact_t = T[0]; H[bolt].release(d)
+        if let_go and so.engaged and d.qpos[so.qs] < 0.0015:     # the bolt head is about to touch: the hand lets the bolt pull the stack together
+            H[let_go].release(d); let_go = None
+        if DC.slipping and so.engaged and d.qpos[so.qs] < 0.0006:
             slip_t = slip_t or T[0]
-        elif not DR[b].slipping:
+        else:
             slip_t = None
         if slip_t and T[0] - slip_t > 0.8:
             break
-        if T[0] - t0 > 12:
-            raise RuntimeError(f"{b} did not seat")
-    DR[b].on = False; d.ctrl[PUSH[b]] = 0.0
-    turns = -d.qpos[th.qh] / (2 * np.pi); t_l = T[0]
-    step(int(0.5 / DT), lambda t: place_tool(b, lift=0.06 * minjerk((t - t_l) / 0.5)))
-    d.mocap_pos[tool] = [0, 0, -2]
-    return {"turns_total": round(float(turns), 2), "time_s": round(T[0] - t0 - 0.5, 2), "clamp_force_N": round(TH[b].axial, 2)}
+        if T[0] - t0 > 16:
+            raise RuntimeError(f"{bolt} did not seat: s={d.qpos[so.qs]*1000:.2f} mm engaged={so.engaged} bolt={so.bolt} depth={depth*1000:.2f} mm")
+    trigger[0] = False
+    res = {"socket": so.name, "turns_total": round((th0 - float(d.qpos[so.qh])) / (2 * np.pi), 2), "time_s": round(T[0] - t0, 2),
+           "travel_mm": round((s_start - float(d.qpos[so.qs])) * 1000, 2), "seat_gap_mm": round(float(d.qpos[so.qs]) * 1000, 3),
+           "clamp_force_N": round(so.axial, 2)}
+    step(int(0.3 / DT), lambda t: (press(bolt, handle_dir, lead=0.0), hold_fus()))
+    b_pos = d.xpos[b].copy(); zz = d.xmat[b].reshape(3, 3)[:, 2].copy()
+    drill_to(b_pos + zz * 0.10, -zz, handle_dir, 0.8)
+    res["clamp_force_N"] = round(so.axial, 2)             # with the drill gone: what the thread keeps
+    return res
 
-def hold_fus(t):
-    H["fuselage"].move(d, *FUS)
+def insert_bolt(bolt, via, hold_after=False):
+    """Pick the bolt from the table and push it into its hole until the socket captures it."""
+    so = S[SOCK_OF[bolt]]; h = H[bolt]; h.grab(d)
+    o, R = so.frame(d)
+    Rb = R                                             # bolt z = hole axis (out of the hole)
+    move(bolt, [(d.xpos[BID[bolt]] + [0, 0, 0.10], d.xmat[BID[bolt]].reshape(3, 3), 0.6)] + [(p, Rb, t_) for p, t_ in via] +
+               [(o + R[:, 2] * 0.060, Rb, 0.9), (o + R[:, 2] * (so.s_cap - 0.002), Rb, 0.7)])
+    step(int(0.15 / DT), hold_fus)
+    ok = so.bolt == bolt
+    if not hold_after:
+        h.release(d); step(int(0.4 / DT), hold_fus)
+    return ok
 
 summary = {"bolts": {}}; wall = time.time()
+# ---------------- 0. loose parts on the table ----------------
+state.update(phase="0. 책상 위 부품 / Loose parts", caption="fuselage, lower wing + landing gear, upper wing and three bolts lie apart")
+step(int(1.0 / DT))
+rest = {b: d.xpos[i].copy() for b, i in BID.items()}
+settle_speed = float(np.abs(d.qvel).max())
+H["fuselage"].grab(d)
+state["caption"] = "lifting the fuselage: nothing else moves"
+move("fuselage", [(P0, np.eye(3), 1.5)])
+moved = {b: round(float(np.linalg.norm(d.xpos[i] - rest[b]) * 1000), 3) for b, i in BID.items() if b != "fuselage"}
+summary["loose_parts"] = {"moved_mm_when_fuselage_lifted": moved, "max_speed_at_rest": round(settle_speed, 5),
+                          "sockets_empty": all(s.bolt is None for s in S)}
+
 # ---------------- 1. assembly ----------------
-state.update(phase="1. 조립 / Assembly", caption="fuselage (with propeller) on the jig; lower wing + landing gear comes up")
-if VIDEO: cam.target(lookat=P0, distance=0.85, azimuth=135, elevation=-20, snap=True)
-step(int(0.5 / DT), hold_fus)
-move_unit("lower_wing", 1.0, 0, 1); move_unit("lower_wing", 0.9, 1, 2); step(int(0.2 / DT), hold_fus)
-if VIDEO: cam.target(lookat=P0 + [0, 0, -0.04], distance=0.55, azimuth=120, elevation=12)
-summary["bolts"]["bolt_lower_wing"] = drive_bolt("bolt_lower_wing", "lower-wing bolt: from below, through the lower wing into the fuselage")
-H["lower_wing"].release(d)
-if VIDEO: cam.target(lookat=P0, distance=0.85, azimuth=150, elevation=-15)
+state.update(phase="1. 조립 / Assembly", caption="lower wing + landing gear comes up under the fuselage")
+if VIDEO: cam.target(lookat=[0, -0.05, 0.25], distance=1.0, azimuth=150, elevation=-12)
+grab_drill(); drill_to([0.36, 0.22, 0.30], [0, 0, -1], [0, 1, 0], 1.0)
+H["lower_wing"].grab(d)
+p, R = target("lower_wing")
+move("lower_wing", [(d.xpos[BID["lower_wing"]] + [0, 0, 0.08], R, 1.0), (p + [0, 0, -0.13], R, 1.0), (p, R, 1.0)])
+step(int(0.2 / DT), hold_fus)
+if VIDEO: cam.target(lookat=P0 + [0, 0, -0.08], distance=0.6, azimuth=125, elevation=14)
+state["caption"] = "bolt_3 from below into the bottom centre hole"
+cap = {}
+cap["bolt_3"] = insert_bolt("bolt_3", [([0.16, 0.0, 0.10], 0.6), ([-0.05, 0.0, 0.10], 0.8)], hold_after=True)
+summary["bolts"]["bolt_3"] = drive("bolt_3", [0, 1, 0], "drill from below: bolt_3 clamps the lower wing to the fuselage", bolt_hand_until_contact=True)
+drill_to([0.30, 0.25, 0.45], [0, 0, -1], [0, 1, 0], 1.0)
+if VIDEO: cam.target(lookat=P0 + [0, 0.05, 0.04], distance=0.95, azimuth=150, elevation=-18)
 state["caption"] = "upper wing comes down"
-move_unit("upper_wing", 1.0, 0, 1); move_unit("upper_wing", 0.9, 1, 2); step(int(0.2 / DT), hold_fus)
-if VIDEO: cam.target(lookat=P0 + [0, 0, 0.04], distance=0.5, azimuth=150, elevation=-40)
-summary["bolts"]["bolt_upper_wing"] = drive_bolt("bolt_upper_wing", "upper-wing bolt: upper wing -> fuselage -> landing-gear post")
-H["upper_wing"].release(d)
-state["caption"] = "hands released: only the two bolts hold the three units"
-if VIDEO: cam.target(lookat=P0, distance=0.8, azimuth=135, elevation=-20)
+H["upper_wing"].grab(d)
+p, R = target("upper_wing")
+move("upper_wing", [(d.xpos[BID["upper_wing"]] + [0, 0, 0.12], R, 1.0), (p + [0, 0, 0.15], R, 1.2), (p, R, 1.0)])
+step(int(0.2 / DT), hold_fus)
+H["upper_wing"].release(d); step(int(0.3 / DT), hold_fus)      # the upper wing rests in its saddle
+if VIDEO: cam.target(lookat=P0 + [-0.03, 0, 0.05], distance=0.6, azimuth=150, elevation=-35)
+state["caption"] = "bolt_1 from above into the front top hole"
+cap["bolt_1"] = insert_bolt("bolt_1", [([0.16, -0.10, 0.62], 0.8), ([0.0, 0.0, 0.62], 0.8)])
+summary["bolts"]["bolt_1"] = drive("bolt_1", [0, 1, 0], "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post", let_go="lower_wing")
+state["caption"] = "bolt_2 into the second top hole"
+cap["bolt_2"] = insert_bolt("bolt_2", [([0.16, -0.05, 0.62], 0.8), ([-0.09, 0.0, 0.62], 0.8)])
+summary["bolts"]["bolt_2"] = drive("bolt_2", [-1, 0, 0], "drill: bolt_2 threads into the fuselage")
+summary["captured_on_insertion"] = cap
+# drill back on the table side, let go of it
+drill_to([0.36, 0.22, 0.30], [0, 0, -1], [0, 1, 0], 1.2)
+state["caption"] = "hands released: only the three bolts hold the units together"
+if VIDEO: cam.target(lookat=P0, distance=0.85, azimuth=135, elevation=-20)
 step(int(1.0 / DT), hold_fus)
 baseline["rel"] = {u: rel_pose(m, d, "fuselage", u) for u in UNITS}
-baseline["hinge"] = {b: float(d.qpos[TH[b].qh]) for b in BOLTS}
-baseline["slide"] = {b: float(d.qpos[TH[b].qs]) for b in BOLTS}
+baseline["hinge"] = {b: float(d.qpos[S[SOCK_OF[b]].qh]) for b in BOLTS}
+baseline["slide"] = {b: float(d.qpos[S[SOCK_OF[b]].qs]) for b in BOLTS}
 jb = m.jnt_bodyid[PROP.id]
-baseline["prop_axis"] = d.xmat[m.body("fuselage").id].reshape(3, 3).T @ (d.xmat[jb].reshape(3, 3) @ m.jnt_axis[PROP.id])
+baseline["prop_axis"] = d.xmat[BID["fuselage"]].reshape(3, 3).T @ (d.xmat[jb].reshape(3, 3) @ m.jnt_axis[PROP.id])
 summary["assembled_vs_reference_pose"] = {u: {"shift_mm": round(v[0], 3), "rot_deg": round(v[1], 3)} for u, v in part_dev(REL).items()}
 
 # ---------------- 2. flip and shake ----------------
@@ -214,7 +296,7 @@ def rot_seq(keys, dur):
                 R = Slerp([0, 1], Rot.concatenate([R0, R1]))(minjerk((s - s0) / (s1 - s0))); break
         else:
             R = keys[-1][1]
-        q = R.as_quat(); FUS[1] = np.r_[q[3], q[:3]]; H["fuselage"].move(d, *FUS)
+        q = R.as_quat(); FUS[1] = np.r_[q[3], q[:3]]; hold_fus()
     step(int(dur / DT), c)
 I = Rot.identity(); E = lambda ax, a: Rot.from_euler(ax, a, degrees=True)
 state.update(phase="2. 뒤집기 / Flip", caption="upside down")
@@ -245,9 +327,10 @@ fs = {"max_part_shift_mm": {u: round(max(r["dev"][u][0] for r in shake_rows), 3)
       "max_part_rotation_deg": {u: round(max(r["dev"][u][1] for r in shake_rows), 3) for u in ("lower_wing", "upper_wing")},
       "final_part_shift_mm": {u: round(v[0], 3) for u, v in part_dev(baseline["rel"]).items()},
       "max_bolt_backoff_deg": {b: round(max(abs(r["bolt_backoff_deg"][b]) for r in shake_rows), 3) for b in BOLTS},
-      "final_bolt_slide_change_mm": {b: round(float((d.qpos[TH[b].qs] - baseline["slide"][b]) * 1000), 4) for b in BOLTS},
+      "final_bolt_slide_change_mm": {b: round(float((d.qpos[S[SOCK_OF[b]].qs] - baseline["slide"][b]) * 1000), 4) for b in BOLTS},
+      "bolts_still_in_their_holes": all(S[SOCK_OF[b]].bolt == b and S[SOCK_OF[b]].engaged for b in BOLTS),
       "max_propeller_axis_tilt_deg": round(max(r["prop_tilt_deg"] for r in shake_rows), 4),
-      "shake_peak_accel_g": [round(a1, 2), round(a2, 2)], "clamp_force_N_after": {b: round(TH[b].axial, 2) for b in BOLTS}}
+      "shake_peak_accel_g": [round(a1, 2), round(a2, 2)], "clamp_force_N_after": {b: round(S[SOCK_OF[b]].axial, 2) for b in BOLTS}}
 summary["flip_shake"] = fs
 
 # ---------------- 3. propeller spin ----------------
@@ -270,10 +353,9 @@ summary["propeller"] = {"peak_rev_s": round(w_peak, 2), "coast_time_s_to_0.05rev
 # ---------------- 4. drop on the table ----------------
 state.update(phase="5. 낙하 / Drop", caption="the jig lets go 3 cm above the table")
 if VIDEO: cam.target(lookat=[0, 0, 0.10], distance=0.7, azimuth=140, elevation=-15)
-fz = d.xpos[m.body("fuselage").id][2]; t0 = T[0]; target = np.array([0, 0, 0.112 + 0.03])
-start = FUS[0].copy()
+t0 = T[0]; tgt = np.array([0, 0, 0.112 + 0.03]); start = FUS[0].copy()
 def lower(t):
-    s = minjerk((t - t0) / 1.5); FUS[0] = start + (target - start) * s; hold_fus(t)
+    s = minjerk((t - t0) / 1.5); FUS[0] = start + (tgt - start) * s; hold_fus(t)
 step(int(1.6 / DT), lower)
 pre_drop = {u: rel_pose(m, d, "fuselage", u) for u in UNITS}
 H["fuselage"].release(d)
@@ -281,14 +363,19 @@ step(int(2.0 / DT))
 dd = part_dev(pre_drop)
 summary["drop"] = {"part_shift_after_drop_mm": {u: round(v[0], 3) for u, v in dd.items()},
                    "part_rot_after_drop_deg": {u: round(v[1], 3) for u, v in dd.items()},
-                   "fuselage_pitch_on_table_deg": round(float(np.degrees(np.arcsin(-d.xmat[m.body('fuselage').id].reshape(3, 3)[2, 0]))), 2),
-                   "fuselage_height_m": round(float(d.xpos[m.body("fuselage").id][2]), 4)}
+                   "fuselage_pitch_on_table_deg": round(float(np.degrees(np.arcsin(-d.xmat[BID['fuselage']].reshape(3, 3)[2, 0]))), 2),
+                   "fuselage_height_m": round(float(d.xpos[BID["fuselage"]][2]), 4)}
 
 warn = int(sum(w.number for w in d.warning))
 summary["sim"] = {"timestep_s": DT, "sim_time_s": round(T[0], 2), "wall_time_s": round(time.time() - wall, 1), "warnings": warn,
                   "mujoco": mujoco.__version__}
-checks = {"bolts_backoff_under_5deg": all(v < 5 for v in fs["max_bolt_backoff_deg"].values()),
+lp = summary["loose_parts"]
+checks = {"parts_not_attached_before_assembly": lp["sockets_empty"] and all(v < 1.0 for v in lp["moved_mm_when_fuselage_lifted"].values()),
+          "bolts_captured_on_insertion": all(cap.values()),
+          "drill_seats_every_bolt": all(v["seat_gap_mm"] < 0.6 and v["turns_total"] > 0.5 for v in summary["bolts"].values()),
+          "bolts_backoff_under_5deg": all(v < 5 for v in fs["max_bolt_backoff_deg"].values()),
           "bolts_creep_under_0.1mm": all(abs(v) < 0.1 for v in fs["final_bolt_slide_change_mm"].values()),
+          "bolts_stay_in": fs["bolts_still_in_their_holes"],
           "parts_within_2mm_2deg": all(v < 2 for v in fs["max_part_shift_mm"].values()) and all(v < 2 for v in fs["max_part_rotation_deg"].values()),
           "parts_settle_within_1mm": all(v < 1 for v in fs["final_part_shift_mm"].values()),
           "propeller_spins_freely": summary["propeller"]["peak_rev_s"] > 2 and summary["propeller"]["coast_time_s_to_0.05rev_s"] > 1.0,
