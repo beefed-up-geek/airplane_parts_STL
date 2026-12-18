@@ -1,0 +1,215 @@
+{
+ "units": "m",
+ "screw_lead_m_per_rad": 0.000716197243913529,
+ "pitch_mm": 4.5,
+ "frame": "car frame: +X front, +Y left, +Z up, origin on the ground under the middle post",
+ "masses_kg": {
+  "chassis": 0.183,
+  "body": 0.141,
+  "seat": 0.054,
+  "trunk_lid": 0.0126,
+  "wheel": 0.02,
+  "bolt": 0.005
+ },
+ "mass_source": "estimated: mesh volume x 1.05 g/cm3 (wheels 20 g each); not weighed",
+ "wheels": {
+  "wheel_rl": {
+   "joint": "wheel_rl_axle",
+   "axle_point_car_frame_m": [
+    -0.03178,
+    0.0344,
+    0.03009
+   ],
+   "positive_rotation": "rolling forward (+X)"
+  },
+  "wheel_rr": {
+   "joint": "wheel_rr_axle",
+   "axle_point_car_frame_m": [
+    -0.03178,
+    -0.0344,
+    0.03009
+   ],
+   "positive_rotation": "rolling forward (+X)"
+  },
+  "wheel_fl": {
+   "joint": "wheel_fl_axle",
+   "axle_point_car_frame_m": [
+    0.11029,
+    0.0344,
+    0.03009
+   ],
+   "positive_rotation": "rolling forward (+X)"
+  },
+  "wheel_fr": {
+   "joint": "wheel_fr_axle",
+   "axle_point_car_frame_m": [
+    0.11029,
+    -0.0344,
+    0.03009
+   ],
+   "positive_rotation": "rolling forward (+X)"
+  }
+ },
+ "wheel_radius_m": 0.03009,
+ "assembled_pose_in_chassis_frame": {
+  "body": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "seat": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "trunk_lid": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "tiles": {
+  "facing_distance_mm": 2.5,
+  "clearance_mm_per_side": 0.15
+ },
+ "socket_geom_size_m": {
+  "flange": [
+   0.011,
+   0.00135
+  ],
+  "shank": [
+   0.006,
+   0.01
+  ]
+ },
+ "sockets": {
+  "socket_rear": {
+   "parent": "chassis",
+   "clamped": "trunk_lid",
+   "post": "rear",
+   "s_engage_m": 0.01435,
+   "turns_after_engagement": 3.19,
+   "head_axis_car_frame": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bearing_point_car_frame_m": [
+    -0.060995,
+    2e-06,
+    0.05184
+   ],
+   "thread_z_car_frame_m": [
+    0.03389,
+    0.03839
+   ],
+   "tighten": "hinge angle decreasing (clockwise seen from the head)",
+   "thread_friction_Nm": 0.006,
+   "thread_friction_per_axial_load_m": 0.0016,
+   "s_capture_m": 0.0233,
+   "s_release_m": 0.0263,
+   "s_park_m": 0.06,
+   "seat_friction_radius_m": 0.009,
+   "seat_friction": 0.1
+  },
+  "socket_middle": {
+   "parent": "chassis",
+   "clamped": "seat",
+   "post": "middle",
+   "s_engage_m": 0.02184,
+   "turns_after_engagement": 4.85,
+   "head_axis_car_frame": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bearing_point_car_frame_m": [
+    0.0,
+    0.0,
+    0.056
+   ],
+   "thread_z_car_frame_m": [
+    0.04554,
+    0.05004
+   ],
+   "tighten": "hinge angle decreasing (clockwise seen from the head)",
+   "thread_friction_Nm": 0.006,
+   "thread_friction_per_axial_load_m": 0.0016,
+   "s_capture_m": 0.02334,
+   "s_release_m": 0.02634,
+   "s_park_m": 0.06,
+   "seat_friction_radius_m": 0.009,
+   "seat_friction": 0.1
+  },
+  "socket_front": {
+   "parent": "chassis",
+   "clamped": "chassis",
+   "post": "front",
+   "s_engage_m": 0.01681,
+   "turns_after_engagement": 3.74,
+   "head_axis_car_frame": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bearing_point_car_frame_m": [
+    0.069721,
+    2e-06,
+    0.05659
+   ],
+   "thread_z_car_frame_m": [
+    0.0411,
+    0.0456
+   ],
+   "tighten": "hinge angle decreasing (clockwise seen from the head)",
+   "thread_friction_Nm": 0.006,
+   "thread_friction_per_axial_load_m": 0.0016,
+   "s_capture_m": 0.0233,
+   "s_release_m": 0.0263,
+   "s_park_m": 0.06,
+   "seat_friction_radius_m": 0.009,
+   "seat_friction": 0.1
+  }
+ },
+ "bolts": [
+  "bolt_1",
+  "bolt_2",
+  "bolt_3"
+ ],
+ "bolt_of_socket": {
+  "socket_rear": "bolt_1",
+  "socket_middle": "bolt_2",
+  "socket_front": "bolt_3"
+ },
+ "bolt_length_below_flange_m": 0.0293,
+ "capture": {
+  "max_tilt_deg": 10.0,
+  "max_tip_offset_m": 0.003,
+  "funnel_radius_m": 0.007,
+  "funnel_height_m": 0.03
+ }
+}

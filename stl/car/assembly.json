@@ -1,0 +1,136 @@
+{
+ "units": "mm",
+ "frame": "+X front, +Y left, +Z up; origin on the ground under the middle post; all parts are in their assembled pose",
+ "posts": {
+  "A": {
+   "xy": [
+    -60.995,
+    0.002
+   ],
+   "post_top_z": 39.94,
+   "thread_z": [
+    33.89,
+    38.39
+   ],
+   "bolt_seat_z": 51.84,
+   "engaged_below_seat_mm": [
+    13.45,
+    17.95
+   ]
+  },
+  "B": {
+   "xy": [
+    0.0,
+    0.0
+   ],
+   "post_top_z": 53.63,
+   "thread_z": [
+    45.54,
+    50.04
+   ],
+   "bolt_seat_z": 56.0,
+   "engaged_below_seat_mm": [
+    5.96,
+    10.46
+   ]
+  },
+  "C": {
+   "xy": [
+    69.721,
+    0.002
+   ],
+   "post_top_z": 56.59,
+   "thread_z": [
+    41.1,
+    45.6
+   ],
+   "bolt_seat_z": 56.59,
+   "engaged_below_seat_mm": [
+    10.99,
+    15.49
+   ]
+  }
+ },
+ "bolt": {
+  "file": "../bolt.stl",
+  "local_frame": "z=0 at the flange bearing face, head +z, thread -z",
+  "pitch_mm": 4.5,
+  "major_d_mm": 12.26,
+  "seated_pose_xyz": {
+   "A": [
+    -60.995,
+    0.002,
+    51.84
+   ],
+   "B": [
+    0.0,
+    0.0,
+    56.0
+   ],
+   "C": [
+    69.721,
+    0.002,
+    56.59
+   ]
+  }
+ },
+ "wheels": {
+  "local_file": "wheel.stl (axis +z pointing outward, z=0 at the inner face, radius 30.09, width 27.35, blind axle bore r 3.0 depth 18.0)",
+  "axle_radius_mm": 2.6,
+  "placed": {
+   "wheel_rl": {
+    "axis_point": [
+     -31.778,
+     34.4,
+     30.086
+    ],
+    "axis_dir": [
+     0,
+     1,
+     0
+    ]
+   },
+   "wheel_rr": {
+    "axis_point": [
+     -31.778,
+     -34.4,
+     30.086
+    ],
+    "axis_dir": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "wheel_fl": {
+    "axis_point": [
+     110.292,
+     34.4,
+     30.086
+    ],
+    "axis_dir": [
+     0,
+     1,
+     0
+    ]
+   },
+   "wheel_fr": {
+    "axis_point": [
+     110.292,
+     -34.4,
+     30.086
+    ],
+    "axis_dir": [
+     0,
+     -1,
+     0
+    ]
+   }
+  }
+ },
+ "stack": {
+  "A (rear)": "body, trunk_lid",
+  "B (middle)": "body, seat",
+  "C (front)": "body (windshield omitted)"
+ }
+}
