@@ -1,0 +1,69 @@
+{
+ "units": "m",
+ "screw_lead_m_per_rad": 0.0007161972439135291,
+ "pitch_mm": 4.5,
+ "bolts": {
+  "bolt_upper_wing": {
+   "parent": "landing_gear",
+   "clamped": "upper_wing",
+   "s_engage_m": 0.003544,
+   "turns_after_engagement": 0.79,
+   "head_axis_airplane_frame": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "bearing_point_airplane_frame_m": [
+    0.0,
+    0.0,
+    0.035579
+   ],
+   "tighten": "hinge angle decreasing (clockwise seen from the head)",
+   "thread_friction_Nm": 0.006,
+   "seat_torsional_friction_m": 0.0024,
+   "thread_friction_per_axial_load_m": 0.0019
+  },
+  "bolt_lower_wing": {
+   "parent": "fuselage",
+   "clamped": "lower_wing",
+   "s_engage_m": 0.0078,
+   "turns_after_engagement": 1.73,
+   "head_axis_airplane_frame": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "bearing_point_airplane_frame_m": [
+    -0.04758,
+    -0.001033,
+    -0.035248
+   ],
+   "tighten": "hinge angle decreasing (clockwise seen from the head)",
+   "thread_friction_Nm": 0.006,
+   "seat_torsional_friction_m": 0.0024,
+   "thread_friction_per_axial_load_m": 0.0019
+  }
+ },
+ "masses_kg": {
+  "bolt_upper_wing": 0.005,
+  "bolt_lower_wing": 0.005,
+  "bolt_propeller": 0.005,
+  "upper_wing": 0.127,
+  "lower_wing": 0.122,
+  "wheel_left": 0.02084,
+  "wheel_right": 0.02084,
+  "landing_gear": 0.04032,
+  "propeller": 0.016,
+  "fuselage": 0.193
+ },
+ "propeller": {
+  "joint": "propeller_spin",
+  "axis_airplane_frame": [
+   1.0,
+   -0.0,
+   -0.0
+  ],
+  "damping_Nms": 2e-05,
+  "frictionloss_Nm": 0.0001
+ }
+}

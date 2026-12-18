@@ -1,0 +1,24 @@
+<mujoco model="biplane_and_drill_scene">
+  <!-- Example scene: the assembled biplane (airplane.xml) and the drill (drill.xml) on the floor.
+       Load with:  python -m mujoco.viewer --mjcf=scene.xml   (or python view.py, which also runs the drill switch/clutch and the bolt threads) -->
+  <include file="airplane.xml"/>
+  <asset>
+    <model name="drill" file="drill.xml"/>
+    <texture type="skybox" builtin="gradient" rgb1="0.80 0.86 0.92" rgb2="0.35 0.42 0.50" width="512" height="3072"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.80 0.80 0.80" rgb2="0.72 0.72 0.72" width="512" height="512"/>
+    <material name="floor" texture="grid" texrepeat="10 10" reflectance="0.1"/>
+  </asset>
+  <statistic center="0 0.1 0.08" extent="0.45"/>
+  <visual>
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.45 0.45 0.45" specular="0.1 0.1 0.1"/>
+    <map znear="0.01" zfar="20"/>
+  </visual>
+  <worldbody>
+    <geom name="floor" type="plane" size="2 2 0.1" material="floor" friction="0.6 0.01 0.0005"/>
+    <light name="key" pos="0.6 -0.8 1.4" dir="-0.4 0.6 -1" diffuse="0.6 0.6 0.6" castshadow="true"/>
+    <!-- drill lying on its side next to the airplane -->
+    <frame name="drill_origin" pos="0.12 0.28 0.05" quat="0.5 0.5 0.5 0.5">
+      <attach model="drill" body="drill" prefix="drill/"/>
+    </frame>
+  </worldbody>
+</mujoco>

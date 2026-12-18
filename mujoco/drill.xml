@@ -1,0 +1,235 @@
+<mujoco model="drill">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <option timestep="0.001" integrator="implicitfast" cone="elliptic" impratio="50"><flag multiccd="enable"/></option>
+  <visual><global offwidth="1920" offheight="1080"/></visual>
+  <default>
+<default class="dr">
+  <default class="dr_visual"><geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/></default>
+  <default class="dr_col"><geom contype="1" conaffinity="1" group="3" density="0" friction="0.5 0.01 0.0005" rgba=".2 .6 .9 .3"/></default>
+  <default class="dr_bit"><geom contype="4" conaffinity="4" group="3" density="0" priority="1" friction="0.5 0.01 0.0005" solref="0.002 1" solimp="0.99 0.999 0.0005" rgba="1 .8 0 .5"/></default>
+  <default class="dr_foam"><geom contype="8" conaffinity="1" group="3" density="0" priority="1" condim="6" friction="1.1 0.02 0.002" solref="0.002 1" solimp="0.99 0.999 0.0005"/></default>
+</default></default>
+  <asset>
+<mesh name="drill_col_barrel" file="drill/drill_col_barrel.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_switch" file="drill/drill_col_switch.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_0" file="drill/drill_col_handle_0.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_1" file="drill/drill_col_handle_1.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_2" file="drill/drill_col_handle_2.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_3" file="drill/drill_col_handle_3.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_4" file="drill/drill_col_handle_4.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_5" file="drill/drill_col_handle_5.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_6" file="drill/drill_col_handle_6.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_7" file="drill/drill_col_handle_7.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_handle_8" file="drill/drill_col_handle_8.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_button_red" file="drill/drill_drill_button_red.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_grip_red" file="drill/drill_drill_grip_red.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_teal" file="drill/drill_drill_teal.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_rotor_chuck_red" file="drill/drill_drill_rotor_chuck_red.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_rotor_yellow" file="drill/drill_drill_rotor_yellow.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_drill_trigger_yellow" file="drill/drill_drill_trigger_yellow.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_col_trigger" file="drill/drill_col_trigger.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_0a_vis" file="drill/drill_foam_back_0a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_0b_vis" file="drill/drill_foam_back_0b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_0c_vis" file="drill/drill_foam_back_0c_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_1a_vis" file="drill/drill_foam_back_1a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_1b_vis" file="drill/drill_foam_back_1b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_1c_vis" file="drill/drill_foam_back_1c_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_2a_vis" file="drill/drill_foam_back_2a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_2b_vis" file="drill/drill_foam_back_2b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_2c_vis" file="drill/drill_foam_back_2c_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_3a_vis" file="drill/drill_foam_back_3a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_3b_vis" file="drill/drill_foam_back_3b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_back_3c_vis" file="drill/drill_foam_back_3c_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_0a_vis" file="drill/drill_foam_front_0a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_0b_vis" file="drill/drill_foam_front_0b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_0c_vis" file="drill/drill_foam_front_0c_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_1a_vis" file="drill/drill_foam_front_1a_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_1b_vis" file="drill/drill_foam_front_1b_vis.stl" scale="0.001 0.001 0.001"/>
+<mesh name="drill_foam_front_1c_vis" file="drill/drill_foam_front_1c_vis.stl" scale="0.001 0.001 0.001"/>
+  </asset>
+  <worldbody>
+<body name="drill" pos="0 0 0">
+  <inertial pos="-0.1510914 -8.254242e-06 -0.04177484" mass="0.149" fullinertia="0.000243374 0.000391374 0.000179252 3.34406e-07 -9.84133e-05 3.06212e-07" />
+  <freejoint name="drill_free"/>
+  <geom class="dr_visual" mesh="drill_drill_button_red" rgba="0.7608 0.1216 0.2706 1"/>
+  <geom class="dr_visual" mesh="drill_drill_grip_red" rgba="0.7608 0.1216 0.2706 1"/>
+  <geom class="dr_visual" mesh="drill_drill_teal" rgba="0 0.6275 0.7451 1"/>
+  <geom class="dr_col" name="drill_col_barrel" type="mesh" mesh="drill_col_barrel"/>
+  <geom class="dr_col" name="drill_col_switch" type="mesh" mesh="drill_col_switch"/>
+  <geom class="dr_col" name="drill_col_handle_0" type="mesh" mesh="drill_col_handle_0"/>
+  <geom class="dr_col" name="drill_col_handle_1" type="mesh" mesh="drill_col_handle_1"/>
+  <geom class="dr_col" name="drill_col_handle_2" type="mesh" mesh="drill_col_handle_2"/>
+  <geom class="dr_col" name="drill_col_handle_3" type="mesh" mesh="drill_col_handle_3"/>
+  <geom class="dr_col" name="drill_col_handle_4" type="mesh" mesh="drill_col_handle_4"/>
+  <geom class="dr_col" name="drill_col_handle_5" type="mesh" mesh="drill_col_handle_5"/>
+  <geom class="dr_col" name="drill_col_handle_6" type="mesh" mesh="drill_col_handle_6"/>
+  <geom class="dr_col" name="drill_col_handle_7" type="mesh" mesh="drill_col_handle_7"/>
+  <geom class="dr_col" name="drill_col_handle_8" type="mesh" mesh="drill_col_handle_8"/>
+  <site name="drill_grip_center" pos="-0.1555 0 -0.050" quat="0.5043442 0.5043442 0.4956177 -0.4956177" size="0.003" rgba="0 1 0 0"/>
+  <body name="foam_back_0a" pos="-0.185455 0.00684644 -0.0749396" quat="0.0066970 0.0142499 -0.0010471 0.9998755">
+    <geom class="dr_visual" mesh="drill_foam_back_0a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_0a_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_0a" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_0b" pos="-0.186009 0.000886657 -0.0749374" quat="0.0066970 0.0142499 -0.0010471 0.9998755">
+    <geom class="dr_visual" mesh="drill_foam_back_0b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_0b_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_0b" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_0c" pos="-0.186187 -0.00507816 -0.074946" quat="0.0066970 0.0142499 -0.0010471 0.9998755">
+    <geom class="dr_visual" mesh="drill_foam_back_0c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_0c_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_0c" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_1a" pos="-0.183314 0.00576577 -0.060748" quat="0.0046217 0.0852214 -0.0010635 0.9963508">
+    <geom class="dr_visual" mesh="drill_foam_back_1a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_1a_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_1a" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_1b" pos="-0.183797 -0.000196721 -0.0606825" quat="0.0046217 0.0852214 -0.0010635 0.9963508">
+    <geom class="dr_visual" mesh="drill_foam_back_1b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_1b_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_1b" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_1c" pos="-0.184076 -0.00616108 -0.060652" quat="0.0046217 0.0852214 -0.0010635 0.9963508">
+    <geom class="dr_visual" mesh="drill_foam_back_1c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_1c_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_1c" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_2a" pos="-0.1802 0.00503729 -0.0456478" quat="0.0267088 0.0891512 -0.0062580 0.9956403">
+    <geom class="dr_visual" mesh="drill_foam_back_2a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_2a_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_2a" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_2b" pos="-0.18075 -0.000908425 -0.0456528" quat="0.0267088 0.0891512 -0.0062580 0.9956403">
+    <geom class="dr_visual" mesh="drill_foam_back_2b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_2b_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_2b" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_2c" pos="-0.18121 -0.00685889 -0.0456741" quat="0.0267088 0.0891512 -0.0062580 0.9956403">
+    <geom class="dr_visual" mesh="drill_foam_back_2c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_2c_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_2c" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_3a" pos="-0.179202 0.00447208 -0.030776" quat="0.0256618 -0.0251847 -0.0029812 0.9993489">
+    <geom class="dr_visual" mesh="drill_foam_back_3a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_3a_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_3a" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_3b" pos="-0.179786 -0.00147224 -0.0308333" quat="0.0256618 -0.0251847 -0.0029812 0.9993489">
+    <geom class="dr_visual" mesh="drill_foam_back_3b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_3b_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_3b" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="foam_back_3c" pos="-0.180244 -0.00742307 -0.0308842" quat="0.0256618 -0.0251847 -0.0029812 0.9993489">
+    <geom class="dr_visual" mesh="drill_foam_back_3c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+    <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+    <joint name="foam_back_3c_squash" type="slide" axis="1 0 0" range="-0.00769 0" stiffness="1183.1" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+    <geom class="dr_foam" name="foam_back_3c" type="box" size="0.00549 0.00289 0.00704" rgba="0.1216 0.1176 0.1412 1"/>
+  </body>
+  <body name="drill_rotor" pos="0 -6e-05 -0.00239" quat="1.01263e-05 0.999976 -0.00150011 0.00675018">
+    <inertial pos="-0.03 0 0" mass="0.02" diaginertia="2e-6 4e-6 4e-6"/>
+    <joint name="drill_spindle" type="hinge" axis="1 0 0" armature="0.00025" damping="1e-4"/>
+    <geom class="dr_visual" mesh="drill_drill_rotor_chuck_red" rgba="0.5569 0.102 0.1882 1"/>
+    <geom class="dr_visual" mesh="drill_drill_rotor_yellow" rgba="0.9412 0.6902 0.1373 1"/>
+    <geom class="dr_col" name="drill_collar" type="cylinder" size="0.011 0.012" pos="-0.062 0 0" quat="0.7071068 0 0.7071068 0"/>
+    <geom class="dr_col" name="drill_shank" type="cylinder" size="0.0080 0.014" pos="-0.031 0 0" quat="0.7071068 0 0.7071068 0"/>
+    <geom class="dr_bit" name="drill_bit_w0a" type="box" size="0.00212 0.00420 0.00050" pos="-0.00216518 -0.000313643 0.000360805" quat="0.9234320 0.3452571 0.1569333 0.0586750"/>
+    <geom class="dr_bit" name="drill_bit_w0b" type="box" size="0.00212 0.00420 0.00050" pos="-0.00216518 0.000313643 -0.000360805" quat="0.9234320 0.3452571 -0.1569333 -0.0586750"/>
+    <geom class="dr_bit" name="drill_bit_w1a" type="box" size="0.00212 0.00420 0.00050" pos="-0.00216518 -0.000360805 -0.000313643" quat="0.4088314 0.8970987 0.0694792 0.1524581"/>
+    <geom class="dr_bit" name="drill_bit_w1b" type="box" size="0.00212 0.00420 0.00050" pos="-0.00216518 0.000360805 0.000313643" quat="0.4088314 0.8970987 -0.0694792 -0.1524581"/>
+    <geom class="dr_bit" name="drill_bit_00" type="box" size="0.00110 0.00440 0.00165" pos="-0.00490 0 0" quat="0.9366722 0.3502074 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_01" type="box" size="0.00110 0.00440 0.00165" pos="-0.00490 0 0" quat="0.4146932 0.9099613 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_10" type="box" size="0.00100 0.00580 0.00165" pos="-0.00700 0 0" quat="0.9366722 0.3502074 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_11" type="box" size="0.00100 0.00580 0.00165" pos="-0.00700 0 0" quat="0.4146932 0.9099613 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_20" type="box" size="0.00200 0.00720 0.00165" pos="-0.01000 0 0" quat="0.9366722 0.3502074 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_21" type="box" size="0.00200 0.00720 0.00165" pos="-0.01000 0 0" quat="0.4146932 0.9099613 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_30" type="box" size="0.00175 0.00800 0.00165" pos="-0.01375 0 0" quat="0.9366722 0.3502074 0.0000000 0.0000000"/>
+    <geom class="dr_bit" name="drill_bit_31" type="box" size="0.00175 0.00800 0.00165" pos="-0.01375 0 0" quat="0.4146932 0.9099613 0.0000000 0.0000000"/>
+    <site name="drill_bit_tip" pos="0 0 0" size="0.0015" rgba="1 0 0 0"/>
+  </body>
+  <body name="drill_trigger" pos="-0.138 0 -0.039" quat="1 0 0 0">
+    <inertial pos="0.003 0 -0.018" mass="0.01" diaginertia="1e-6 1e-6 3e-7"/>
+    <joint name="drill_trigger" type="hinge" axis="0 1 0" range="0 0.2129" stiffness="0.07" springref="-0.1" damping="2e-4" armature="1e-4" solreflimit="0.002 1" solimplimit="0.99 0.999 0.0005"/>
+    <geom class="dr_visual" mesh="drill_drill_trigger_yellow" rgba="0.9412 0.6902 0.1373 1"/>
+    <geom class="dr_col" name="drill_col_trigger" type="mesh" mesh="drill_col_trigger"/>
+    <body name="foam_front_0a" pos="0.0106103 -0.00421654 -0.0234129" quat="0.9981137 -0.0054021 -0.0577415 -0.0201455">
+      <geom class="dr_visual" mesh="drill_foam_front_0a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_0a_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_0a" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+    <body name="foam_front_0b" pos="0.0108146 0.000999269 -0.0234581" quat="0.9981137 -0.0054021 -0.0577415 -0.0201455">
+      <geom class="dr_visual" mesh="drill_foam_front_0b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_0b_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_0b" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+    <body name="foam_front_0c" pos="0.0110798 0.00621265 -0.0234962" quat="0.9981137 -0.0054021 -0.0577415 -0.0201455">
+      <geom class="dr_visual" mesh="drill_foam_front_0c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_0c_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_0c" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+    <body name="foam_front_1a" pos="0.00710796 -0.00408878 -0.00753312" quat="0.9974279 -0.0043013 -0.0698937 -0.0152938">
+      <geom class="dr_visual" mesh="drill_foam_front_1a_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_1a_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_1a" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+    <body name="foam_front_1b" pos="0.00770829 0.00111535 -0.007505" quat="0.9974279 -0.0043013 -0.0698937 -0.0152938">
+      <geom class="dr_visual" mesh="drill_foam_front_1b_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_1b_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_1b" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+    <body name="foam_front_1c" pos="0.00802195 0.00632815 -0.0075173" quat="0.9974279 -0.0043013 -0.0698937 -0.0152938">
+      <geom class="dr_visual" mesh="drill_foam_front_1c_vis" rgba="0.1216 0.1176 0.1412 1"/>
+      <inertial pos="0 0 0" mass="0.0005" diaginertia="1e-8 1e-8 1e-8"/>
+      <joint name="foam_front_1c_squash" type="slide" axis="1 0 0" range="-0.00609 0" stiffness="1418.4" damping="5.00" armature="0.01" solreflimit="0.003 1" solimplimit="0.95 0.99 0.001"/>
+      <geom class="dr_foam" name="foam_front_1c" type="box" size="0.00435 0.00253 0.00764" rgba="0.1216 0.1176 0.1412 1"/>
+    </body>
+  </body>
+</body>
+  </worldbody>
+  <contact>
+<exclude body1="drill" body2="foam_front_0a"/>
+<exclude body1="drill" body2="foam_front_0b"/>
+<exclude body1="drill" body2="foam_front_0c"/>
+<exclude body1="drill" body2="foam_front_1a"/>
+<exclude body1="drill" body2="foam_front_1b"/>
+<exclude body1="drill" body2="foam_front_1c"/>
+<exclude body1="drill_rotor" body2="drill_trigger"/>
+<exclude body1="drill_trigger" body2="foam_back_0a"/>
+<exclude body1="drill_trigger" body2="foam_back_0b"/>
+<exclude body1="drill_trigger" body2="foam_back_0c"/>
+<exclude body1="drill_trigger" body2="foam_back_1a"/>
+<exclude body1="drill_trigger" body2="foam_back_1b"/>
+<exclude body1="drill_trigger" body2="foam_back_1c"/>
+<exclude body1="drill_trigger" body2="foam_back_2a"/>
+<exclude body1="drill_trigger" body2="foam_back_2b"/>
+<exclude body1="drill_trigger" body2="foam_back_2c"/>
+<exclude body1="drill_trigger" body2="foam_back_3a"/>
+<exclude body1="drill_trigger" body2="foam_back_3b"/>
+<exclude body1="drill_trigger" body2="foam_back_3c"/>
+  </contact>
+  <actuator>
+<velocity name="drill_motor" joint="drill_spindle" kv="0.1" ctrlrange="-20 20" forcelimited="true" forcerange="-0.08 0.08"/>
+  </actuator>
+  <sensor>
+<jointpos name="trigger_angle" joint="drill_trigger"/>
+<jointvel name="spindle_speed" joint="drill_spindle"/>
+<actuatorfrc name="spindle_torque" actuator="drill_motor"/>
+  </sensor>
+</mujoco>

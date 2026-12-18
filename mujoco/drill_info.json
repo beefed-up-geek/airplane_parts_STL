@@ -1,0 +1,40 @@
+{
+ "mass_kg": 0.188,
+ "clutch_Nm": 0.08,
+ "motor_rad_s": 6.283185307179586,
+ "trigger_travel_rad": 0.2129301687433082,
+ "trigger_on_fraction": 0.6,
+ "trigger_spring_Nm_per_rad": 0.07,
+ "foam": {
+  "E_eff_Pa": 150000.0,
+  "cells": {
+   "foam_back_0a": 1183.1,
+   "foam_back_0b": 1183.1,
+   "foam_back_0c": 1183.1,
+   "foam_back_1a": 1183.1,
+   "foam_back_1b": 1183.1,
+   "foam_back_1c": 1183.1,
+   "foam_back_2a": 1183.1,
+   "foam_back_2b": 1183.1,
+   "foam_back_2c": 1183.1,
+   "foam_back_3a": 1183.1,
+   "foam_back_3b": 1183.1,
+   "foam_back_3c": 1183.1,
+   "foam_front_0a": 1418.4,
+   "foam_front_0b": 1418.4,
+   "foam_front_0c": 1418.4,
+   "foam_front_1a": 1418.4,
+   "foam_front_1b": 1418.4,
+   "foam_front_1c": 1418.4
+  },
+  "damping_Ns_per_m": 15.0,
+  "densification_strain": 0.7,
+  "friction": 1.1
+ },
+ "bit_arm_deg_in_rotor_frame": 41.0,
+ "com_drill_frame_m": [
+  -0.138,
+  0.0,
+  -0.039
+ ]
+}

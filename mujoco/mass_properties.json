@@ -1,0 +1,62 @@
+{
+ "source": "measured by the owner on the real parts (mass on a scale, centre of mass by balancing)",
+ "frame": "airplane frame, mm: +X nose, +Y left, +Z up, origin on the upper-wing bolt axis at nose-axis height; drill frame, mm: origin at the bit tip, +X along the bit, -Z towards the handle",
+ "airplane": {
+  "fuselage_with_propeller": {
+   "mass_g": 214,
+   "com_rule": "top view: centre of the 2nd screw hole from the rear",
+   "com_mm": [
+    -91.67,
+    -1.85,
+    -2.79
+   ],
+   "note": "includes the propeller bolt; propeller 16 g with its COM on the spin axis; height of the COM from the mesh (not measured)"
+  },
+  "upper_wing": {
+   "mass_g": 127,
+   "com_rule": "2/5 of the chord from the leading edge",
+   "com_mm": [
+    -14.29,
+    -0.05,
+    39.06
+   ]
+  },
+  "lower_wing": {
+   "mass_g": 122,
+   "com_rule": "2/5 of the chord from the leading edge",
+   "com_mm": [
+    -13.83,
+    0.03,
+    -38.73
+   ]
+  },
+  "landing_gear_with_wheels": {
+   "mass_g": 82,
+   "com_rule": "1 mm from the wheel axle towards the post",
+   "com_mm": [
+    -0.0,
+    0.0,
+    -81.14
+   ],
+   "split": {
+    "base_g": 40.3,
+    "each_wheel_g": 20.8,
+    "by": "mesh volume (uniform density)"
+   }
+  },
+  "bolt": {
+   "mass_g": 5,
+   "com_rule": "uniform material: volume centroid"
+  }
+ },
+ "drill": {
+  "mass_g": 188,
+  "com_rule": "start (top) of the trigger = trigger pivot",
+  "com_mm": [
+   -138.0,
+   0.0,
+   -39.0
+  ],
+  "note": "includes the foam pads, chuck and trigger"
+ }
+}

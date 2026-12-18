@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+MUJOCO_LOG.TXT
+# rendered by the tests with --video
+mujoco/tests/videos/
+
+# local only (old version, never pushed)
+legacy_v1/

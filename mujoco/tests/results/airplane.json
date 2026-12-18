@@ -1,0 +1,92 @@
+{
+ "bolts": {
+  "bolt_lower_wing": {
+   "turns_total": 1.81,
+   "time_s": 2.77,
+   "clamp_force_N": 7.97
+  },
+  "bolt_upper_wing": {
+   "turns_total": 0.68,
+   "time_s": 2.76,
+   "clamp_force_N": 0.81
+  }
+ },
+ "assembled_vs_reference_pose": {
+  "lower_wing": {
+   "shift_mm": 0.211,
+   "rot_deg": 0.661
+  },
+  "upper_wing": {
+   "shift_mm": 0.144,
+   "rot_deg": 0.398
+  }
+ },
+ "flip_shake": {
+  "max_part_shift_mm": {
+   "lower_wing": 0.227,
+   "upper_wing": 0.111
+  },
+  "max_part_rotation_deg": {
+   "lower_wing": 0.176,
+   "upper_wing": 0.237
+  },
+  "final_part_shift_mm": {
+   "lower_wing": 0.054,
+   "upper_wing": 0.026
+  },
+  "max_bolt_backoff_deg": {
+   "bolt_lower_wing": 1.585,
+   "bolt_upper_wing": 2.557
+  },
+  "final_bolt_slide_change_mm": {
+   "bolt_lower_wing": 0.0227,
+   "bolt_upper_wing": 0.0333
+  },
+  "max_propeller_axis_tilt_deg": 0.0,
+  "shake_peak_accel_g": [
+   0.77,
+   2.17
+  ],
+  "clamp_force_N_after": {
+   "bolt_lower_wing": 27.31,
+   "bolt_upper_wing": 1.84
+  }
+ },
+ "propeller": {
+  "peak_rev_s": 4.76,
+  "coast_time_s_to_0.05rev_s": 1.7,
+  "turns_coasting": 3.1,
+  "max_axis_tilt_deg": 0.0,
+  "final_rev_s": 0.045
+ },
+ "drop": {
+  "part_shift_after_drop_mm": {
+   "lower_wing": 0.006,
+   "upper_wing": 0.017
+  },
+  "part_rot_after_drop_deg": {
+   "lower_wing": 0.017,
+   "upper_wing": 0.011
+  },
+  "fuselage_pitch_on_table_deg": -11.36,
+  "fuselage_height_m": 0.1104
+ },
+ "sim": {
+  "timestep_s": 0.001,
+  "sim_time_s": 37.08,
+  "wall_time_s": 47.8,
+  "warnings": 0,
+  "mujoco": "4.1.0"
+ },
+ "checks": {
+  "bolts_backoff_under_5deg": true,
+  "bolts_creep_under_0.1mm": true,
+  "parts_within_2mm_2deg": true,
+  "parts_settle_within_1mm": true,
+  "propeller_spins_freely": true,
+  "propeller_axis_tilt_under_1deg": true,
+  "intact_after_drop": true,
+  "no_warnings": true
+ },
+ "pass": true
+}
