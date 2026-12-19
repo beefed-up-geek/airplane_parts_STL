@@ -1,0 +1,223 @@
+{
+ "parts": {
+  "chassis": {
+   "mesh_closed": true,
+   "edges_shared_by_4_faces": 0,
+   "volume_cm3": 174.206,
+   "mass_g": 182.464,
+   "density_g_cm3": 1.0474,
+   "centroid_of_uniform_solid_mm": [
+    81.049,
+    0.186,
+    34.633
+   ],
+   "model_com_mm": [
+    81.049,
+    0.186,
+    34.633
+   ],
+   "com_difference_mm": 0.0,
+   "principal_inertia_uniform_kg_m2": [
+    0.0001527,
+    0.001158,
+    0.001265
+   ],
+   "principal_inertia_model_kg_m2": [
+    0.0001527,
+    0.001158,
+    0.001265
+   ],
+   "inertia_tensor_max_rel_difference": 1e-06
+  },
+  "body": {
+   "mesh_closed": true,
+   "edges_shared_by_4_faces": 1,
+   "volume_cm3": 134.466,
+   "mass_g": 140.0,
+   "density_g_cm3": 1.0412,
+   "centroid_of_uniform_solid_mm": [
+    34.028,
+    0.082,
+    57.765
+   ],
+   "model_com_mm": [
+    34.028,
+    0.082,
+    57.765
+   ],
+   "com_difference_mm": 0.0,
+   "principal_inertia_uniform_kg_m2": [
+    0.0002692,
+    0.0005699,
+    0.0007744
+   ],
+   "principal_inertia_model_kg_m2": [
+    0.0002692,
+    0.0005699,
+    0.0007744
+   ],
+   "inertia_tensor_max_rel_difference": 0.0
+  },
+  "seat": {
+   "mesh_closed": true,
+   "edges_shared_by_4_faces": 1,
+   "volume_cm3": 51.198,
+   "mass_g": 54.0,
+   "density_g_cm3": 1.0547,
+   "centroid_of_uniform_solid_mm": [
+    22.017,
+    0.804,
+    67.453
+   ],
+   "model_com_mm": [
+    22.017,
+    0.804,
+    67.453
+   ],
+   "com_difference_mm": 0.0,
+   "principal_inertia_uniform_kg_m2": [
+    5.235e-05,
+    5.734e-05,
+    9.237e-05
+   ],
+   "principal_inertia_model_kg_m2": [
+    5.235e-05,
+    5.734e-05,
+    9.237e-05
+   ],
+   "inertia_tensor_max_rel_difference": 0.0
+  },
+  "trunk_lid": {
+   "mesh_closed": true,
+   "edges_shared_by_4_faces": 0,
+   "volume_cm3": 11.968,
+   "mass_g": 13.0,
+   "density_g_cm3": 1.0862,
+   "centroid_of_uniform_solid_mm": [
+    -61.899,
+    0.02,
+    62.269
+   ],
+   "model_com_mm": [
+    -61.899,
+    0.02,
+    62.269
+   ],
+   "com_difference_mm": 0.0,
+   "principal_inertia_uniform_kg_m2": [
+    3.042e-06,
+    6.261e-06,
+    8.015e-06
+   ],
+   "principal_inertia_model_kg_m2": [
+    3.042e-06,
+    6.261e-06,
+    8.015e-06
+   ],
+   "inertia_tensor_max_rel_difference": 0.0
+  },
+  "wheel": {
+   "mesh_closed": true,
+   "edges_shared_by_4_faces": 0,
+   "volume_cm3": 59.194,
+   "mass_g": 16.884,
+   "density_g_cm3": 0.2852,
+   "centroid_of_uniform_solid_mm": [
+    0.0,
+    0.0,
+    11.627
+   ],
+   "model_com_mm": [
+    0.0,
+    0.0,
+    11.627
+   ],
+   "com_difference_mm": 0.0,
+   "principal_inertia_uniform_kg_m2": [
+    5.085e-06,
+    5.085e-06,
+    8.245e-06
+   ],
+   "principal_inertia_model_kg_m2": [
+    5.085e-06,
+    5.085e-06,
+    8.245e-06
+   ],
+   "inertia_tensor_max_rel_difference": 4e-06
+  }
+ },
+ "measured_vs_model_g": {
+  "trunk_lid": [
+   13.0,
+   13.0
+  ],
+  "seat": [
+   54.0,
+   54.0
+  ],
+  "body": [
+   140.0,
+   140.0
+  ],
+  "chassis + 4 wheels": [
+   250.0,
+   250.0
+  ]
+ },
+ "density_spread_of_the_four_parts_g_cm3": [
+  1.0412,
+  1.0862
+ ],
+ "slope_5deg": {
+  "rolling_mass_kg": 0.4723,
+  "wheel_axis_inertia_kg_m2": 9.245e-06,
+  "acceleration_sim_m_s2": 0.6742,
+  "acceleration_theory_m_s2": 0.677,
+  "distance_m_in_1s": 0.5726,
+  "wheel_turns": [
+   3.042,
+   3.042,
+   3.043,
+   3.043
+  ],
+  "distance_over_radius_times_angle": [
+   0.9955,
+   0.9955,
+   0.9952,
+   0.9952
+  ]
+ },
+ "flat_push_0.5N_1s": {
+  "drift_at_rest_mm_in_1s": 0.0011,
+  "speed_after_push_m_s": 0.8821,
+  "speed_expected_m_s": 0.8832,
+  "distance_m_after_3s": 1.9212,
+  "wheel_turns": [
+   10.199,
+   10.199,
+   10.203,
+   10.203
+  ],
+  "distance_over_radius_times_angle": [
+   0.9964,
+   0.9964,
+   0.996,
+   0.996
+  ],
+  "sideways_mm": 0.132,
+  "wheel_speed_rev_s_at_end": [
+   3.194,
+   3.194,
+   3.195,
+   3.195
+  ]
+ },
+ "checks": {
+  "meshes_closed_and_model_equals_uniform_solid": true,
+  "masses_equal_measured": true,
+  "slope_acceleration_matches_rolling_theory": true,
+  "flat_rolls_without_slipping": true,
+  "no_warnings": true
+ },
+ "pass": true
+}
