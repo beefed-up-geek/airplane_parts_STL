@@ -2,51 +2,51 @@
  "bolts": {
   "bolt_1": {
    "socket": "socket_rear",
-   "turns_total": 3.2,
-   "time_s": 2.14,
-   "travel_mm": 14.43,
-   "seat_gap_mm": -0.103,
-   "time_trigger_to_seated_s": 1.49,
-   "time_thread_caught_to_seated_s": 1.38,
+   "turns_total": 3.21,
+   "time_s": 2.15,
+   "travel_mm": 14.46,
+   "seat_gap_mm": -0.131,
+   "time_trigger_to_seated_s": 1.5,
+   "time_thread_caught_to_seated_s": 1.39,
    "spindle_rev_s_while_driving": 2.368,
    "bolt_travel_speed_mm_s": 10.66,
    "mm_per_turn": 4.501,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.007,
+   "spindle_rev_s_when_seated": 0.013,
    "time_held_after_seated_s": 0.65,
-   "clamp_force_N": 32.38
+   "clamp_force_N": 45.0
   },
   "bolt_2": {
    "socket": "socket_middle",
    "turns_total": 4.86,
-   "time_s": 2.83,
-   "travel_mm": 21.86,
-   "seat_gap_mm": -0.043,
-   "time_trigger_to_seated_s": 2.18,
-   "time_thread_caught_to_seated_s": 2.07,
-   "spindle_rev_s_while_driving": 2.363,
-   "bolt_travel_speed_mm_s": 10.63,
+   "time_s": 2.84,
+   "travel_mm": 21.87,
+   "seat_gap_mm": -0.055,
+   "time_trigger_to_seated_s": 2.19,
+   "time_thread_caught_to_seated_s": 2.09,
+   "spindle_rev_s_while_driving": 2.366,
+   "bolt_travel_speed_mm_s": 10.65,
    "mm_per_turn": 4.501,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.007,
+   "spindle_rev_s_when_seated": 0.012,
    "time_held_after_seated_s": 0.65,
-   "clamp_force_N": 32.79
+   "clamp_force_N": 43.44
   },
   "bolt_3": {
    "socket": "socket_front",
    "turns_total": 3.61,
    "time_s": 2.35,
-   "travel_mm": 16.81,
-   "seat_gap_mm": -0.026,
+   "travel_mm": 16.82,
+   "seat_gap_mm": -0.033,
    "time_trigger_to_seated_s": 1.69,
    "time_thread_caught_to_seated_s": 1.6,
    "spindle_rev_s_while_driving": 2.377,
    "bolt_travel_speed_mm_s": 10.7,
    "mm_per_turn": 4.5,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.006,
+   "spindle_rev_s_when_seated": 0.013,
    "time_held_after_seated_s": 0.66,
-   "clamp_force_N": 34.62
+   "clamp_force_N": 48.69
   }
  },
  "loose_parts": {
@@ -82,33 +82,33 @@
  },
  "assembled_vs_reference_pose": {
   "body": {
-   "shift_mm": 0.266,
+   "shift_mm": 0.265,
    "rot_deg": 0.292
   },
   "seat": {
-   "shift_mm": 0.346,
-   "rot_deg": 0.216
+   "shift_mm": 0.358,
+   "rot_deg": 0.206
   },
   "trunk_lid": {
-   "shift_mm": 0.309,
-   "rot_deg": 0.086
+   "shift_mm": 0.38,
+   "rot_deg": 0.239
   }
  },
  "flip_shake": {
   "max_part_shift_mm": {
-   "body": 0.57,
-   "seat": 0.218,
-   "trunk_lid": 0.362
+   "body": 0.565,
+   "seat": 0.206,
+   "trunk_lid": 0.337
   },
   "max_part_rotation_deg": {
-   "body": 0.416,
-   "seat": 0.311,
-   "trunk_lid": 0.319
+   "body": 0.407,
+   "seat": 0.307,
+   "trunk_lid": 0.317
   },
   "final_part_shift_mm": {
-   "body": 0.102,
+   "body": 0.105,
    "seat": 0.144,
-   "trunk_lid": 0.351
+   "trunk_lid": 0.334
   },
   "max_bolt_backoff_deg": {
    "bolt_1": 0.0,
@@ -116,7 +116,7 @@
    "bolt_3": 0.0
   },
   "final_bolt_slide_change_mm": {
-   "bolt_1": 0.0023,
+   "bolt_1": 0.0,
    "bolt_2": -0.0016,
    "bolt_3": 0.0
   },
@@ -126,9 +126,9 @@
    2.17
   ],
   "clamp_force_N_after": {
-   "bolt_1": 33.59,
-   "bolt_2": 31.59,
-   "bolt_3": 34.62
+   "bolt_1": 45.0,
+   "bolt_2": 42.23,
+   "bolt_3": 48.69
   }
  },
  "free_wheel": {
@@ -137,14 +137,14 @@
  },
  "drop": {
   "part_shift_after_drop_mm": {
-   "body": 0.008,
+   "body": 0.009,
    "seat": 0.002,
    "trunk_lid": 0.001
   },
   "part_rot_after_drop_deg": {
    "body": 0.009,
-   "seat": 0.006,
-   "trunk_lid": 0.0
+   "seat": 0.007,
+   "trunk_lid": 0.001
   },
   "chassis_height_m": -0.00021,
   "tilt_deg": 0.011
@@ -167,15 +167,15 @@
   "sideways_drift_mm": 0.06,
   "still_moving_m_s": 0.654,
   "part_shift_mm": {
-   "body": 0.091,
+   "body": 0.094,
    "seat": 0.148,
-   "trunk_lid": 0.353
+   "trunk_lid": 0.336
   }
  },
  "sim": {
   "timestep_s": 0.001,
-  "sim_time_s": 70.09,
-  "wall_time_s": 87.7,
+  "sim_time_s": 70.11,
+  "wall_time_s": 87.3,
   "warnings": 0,
   "mujoco": "4.1.0"
  },
@@ -226,17 +226,17 @@
    "drill: bolt_2 clamps the seat to the middle post"
   ],
   [
-   32.18,
+   32.21,
    "1. \uc870\ub9bd / Assembly",
    "bolt_3 into the front post"
   ],
   [
-   36.23,
+   36.27,
    "1. \uc870\ub9bd / Assembly",
    "drill: bolt_3 threads into the front post"
   ],
   [
-   42.87,
+   42.9,
    "1. \uc870\ub9bd / Assembly",
    "hands off the parts: only the three bolts hold them on the chassis"
   ],
@@ -246,12 +246,12 @@
    "lifted by the chassis"
   ],
   [
-   45.37,
+   45.41,
    "2. \ub4a4\uc9d1\uae30 / Flip",
    "upside down"
   ],
   [
-   48.08,
+   48.11,
    "2. \ub4a4\uc9d1\uae30 / Flip",
    "nose down"
   ],
@@ -261,12 +261,12 @@
    "nose up, then on its side"
   ],
   [
-   55.37,
+   55.41,
    "3. \ud754\ub4e4\uae30 / Shake",
    "hand shake: 12 mm @ 4 Hz (peak 0.8 g) + 12 deg wobble"
   ],
   [
-   58.77,
+   58.81,
    "3. \ud754\ub4e4\uae30 / Shake",
    "vigorous: 15 mm @ 6 Hz (peak 2.2 g) + 20 deg wobble"
   ],
@@ -276,12 +276,12 @@
    "one wheel is spun by a torque pulse while the car is held up"
   ],
   [
-   64.61,
+   64.65,
    "4. \ubc14\ud034 / Wheels",
    "back on the floor"
   ],
   [
-   66.1,
+   66.13,
    "5. \ub099\ud558 / Drop",
    "the hand lets go 3 cm above the floor"
   ],

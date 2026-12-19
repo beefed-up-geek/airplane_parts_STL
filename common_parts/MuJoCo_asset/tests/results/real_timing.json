@@ -77,31 +77,31 @@
   "string_pull_test": {
    "method": "a string tied to the yellow bit holder, its other end on a spring gauge; drill switched on until the clutch slipped",
    "gauge_N": 8.0,
-   "string_on": "the yellow bit holder's shaft, 18.2 mm across (the 32.6 mm collar behind it would give 0.13 N m)",
-   "radius_m": 0.0094,
-   "radius_note": "9.1 mm shaft radius + about 0.3 mm for the string",
-   "clutch_Nm": 0.075
+   "string_on": "the thick ring of the yellow bit holder, 32.6 mm across",
+   "radius_m": 0.0166,
+   "radius_note": "16.3 mm ring radius + about 0.3 mm for the string",
+   "clutch_Nm": 0.133
   }
  },
  "simulation": {
   "string_pull_test": {
    "gauge_200N_per_m": {
-    "gauge_mean_N": 6.94,
-    "gauge_low_N": 4.41,
-    "gauge_peak_N": 9.11,
-    "static_clutch_torque_over_radius_N": 7.98
+    "gauge_mean_N": 6.85,
+    "gauge_low_N": 4.43,
+    "gauge_peak_N": 8.96,
+    "static_clutch_torque_over_radius_N": 8.01
    },
    "gauge_100N_per_m": {
-    "gauge_mean_N": 6.64,
-    "gauge_low_N": 4.84,
-    "gauge_peak_N": 8.74,
-    "static_clutch_torque_over_radius_N": 7.98
+    "gauge_mean_N": 6.79,
+    "gauge_low_N": 4.72,
+    "gauge_peak_N": 8.66,
+    "static_clutch_torque_over_radius_N": 8.01
    },
    "gauge_400N_per_m": {
-    "gauge_mean_N": 6.91,
-    "gauge_low_N": 3.77,
-    "gauge_peak_N": 9.63,
-    "static_clutch_torque_over_radius_N": 7.98
+    "gauge_mean_N": 6.72,
+    "gauge_low_N": 3.57,
+    "gauge_peak_N": 9.39,
+    "static_clutch_torque_over_radius_N": 8.01
    },
    "real_drill_gauge_N": 8.0
   },
@@ -111,14 +111,14 @@
    "mean_rev_s_first_0.25s": 1.62,
    "rev_s_against_thread_friction_0.006Nm": 2.391,
    "rev_s_against_0.02Nm": 2.305,
-   "spindle_rev_s_held_still": 0.002,
+   "spindle_rev_s_held_still": 0.0035,
    "clutch_slipping_when_held": true,
    "clutch_clicks_per_s": 16.2,
    "torque_limit_range_Nm": [
-    0.0489,
-    0.075
+    0.0866,
+    0.133
    ],
-   "time_to_stop_after_release_s": 0.048,
+   "time_to_stop_after_release_s": 0.045,
    "reverse_rev_s": -2.425
   },
   "bolts": {
@@ -126,23 +126,23 @@
     "sim_turns_per_s": 2.368,
     "sim_mm_per_turn": 4.501,
     "sim_mm_per_s": 10.66,
-    "sim_seconds_thread_caught_to_seated": 1.38,
-    "sim_seconds_trigger_to_seated": 1.49,
+    "sim_seconds_thread_caught_to_seated": 1.39,
+    "sim_seconds_trigger_to_seated": 1.5,
     "sim_travel_while_driven_mm": 14.35,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.007,
+    "sim_spindle_rev_s_when_seated": 0.013,
     "video_seconds_to_seated": 1.3,
     "video_travel_while_driven_mm": 14.7
    },
    "roadster_middle": {
-    "sim_turns_per_s": 2.363,
+    "sim_turns_per_s": 2.366,
     "sim_mm_per_turn": 4.501,
-    "sim_mm_per_s": 10.63,
-    "sim_seconds_thread_caught_to_seated": 2.07,
-    "sim_seconds_trigger_to_seated": 2.18,
+    "sim_mm_per_s": 10.65,
+    "sim_seconds_thread_caught_to_seated": 2.09,
+    "sim_seconds_trigger_to_seated": 2.19,
     "sim_travel_while_driven_mm": 21.84,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.007,
+    "sim_spindle_rev_s_when_seated": 0.012,
     "video_seconds_to_seated": 2.1,
     "video_travel_while_driven_mm": 22.2
    },
@@ -154,7 +154,7 @@
     "sim_seconds_trigger_to_seated": 1.69,
     "sim_travel_while_driven_mm": 16.81,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.006,
+    "sim_spindle_rev_s_when_seated": 0.013,
     "video_seconds_to_seated": 1.4,
     "video_travel_while_driven_mm": 14.3
    },
@@ -162,42 +162,42 @@
     "sim_turns_per_s": 2.361,
     "sim_mm_per_turn": 4.5,
     "sim_mm_per_s": 10.62,
-    "sim_seconds_thread_caught_to_seated": 1.19,
-    "sim_seconds_trigger_to_seated": 1.59,
+    "sim_seconds_thread_caught_to_seated": 1.26,
+    "sim_seconds_trigger_to_seated": 1.66,
     "sim_travel_while_driven_mm": 11.2,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.043,
+    "sim_spindle_rev_s_when_seated": 0.026,
     "video_seconds_to_seated": 1.35,
     "video_travel_while_driven_mm": 11.2
    },
    "airplane_upper_wing": {
-    "sim_turns_per_s": 2.278,
-    "sim_mm_per_turn": 4.502,
-    "sim_mm_per_s": 10.26,
-    "sim_seconds_thread_caught_to_seated": 0.77,
-    "sim_seconds_trigger_to_seated": 1.07,
+    "sim_turns_per_s": 2.129,
+    "sim_mm_per_turn": 4.512,
+    "sim_mm_per_s": 9.6,
+    "sim_seconds_thread_caught_to_seated": 0.85,
+    "sim_seconds_trigger_to_seated": 1.18,
     "sim_travel_while_driven_mm": 7.3,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.014,
+    "sim_spindle_rev_s_when_seated": 0.032,
     "video_seconds_to_seated": 0.85,
     "video_travel_while_driven_mm": 7.3
    },
    "airplane_top_rear": {
-    "sim_turns_per_s": 2.368,
+    "sim_turns_per_s": 2.366,
     "sim_mm_per_turn": 4.501,
-    "sim_mm_per_s": 10.66,
-    "sim_seconds_thread_caught_to_seated": 2.7,
-    "sim_seconds_trigger_to_seated": 2.79,
+    "sim_mm_per_s": 10.65,
+    "sim_seconds_thread_caught_to_seated": 2.72,
+    "sim_seconds_trigger_to_seated": 2.81,
     "sim_travel_while_driven_mm": 28.3,
     "sim_clutch_clicks_per_s": 15.8,
-    "sim_spindle_rev_s_when_seated": 0.008
+    "sim_spindle_rev_s_when_seated": 0.013
    }
   },
   "seconds_to_seated_sim_minus_video": {
-   "roadster_rear": 0.08,
-   "roadster_middle": -0.03,
-   "airplane_lower_wing": -0.16,
-   "airplane_upper_wing": -0.08
+   "roadster_rear": 0.09,
+   "roadster_middle": -0.01,
+   "airplane_lower_wing": -0.09,
+   "airplane_upper_wing": 0.0
   },
   "travel_while_driven_sim_minus_video_mm": {
    "roadster_rear": -0.35,
@@ -207,9 +207,9 @@
   },
   "tighten_hold_loosen": {
    "clamp_force_N_at_clutch_torque": {
-    "socket_rear": 23.4,
-    "socket_middle": 23.8,
-    "socket_front": 25.2
+    "socket_rear": 45.5,
+    "socket_middle": 46.0,
+    "socket_front": 45.8
    },
    "backoff_deg_in_3s_without_drill": {
     "socket_rear": 0.0,

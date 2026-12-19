@@ -206,7 +206,8 @@ def drive(bolt, handle_dir, caption, bolt_hand_until_contact=False, let_go=None)
         if bolt_hand_until_contact and contact_t is None and depth < 0.0125:
             contact_t = T[0]; H[bolt].release(d)
         if let_go and so.engaged and d.qpos[so.qs] < 0.0015:     # the bolt head is about to touch: the hand lets the bolt pull the stack together
-            H[let_go].release(d); let_go = None
+            for u in ([let_go] if isinstance(let_go, str) else let_go): H[u].release(d)
+            let_go = None
         if DC.slipping and so.engaged and d.qpos[so.qs] < 0.0006:
             slip_t = slip_t or T[0]
         else:
@@ -285,8 +286,21 @@ step(int(0.2 / DT), hold_fus)
 H["upper_wing"].release(d); step(int(0.3 / DT), hold_fus)      # the upper wing rests in its saddle
 if VIDEO: cam.target(lookat=P0 + [-0.03, 0, 0.05], distance=0.6, azimuth=150, elevation=-35)
 state["caption"] = "bolt_1 from above into the front top hole"
+# as by hand: line the upper wing's hole up with the landing-gear post below and hold it there until bolt_1 has pulled
+# the stack together.  The hole leaves only 0.45 mm around the shank; resting freely in its saddle (or placed by the
+# fuselage alone) it sits 0.5-2 mm off the post's axis, and the shank would catch in it.
+BORE_UW = [g for g in range(m.ngeom) if m.geom(g).name.startswith("bore_socket_upper_wing_")]
+def bore_offset():
+    """Centre of the upper wing's hole relative to the post's axis (socket frame x, y), m."""
+    o, R = S["socket_upper_wing"].frame(d)
+    return np.array([R.T @ (d.geom_xpos[g] - o) for g in BORE_UW])[:, :2].mean(0), R
+H["upper_wing"].grab(d); p, R = target("upper_wing"); move("upper_wing", [(p, R, 0.5)])
+for _ in range(3):
+    c, Rs = bore_offset(); p = d.mocap_pos[H["upper_wing"].mid] - Rs[:, :2] @ c
+    move("upper_wing", [(p, R, 0.3)])
+summary["upper_wing_hole_off_post_axis_mm"] = round(float(np.linalg.norm(bore_offset()[0]) * 1000), 3)
 cap["bolt_1"] = insert_bolt("bolt_1", [([0.16, -0.10, 0.62], 0.8), ([0.0, 0.0, 0.62], 0.8)])
-summary["bolts"]["bolt_1"] = drive("bolt_1", [0, 1, 0], "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post", let_go="lower_wing")
+summary["bolts"]["bolt_1"] = drive("bolt_1", [0, 1, 0], "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post", let_go=("lower_wing", "upper_wing"))
 state["caption"] = "bolt_2 into the second top hole"
 cap["bolt_2"] = insert_bolt("bolt_2", [([0.16, -0.05, 0.62], 0.8), ([-0.09, 0.0, 0.62], 0.8)])
 summary["bolts"]["bolt_2"] = drive("bolt_2", [-1, 0, 0], "drill: bolt_2 threads into the fuselage")

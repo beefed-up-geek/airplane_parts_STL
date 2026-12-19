@@ -1,6 +1,6 @@
 {
  "mass_kg": 0.188,
- "clutch_Nm": 0.075,
+ "clutch_Nm": 0.133,
  "motor_rad_s": 15.312,
  "motor_Nm_per_rad_s": 0.0258,
  "speed_driving_a_bolt_rev_s": 2.4,
@@ -120,10 +120,10 @@
   "string_pull_test": {
    "method": "a string tied to the yellow bit holder, its other end on a spring gauge; drill switched on until the clutch slipped",
    "gauge_N": 8.0,
-   "string_on": "the yellow bit holder's shaft, 18.2 mm across (the 32.6 mm collar behind it would give 0.13 N m)",
-   "radius_m": 0.0094,
-   "radius_note": "9.1 mm shaft radius + about 0.3 mm for the string",
-   "clutch_Nm": 0.075
+   "string_on": "the thick ring of the yellow bit holder, 32.6 mm across",
+   "radius_m": 0.0166,
+   "radius_note": "16.3 mm ring radius + about 0.3 mm for the string",
+   "clutch_Nm": 0.133
   }
  }
 }

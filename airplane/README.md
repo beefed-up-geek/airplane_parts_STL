@@ -17,7 +17,7 @@
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="assembly/step_05.jpg" width="100%"><br><b>5. 윗날개 얹기</b><br>윗날개를 몸통 위에 내려놓습니다.</td>
-<td width="50%" valign="top"><img src="assembly/step_06.jpg" width="100%"><br><b>6. 볼트 ②: 위 앞 구멍</b><br>위에서 볼트를 넣습니다(<code>socket_upper_wing</code>).</td>
+<td width="50%" valign="top"><img src="assembly/step_06.jpg" width="100%"><br><b>6. 볼트 ②: 위 앞 구멍</b><br>윗날개 구멍을 아래 바퀴 베이스 기둥과 일직선으로 맞춰 잡은 채 위에서 볼트를 넣습니다(<code>socket_upper_wing</code>). 구멍과 볼트 사이 틈이 0.45 mm뿐이라 맞추지 않으면 볼트가 걸립니다.</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="assembly/step_07.jpg" width="100%"><br><b>7. 드릴로 조이기</b><br>볼트가 윗날개와 몸통을 지나 바퀴 베이스 기둥의 나사에 물립니다. 세 부품이 한 번에 묶입니다.</td>

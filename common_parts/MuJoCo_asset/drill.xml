@@ -225,7 +225,7 @@
 <exclude body1="drill_trigger" body2="foam_back_3c"/>
   </contact>
   <actuator>
-<velocity name="drill_motor" joint="drill_spindle" kv="0.0258" ctrlrange="-20 20" forcelimited="true" forcerange="-0.075 0.075"/>
+<velocity name="drill_motor" joint="drill_spindle" kv="0.0258" ctrlrange="-20 20" forcelimited="true" forcerange="-0.133 0.133"/>
   </actuator>
   <sensor>
 <jointpos name="trigger_angle" joint="drill_trigger"/>
