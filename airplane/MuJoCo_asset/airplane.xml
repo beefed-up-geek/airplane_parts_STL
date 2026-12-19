@@ -2660,6 +2660,17 @@
 <geom class="ap_tile" name="tile_fuselage_lower_wing_356" mesh="tile_fuselage_lower_wing_356" contype="16" conaffinity="16"/>
 <geom class="ap_tile" name="tile_fuselage_lower_wing_357" mesh="tile_fuselage_lower_wing_357" contype="16" conaffinity="16"/>
 <geom class="ap_tile" name="tile_fuselage_lower_wing_358" mesh="tile_fuselage_lower_wing_358" contype="16" conaffinity="16"/>
+  <!-- the fuselage belly around the rear bolt bearing on the lower wing (where the bolt pulls the wing up) -->
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_00" type="box" size="0.00173 0.00078 0.00050" pos="-0.054139 -0.013174 -0.027227" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_01" type="box" size="0.00170 0.00061 0.00050" pos="-0.050723 -0.014608 -0.026969" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_02" type="box" size="0.00165 0.00096 0.00050" pos="-0.047015 -0.014882 -0.026686" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_03" type="box" size="0.00137 0.00088 0.00050" pos="-0.046745 0.012559 -0.026791" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_04" type="box" size="0.00160 0.00081 0.00050" pos="-0.043648 -0.015084 -0.026441" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_05" type="box" size="0.00163 0.00067 0.00050" pos="-0.043576 0.012874 -0.026242" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_06" type="box" size="0.00163 0.00074 0.00050" pos="-0.040328 -0.014926 -0.026176" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_07" type="box" size="0.00146 0.00067 0.00050" pos="-0.040284 0.013144 -0.026036" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_08" type="box" size="0.00170 0.00115 0.00050" pos="-0.036714 -0.015224 -0.025868" contype="16" conaffinity="16"/>
+  <geom class="ap_tile" name="boss_fuselage_lower_wing_09" type="box" size="0.00160 0.00088 0.00050" pos="-0.036515 0.013639 -0.026325" contype="16" conaffinity="16"/>
 <geom class="ap_tile" name="tile_fuselage_landing_gear_000" mesh="tile_fuselage_landing_gear_000" contype="32" conaffinity="32"/>
 <geom class="ap_tile" name="tile_fuselage_landing_gear_001" mesh="tile_fuselage_landing_gear_001" contype="32" conaffinity="32"/>
 <geom class="ap_tile" name="tile_fuselage_landing_gear_002" mesh="tile_fuselage_landing_gear_002" contype="32" conaffinity="32"/>
@@ -2923,9 +2934,8 @@
     <inertial pos="-4.17704e-06 -1.01659e-05 -0.00364729" mass="0.005" fullinertia="9.39015e-07 9.38949e-07 2.19636e-07 -1.31168e-11 8.31412e-10 -8.9746e-10" />
     <geom class="ap_visual" mesh="bolt__bolt_gray" rgba="0.7059 0.7137 0.7216 1"/>
   </body>
-  <body name="propeller" pos="0.0483508 0.000544 0" quat="0.5 0.5 0.5 0.5">
+  <body name="propeller" pos="0.0483508 0.000544 0" quat="0.5927270 0.3855836 0.5927270 0.3855836">
     <inertial pos="5.421011e-19 0 0.00739924" mass="0.016" fullinertia="8.39326e-06 8.90338e-06 1.69949e-05 3.74795e-09 -3.89254e-09 4.44743e-08" />
-    <joint name="propeller_spin" type="hinge" pos="4.44089e-19 0 0.00389282" axis="0 0 1" damping="2e-5" frictionloss="1e-4" armature="1e-6"/>
     <geom class="ap_visual" mesh="propeller__yellow" rgba="0.9412 0.6902 0.1373 1"/>
     <geom class="ap_hull" name="hull_propeller_00" mesh="hull_propeller_00"/>
     <geom class="ap_hull" name="hull_propeller_01" mesh="hull_propeller_01"/>
@@ -3961,31 +3971,11 @@
   <geom class="ap_bolt" name="bolt_2_c_flange" size="0.011 0.00135" pos="0 0 0.00135"/>
   <geom class="ap_bolt" name="bolt_2_c_shank" size="0.006 0.01465" pos="0 0 -0.01465"/>
 </body>
-<body name="bolt_3" pos="0.15991 0.00171 -0.10125" quat="0.763473 0.645824 -0.003340 0.002850">
-  <inertial pos="-4.17704e-06 -1.01659e-05 -0.00364729" mass="0.005" fullinertia="9.39015e-07 9.38949e-07 2.19636e-07 -1.31168e-11 8.31412e-10 -8.9746e-10" />
-  <freejoint name="bolt_3_free"/>
-  <geom class="ap_visual" mesh="bolt__bolt_gray" rgba="0.7059 0.7137 0.7216 1"/>
-  <geom class="ap_recess" name="bolt_3_rq0" size="0.002 0.002 0.006750" pos="0.001464 0.005464 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rq1" size="0.002 0.002 0.006750" pos="0.005464 -0.001464 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rq2" size="0.002 0.002 0.006750" pos="-0.005464 0.001464 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rq3" size="0.002 0.002 0.006750" pos="-0.001464 -0.005464 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rt4" size="0.0004 0.002 0.006750" pos="0.007448 0.004300 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rt5" size="0.0004 0.002 0.006750" pos="-0.007448 -0.004300 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rt6" size="0.002 0.0004 0.006750" pos="-0.004300 0.007448 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_rt7" size="0.002 0.0004 0.006750" pos="0.004300 -0.007448 0.008450" quat="0.9659258 0 0 0.2588190"/>
-  <geom class="ap_recess" name="bolt_3_floor" type="cylinder" size="0.008 0.0005" pos="0 0 0.0012"/>
-  <site name="bolt_3_head" pos="0 0 0.0152" size="0.002" rgba="1 1 0 0"/>
-  <site name="bolt_3_tip" pos="0 0 -0.0293" size="0.002" rgba="1 1 0 0"/>
-  <geom class="ap_bolt" name="bolt_3_c_head" size="0.0092 0.0062" pos="0 0 0.0090"/>
-  <geom class="ap_bolt" name="bolt_3_c_flange" size="0.011 0.00135" pos="0 0 0.00135"/>
-  <geom class="ap_bolt" name="bolt_3_c_shank" size="0.006 0.01465" pos="0 0 -0.01465"/>
-</body>
 <body name="mocap_fuselage" mocap="true" pos="0.01480 -0.01505 -0.06505" quat="0.994475 -0.005429 0.093838 -0.046739"/>
 <body name="mocap_lower_wing" mocap="true" pos="-0.00232 -0.26005 -0.07542" quat="0.004373 0.919600 0.013659 0.392594"/>
 <body name="mocap_upper_wing" mocap="true" pos="-0.00651 0.24000 -0.08666" quat="0.993942 0.000080 -0.109899 -0.000990"/>
 <body name="mocap_bolt_1" mocap="true" pos="0.15991 -0.09829 -0.10125" quat="0.763473 0.645824 -0.003340 0.002850"/>
 <body name="mocap_bolt_2" mocap="true" pos="0.15991 -0.04829 -0.10125" quat="0.763473 0.645824 -0.003340 0.002850"/>
-<body name="mocap_bolt_3" mocap="true" pos="0.15991 0.00171 -0.10125" quat="0.763473 0.645824 -0.003340 0.002850"/>
     </frame>
   </worldbody>
   <contact>
@@ -4053,7 +4043,6 @@
 <weld name="hold_upper_wing" body1="mocap_upper_wing" body2="upper_wing" relpose="0 0 0 1 0 0 0" active="false" solref="0.005 1"/>
 <weld name="hold_bolt_1" body1="mocap_bolt_1" body2="bolt_1" relpose="0 0 0 1 0 0 0" active="false" solref="0.005 1"/>
 <weld name="hold_bolt_2" body1="mocap_bolt_2" body2="bolt_2" relpose="0 0 0 1 0 0 0" active="false" solref="0.005 1"/>
-<weld name="hold_bolt_3" body1="mocap_bolt_3" body2="bolt_3" relpose="0 0 0 1 0 0 0" active="false" solref="0.005 1"/>
 <joint name="socket_upper_wing_park" joint1="socket_upper_wing_slide" polycoef="0 0 0 0 0" solref="0.002 1" solimp="0.999 0.9999 0.001"/>
 <weld name="socket_upper_wing_grip" body1="socket_upper_wing" body2="bolt_1" relpose="0 0 0 1 0 0 0" active="false" solref="0.002 1" solimp="0.99 0.999 0.0005"/>
 <tendon name="socket_top_rear_thread" tendon1="socket_top_rear_helix" polycoef="0 0 0 0 0" active="false" solref="0.002 1" solimp="0.999 0.9999 0.001"/>

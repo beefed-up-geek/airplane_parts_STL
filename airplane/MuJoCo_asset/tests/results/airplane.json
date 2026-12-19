@@ -1,51 +1,35 @@
 {
  "bolts": {
-  "bolt_3": {
+  "bolt_1": {
    "socket": "socket_lower_wing",
-   "turns_total": 3.51,
-   "time_s": 2.32,
-   "travel_mm": 28.23,
-   "seat_gap_mm": -1.398,
-   "clamp_force_N": 38.35,
-   "time_trigger_to_seated_s": 1.66,
-   "time_thread_caught_to_seated_s": 1.26,
-   "spindle_rev_s_while_driving": 2.361,
-   "bolt_travel_speed_mm_s": 10.62,
+   "turns_total": 2.51,
+   "time_s": 1.85,
+   "travel_mm": 11.29,
+   "seat_gap_mm": -0.118,
+   "clamp_force_N": 42.26,
+   "time_trigger_to_seated_s": 1.2,
+   "time_thread_caught_to_seated_s": 1.09,
+   "spindle_rev_s_while_driving": 2.374,
+   "bolt_travel_speed_mm_s": 10.68,
    "mm_per_turn": 4.5,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.026,
-   "time_held_after_seated_s": 0.66
-  },
-  "bolt_1": {
-   "socket": "socket_upper_wing",
-   "turns_total": 2.05,
-   "time_s": 1.83,
-   "travel_mm": 18.71,
-   "seat_gap_mm": -0.388,
-   "clamp_force_N": 31.19,
-   "time_trigger_to_seated_s": 1.18,
-   "time_thread_caught_to_seated_s": 0.85,
-   "spindle_rev_s_while_driving": 2.129,
-   "bolt_travel_speed_mm_s": 9.6,
-   "mm_per_turn": 4.512,
-   "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.032,
+   "spindle_rev_s_when_seated": 0.017,
    "time_held_after_seated_s": 0.65
   },
   "bolt_2": {
-   "socket": "socket_top_rear",
-   "turns_total": 6.19,
-   "time_s": 3.47,
-   "travel_mm": 28.36,
-   "seat_gap_mm": -0.084,
-   "clamp_force_N": 48.08,
-   "time_trigger_to_seated_s": 2.81,
-   "time_thread_caught_to_seated_s": 2.72,
-   "spindle_rev_s_while_driving": 2.366,
-   "bolt_travel_speed_mm_s": 10.65,
-   "mm_per_turn": 4.501,
+   "socket": "socket_upper_wing",
+   "turns_total": 1.64,
+   "time_s": 1.48,
+   "travel_mm": 7.5,
+   "seat_gap_mm": -0.225,
+   "clamp_force_N": 28.38,
+   "time_trigger_to_seated_s": 0.82,
+   "time_thread_caught_to_seated_s": 0.74,
+   "spindle_rev_s_while_driving": 2.307,
+   "bolt_travel_speed_mm_s": 10.38,
+   "mm_per_turn": 4.498,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.013,
+   "spindle_rev_s_when_seated": 0.04,
    "time_held_after_seated_s": 0.66
   }
  },
@@ -53,87 +37,100 @@
   "moved_mm_when_fuselage_lifted": {
    "lower_wing": 0.0,
    "upper_wing": 0.001,
-   "bolt_3": 0.003,
    "bolt_1": 0.244,
    "bolt_2": 0.012
   },
   "max_speed_at_rest": 0.01489,
   "sockets_empty": true
  },
- "upper_wing_hole_off_post_axis_mm": 0.573,
+ "lower_wing_on_bolt_1_alone": {
+  "upside_down": {
+   "shift_mm": 0.208,
+   "rot_deg": 0.356,
+   "clamp_N": 41.91
+  },
+  "right_side_up": {
+   "shift_mm": 0.2,
+   "rot_deg": 0.413,
+   "clamp_N": 42.05
+  }
+ },
+ "upper_wing_hole_off_post_axis_mm": 0.048,
  "captured_on_insertion": {
-  "bolt_3": true,
   "bolt_1": true,
   "bolt_2": true
  },
  "assembled_vs_reference_pose": {
   "lower_wing": {
-   "shift_mm": 1.244,
-   "rot_deg": 1.307
+   "shift_mm": 0.211,
+   "rot_deg": 0.361
   },
   "upper_wing": {
-   "shift_mm": 0.329,
-   "rot_deg": 0.534
+   "shift_mm": 0.79,
+   "rot_deg": 0.888
   }
  },
  "flip_shake": {
   "max_part_shift_mm": {
-   "lower_wing": 0.404,
-   "upper_wing": 0.167
+   "lower_wing": 0.365,
+   "upper_wing": 0.191
   },
   "max_part_rotation_deg": {
-   "lower_wing": 0.957,
-   "upper_wing": 0.275
+   "lower_wing": 0.599,
+   "upper_wing": 0.478
   },
   "final_part_shift_mm": {
-   "lower_wing": 0.403,
-   "upper_wing": 0.025
+   "lower_wing": 0.3,
+   "upper_wing": 0.163
   },
   "max_bolt_backoff_deg": {
-   "bolt_3": 0.001,
-   "bolt_1": 0.13,
-   "bolt_2": 0.0
+   "bolt_1": 0.0,
+   "bolt_2": 0.001
   },
   "final_bolt_slide_change_mm": {
-   "bolt_3": 0.0076,
-   "bolt_1": 0.006,
-   "bolt_2": 0.0
+   "bolt_1": 0.0046,
+   "bolt_2": 0.028
   },
   "bolts_still_in_their_holes": true,
-  "max_propeller_axis_tilt_deg": 0.0,
+  "max_propeller_turn_from_Y_deg": 0.004,
   "shake_peak_accel_g": [
    0.77,
    2.17
   ],
   "clamp_force_N_after": {
-   "bolt_3": 44.64,
-   "bolt_1": 31.18,
-   "bolt_2": 48.08
+   "bolt_1": 46.72,
+   "bolt_2": 39.07
   }
  },
  "propeller": {
-  "peak_rev_s": 4.76,
-  "coast_time_s_to_0.05rev_s": 1.7,
-  "turns_coasting": 3.2,
-  "max_axis_tilt_deg": 0.0,
-  "final_rev_s": 0.045
+  "blade_angles_deg": [
+   30.0,
+   150.0,
+   -90.0
+  ],
+  "target_Y_deg": [
+   30.0,
+   150.0,
+   -90.0
+  ],
+  "max_turn_under_0.02Nm_twist_deg": 0.0036
  },
  "drop": {
   "part_shift_after_drop_mm": {
-   "lower_wing": 0.001,
-   "upper_wing": 0.001
+   "lower_wing": 0.034,
+   "upper_wing": 0.018
   },
   "part_rot_after_drop_deg": {
-   "lower_wing": 0.001,
-   "upper_wing": 0.006
+   "lower_wing": 0.068,
+   "upper_wing": 0.01
   },
-  "fuselage_pitch_on_table_deg": -11.16,
-  "fuselage_height_m": 0.11
+  "fuselage_pitch_on_table_deg": -11.26,
+  "fuselage_height_m": 0.1101
  },
  "sim": {
   "timestep_s": 0.001,
-  "sim_time_s": 67.62,
-  "wall_time_s": 71.6,
+  "sim_time_s": 60.75,
+  "wall_time_s": 91.6,
   "warnings": 0,
   "mujoco": "4.1.0"
  },
@@ -141,7 +138,7 @@
   [
    0.03,
    "0. \ucc45\uc0c1 \uc704 \ubd80\ud488 / Loose parts",
-   "fuselage, lower wing + landing gear, upper wing and three bolts lie apart"
+   "fuselage, lower wing + landing gear, upper wing and two bolts lie apart"
   ],
   [
    1.02,
@@ -150,86 +147,87 @@
   ],
   [
    2.51,
-   "1. \uc870\ub9bd / Assembly",
-   "lower wing + landing gear comes up under the fuselage"
+   "1. \ub4a4\uc9d1\uc5b4\uc11c \uc544\ub798 \ubc14\ud034 + \ub4b7 \ubcfc\ud2b8 / Upside down: lower wing, rear bolt",
+   "the fuselage is turned upside down"
   ],
   [
-   6.73,
-   "1. \uc870\ub9bd / Assembly",
-   "bolt_3 from below into the bottom centre hole"
+   5.31,
+   "1. \ub4a4\uc9d1\uc5b4\uc11c \uc544\ub798 \ubc14\ud034 + \ub4b7 \ubcfc\ud2b8 / Upside down: lower wing, rear bolt",
+   "the lower wing + landing gear goes onto the belly; its post goes into the fuselage"
   ],
   [
-   10.46,
-   "1. \uc870\ub9bd / Assembly",
-   "drill from below: bolt_3 clamps the lower wing to the fuselage"
+   8.71,
+   "1. \ub4a4\uc9d1\uc5b4\uc11c \uc544\ub798 \ubc14\ud034 + \ub4b7 \ubcfc\ud2b8 / Upside down: lower wing, rear bolt",
+   "bolt_1 from above into the rear hole of the belly"
   ],
   [
-   16.9,
-   "1. \uc870\ub9bd / Assembly",
+   13.07,
+   "1. \ub4a4\uc9d1\uc5b4\uc11c \uc544\ub798 \ubc14\ud034 + \ub4b7 \ubcfc\ud2b8 / Upside down: lower wing, rear bolt",
+   "drill: bolt_1 clamps the lower wing unit to the fuselage"
+  ],
+  [
+   19.5,
+   "2. \ubc14\ub85c \uc138\uc6b0\uae30 / Right side up",
+   "turned right side up: bolt_1 alone holds the lower wing unit"
+  ],
+  [
+   22.11,
+   "3. \uc717\ub0a0\uac1c + \uc704 \ubcfc\ud2b8 / Upper wing, top bolt",
    "upper wing comes down"
   ],
   [
-   20.59,
-   "1. \uc870\ub9bd / Assembly",
-   "bolt_1 from above into the front top hole"
+   25.81,
+   "3. \uc717\ub0a0\uac1c + \uc704 \ubcfc\ud2b8 / Upper wing, top bolt",
+   "bolt_2 from above: upper wing -> fuselage -> landing-gear post"
   ],
   [
-   26.33,
-   "1. \uc870\ub9bd / Assembly",
-   "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post"
+   31.58,
+   "3. \uc717\ub0a0\uac1c + \uc704 \ubcfc\ud2b8 / Upper wing, top bolt",
+   "drill: bolt_2 goes through the upper wing and fuselage into the landing-gear post"
   ],
   [
-   31.25,
-   "1. \uc870\ub9bd / Assembly",
-   "bolt_2 into the second top hole"
+   37.36,
+   "3. \uc717\ub0a0\uac1c + \uc704 \ubcfc\ud2b8 / Upper wing, top bolt",
+   "hands released: only the two bolts hold the units together"
   ],
   [
-   35.61,
-   "1. \uc870\ub9bd / Assembly",
-   "drill: bolt_2 threads into the fuselage"
-  ],
-  [
-   43.39,
-   "1. \uc870\ub9bd / Assembly",
-   "hands released: only the three bolts hold the units together"
-  ],
-  [
-   44.38,
-   "2. \ub4a4\uc9d1\uae30 / Flip",
+   38.35,
+   "4. \ub4a4\uc9d1\uae30 \uc2dc\ud5d8 / Flip test",
    "upside down"
   ],
   [
-   47.09,
-   "2. \ub4a4\uc9d1\uae30 / Flip",
+   41.05,
+   "4. \ub4a4\uc9d1\uae30 \uc2dc\ud5d8 / Flip test",
    "nose down"
   ],
   [
-   49.37,
-   "2. \ub4a4\uc9d1\uae30 / Flip",
+   43.33,
+   "4. \ub4a4\uc9d1\uae30 \uc2dc\ud5d8 / Flip test",
    "nose up, then wing down"
   ],
   [
-   54.38,
-   "3. \ud754\ub4e4\uae30 / Shake",
+   48.34,
+   "5. \ud754\ub4e4\uae30 \uc2dc\ud5d8 / Shake test",
    "hand shake: 12 mm @ 4 Hz (peak 0.8 g) + 12 deg wobble"
   ],
   [
-   57.78,
-   "3. \ud754\ub4e4\uae30 / Shake",
+   51.74,
+   "5. \ud754\ub4e4\uae30 \uc2dc\ud5d8 / Shake test",
    "vigorous: 15 mm @ 6 Hz (peak 2.2 g) + 20 deg wobble"
   ],
   [
-   62.17,
-   "4. \ud504\ub85c\ud3a0\ub7ec / Propeller",
-   "torque pulse spins the propeller, then it coasts"
+   56.13,
+   "6. \ud504\ub85c\ud3a0\ub7ec / Propeller",
+   "a finger twists a blade (0.02 N m): the propeller stays in its Y"
   ],
   [
-   64.02,
-   "5. \ub099\ud558 / Drop",
+   57.16,
+   "7. \ub099\ud558 / Drop",
    "the jig lets go 3 cm above the table"
   ]
  ],
  "checks": {
+  "lower_wing_held_by_rear_bolt_alone": true,
   "parts_not_attached_before_assembly": true,
   "bolts_captured_on_insertion": true,
   "drill_seats_every_bolt": true,
@@ -238,8 +236,8 @@
   "bolts_stay_in": true,
   "parts_within_2mm_2deg": true,
   "parts_settle_within_1mm": true,
-  "propeller_spins_freely": true,
-  "propeller_axis_tilt_under_1deg": true,
+  "propeller_in_its_Y": true,
+  "propeller_does_not_turn": true,
   "intact_after_drop": true,
   "no_warnings": true
  },

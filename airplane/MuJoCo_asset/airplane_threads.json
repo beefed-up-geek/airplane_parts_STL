@@ -14,14 +14,14 @@
   "bolt": 0.005
  },
  "propeller": {
-  "joint": "propeller_spin",
-  "axis_airplane_frame": [
-   1.0,
-   -0.0,
-   -0.0
+  "fixed": true,
+  "blade_angles_deg": [
+   30.0,
+   150.0,
+   -90.0
   ],
-  "damping_Nms": 2e-05,
-  "frictionloss_Nm": 0.0001
+  "blade_angles_frame": "seen from the front, around the nose axis (airplane +x), from +y towards +z (up)",
+  "note": "held by its bolt in a Y as on the real model: two blades up, one straight down; it does not turn"
  },
  "assembled_pose_in_fuselage_frame": {
   "lower_wing": [
@@ -149,8 +149,7 @@
  },
  "bolts": [
   "bolt_1",
-  "bolt_2",
-  "bolt_3"
+  "bolt_2"
  ],
  "bolt_length_below_flange_m": 0.0293,
  "capture": {

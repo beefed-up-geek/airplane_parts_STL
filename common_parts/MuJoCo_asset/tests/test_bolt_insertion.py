@@ -17,7 +17,7 @@ ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(HERE))), nam
 sys.path.insert(0, ROOT)
 lib = __import__(name + "_lib")
 m = mujoco.MjModel.from_xml_path(os.path.join(ROOT, "scene.xml"))
-BOLTS = ["bolt_1", "bolt_2", "bolt_3"]; TIP = lib.INFO["bolt_length_below_flange_m"]
+BOLTS = list(lib.INFO["bolts"]); TIP = lib.INFO["bolt_length_below_flange_m"]
 UNITS = ["chassis", "body", "seat", "trunk_lid"] if name == "roadster" else ["fuselage", "lower_wing", "upper_wing"]
 
 

@@ -6,9 +6,9 @@ roll, drop.
   1. assembly.  Hands are mocap welds (hold_<body>); bolts are tightened by the drill model (drill.xml): it is held on the
      bolt head, its trigger is pressed, the motor turns the bit (about 2.4 rev/s) until the clutch ratchets.
        - a hand keeps the chassis from rolling away; the body shell comes down over the three posts
-       - trunk lid onto the rear post, bolt_1 through it into the post
-       - seat onto the middle post, bolt_2 through it into the post
-       - bolt_3 into the front post (nothing is stacked there)
+       - the seat goes onto the middle post, then the trunk lid onto the rear post (both only resting)
+       - then the three bolts: bolt_1 through the trunk lid into the rear post, bolt_2 through the seat into the middle
+         post, bolt_3 into the front post (nothing is stacked there)
   2. all hands released except the one on the chassis: flip (upside down, nose down, nose up, on its side) and shake
      (0.8 g and 2.2 g with 12-20 deg wobble).
   3. wheels: back on the floor, hands off, the car is pushed for 1 s and coasts; then lifted, one wheel is spun.
@@ -262,13 +262,15 @@ H["body"].release(d); step(int(0.5 / DT), hold_ch)
 r, Rr = rel_pose(m, d, "chassis", "body")
 placed["body"] = {"shift_mm": round(float(np.linalg.norm(r) * 1000), 3), "rot_deg": round(float(np.degrees(np.linalg.norm(Rot.from_matrix(Rr).as_rotvec()))), 3)}
 cap = {}
-if VIDEO: cam.target(lookat=[-0.03, 0, 0.07], distance=0.6, azimuth=160, elevation=-30)
+if VIDEO: cam.target(lookat=[0.01, 0, 0.09], distance=0.5, azimuth=150, elevation=-32)
+placed["seat"] = place("seat", 0.18, "seat onto the middle post")
+if VIDEO: cam.target(lookat=[-0.04, 0, 0.08], distance=0.45, azimuth=165, elevation=-30)
 placed["trunk_lid"] = place("trunk_lid", 0.15, "trunk lid onto the rear post")
+if VIDEO: cam.target(lookat=[-0.03, 0, 0.07], distance=0.6, azimuth=160, elevation=-30)
 state["caption"] = "bolt_1 into the rear post"
 cap["bolt_1"] = insert_bolt("bolt_1")
 summary["bolts"]["bolt_1"] = drive("bolt_1", [0, 1, 0], "drill: bolt_1 clamps the trunk lid and the body shell to the rear post")
 if VIDEO: cam.target(lookat=[0.02, 0, 0.08], distance=0.6, azimuth=150, elevation=-32)
-placed["seat"] = place("seat", 0.18, "seat onto the middle post")
 state["caption"] = "bolt_2 into the middle post"
 cap["bolt_2"] = insert_bolt("bolt_2")
 summary["bolts"]["bolt_2"] = drive("bolt_2", [0, 1, 0], "drill: bolt_2 clamps the seat to the middle post")

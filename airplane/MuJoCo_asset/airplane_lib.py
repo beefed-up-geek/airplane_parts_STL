@@ -229,8 +229,8 @@ class Sockets:
             self.m.geom_conaffinity[gs] = 1 if st == 2 else 0
 
     def assemble(self, d, tight=True):
-        """Put the parts and bolts into the assembled pose (fuselage stays where it is): bolt_1 -> upper wing,
-        bolt_2 -> top rear, bolt_3 -> lower wing.  tight=True: seated; False: resting on the first thread."""
+        """Put the parts and bolts into the assembled pose (fuselage stays where it is): bolt_1 -> lower wing
+        (bottom rear hole), bolt_2 -> upper wing (top hole, into the landing-gear post).  tight=True: seated; False: resting on the first thread."""
         m = self.m; f = m.body("fuselage").id
         mujoco.mj_kinematics(m, d)
         Rf, pf = d.xmat[f].reshape(3, 3).copy(), d.xpos[f].copy()
@@ -238,7 +238,7 @@ class Sockets:
             R = np.zeros(9); mujoco.mju_quat2Mat(R, np.array(q)); R = Rf @ R.reshape(3, 3)
             hold(m, d, u, pf + Rf @ np.array(p), _quat(R))
         mujoco.mj_kinematics(m, d)
-        for bolt, s in zip(INFO["bolts"], ("socket_upper_wing", "socket_top_rear", "socket_lower_wing")):
+        for bolt, s in zip(INFO["bolts"], ("socket_lower_wing", "socket_upper_wing")):
             so = self.sockets[s]
             if so.bolt: so.release(d)
             so.cooldown = 0.0
