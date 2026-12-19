@@ -5,32 +5,32 @@
    "turns_total": 3.2,
    "time_s": 2.14,
    "travel_mm": 14.43,
-   "seat_gap_mm": -0.105,
+   "seat_gap_mm": -0.103,
    "time_trigger_to_seated_s": 1.49,
    "time_thread_caught_to_seated_s": 1.38,
    "spindle_rev_s_while_driving": 2.368,
    "bolt_travel_speed_mm_s": 10.66,
    "mm_per_turn": 4.501,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.008,
+   "spindle_rev_s_when_seated": 0.007,
    "time_held_after_seated_s": 0.65,
-   "clamp_force_N": 33.29
+   "clamp_force_N": 32.38
   },
   "bolt_2": {
    "socket": "socket_middle",
    "turns_total": 4.86,
-   "time_s": 2.84,
+   "time_s": 2.83,
    "travel_mm": 21.86,
-   "seat_gap_mm": -0.046,
-   "time_trigger_to_seated_s": 2.19,
-   "time_thread_caught_to_seated_s": 2.08,
+   "seat_gap_mm": -0.043,
+   "time_trigger_to_seated_s": 2.18,
+   "time_thread_caught_to_seated_s": 2.07,
    "spindle_rev_s_while_driving": 2.363,
-   "bolt_travel_speed_mm_s": 10.64,
+   "bolt_travel_speed_mm_s": 10.63,
    "mm_per_turn": 4.501,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.008,
+   "spindle_rev_s_when_seated": 0.007,
    "time_held_after_seated_s": 0.65,
-   "clamp_force_N": 36.58
+   "clamp_force_N": 32.79
   },
   "bolt_3": {
    "socket": "socket_front",
@@ -44,9 +44,9 @@
    "bolt_travel_speed_mm_s": 10.7,
    "mm_per_turn": 4.5,
    "clutch_clicks_per_s": 15.8,
-   "spindle_rev_s_when_seated": 0.007,
+   "spindle_rev_s_when_seated": 0.006,
    "time_held_after_seated_s": 0.66,
-   "clamp_force_N": 35.19
+   "clamp_force_N": 34.62
   }
  },
  "loose_parts": {
@@ -86,29 +86,29 @@
    "rot_deg": 0.292
   },
   "seat": {
-   "shift_mm": 0.355,
-   "rot_deg": 0.181
+   "shift_mm": 0.346,
+   "rot_deg": 0.216
   },
   "trunk_lid": {
-   "shift_mm": 0.317,
-   "rot_deg": 0.102
+   "shift_mm": 0.309,
+   "rot_deg": 0.086
   }
  },
  "flip_shake": {
   "max_part_shift_mm": {
-   "body": 0.572,
-   "seat": 0.211,
-   "trunk_lid": 0.347
+   "body": 0.57,
+   "seat": 0.218,
+   "trunk_lid": 0.362
   },
   "max_part_rotation_deg": {
-   "body": 0.372,
-   "seat": 0.282,
-   "trunk_lid": 0.311
+   "body": 0.416,
+   "seat": 0.311,
+   "trunk_lid": 0.319
   },
   "final_part_shift_mm": {
    "body": 0.102,
-   "seat": 0.14,
-   "trunk_lid": 0.344
+   "seat": 0.144,
+   "trunk_lid": 0.351
   },
   "max_bolt_backoff_deg": {
    "bolt_1": 0.0,
@@ -116,8 +116,8 @@
    "bolt_3": 0.0
   },
   "final_bolt_slide_change_mm": {
-   "bolt_1": -0.0,
-   "bolt_2": -0.0015,
+   "bolt_1": 0.0023,
+   "bolt_2": -0.0016,
    "bolt_3": 0.0
   },
   "bolts_still_in_their_posts": true,
@@ -126,9 +126,9 @@
    2.17
   ],
   "clamp_force_N_after": {
-   "bolt_1": 33.28,
-   "bolt_2": 35.42,
-   "bolt_3": 35.19
+   "bolt_1": 33.59,
+   "bolt_2": 31.59,
+   "bolt_3": 34.62
   }
  },
  "free_wheel": {
@@ -137,13 +137,13 @@
  },
  "drop": {
   "part_shift_after_drop_mm": {
-   "body": 0.009,
+   "body": 0.008,
    "seat": 0.002,
-   "trunk_lid": 0.0
+   "trunk_lid": 0.001
   },
   "part_rot_after_drop_deg": {
    "body": 0.009,
-   "seat": 0.007,
+   "seat": 0.006,
    "trunk_lid": 0.0
   },
   "chassis_height_m": -0.00021,
@@ -167,15 +167,15 @@
   "sideways_drift_mm": 0.06,
   "still_moving_m_s": 0.654,
   "part_shift_mm": {
-   "body": 0.094,
-   "seat": 0.144,
-   "trunk_lid": 0.346
+   "body": 0.091,
+   "seat": 0.148,
+   "trunk_lid": 0.353
   }
  },
  "sim": {
   "timestep_s": 0.001,
-  "sim_time_s": 70.1,
-  "wall_time_s": 81.2,
+  "sim_time_s": 70.09,
+  "wall_time_s": 87.7,
   "warnings": 0,
   "mujoco": "4.1.0"
  },
@@ -226,7 +226,7 @@
    "drill: bolt_2 clamps the seat to the middle post"
   ],
   [
-   32.21,
+   32.18,
    "1. \uc870\ub9bd / Assembly",
    "bolt_3 into the front post"
   ],
@@ -236,7 +236,7 @@
    "drill: bolt_3 threads into the front post"
   ],
   [
-   42.9,
+   42.87,
    "1. \uc870\ub9bd / Assembly",
    "hands off the parts: only the three bolts hold them on the chassis"
   ],
@@ -261,12 +261,12 @@
    "nose up, then on its side"
   ],
   [
-   55.41,
+   55.37,
    "3. \ud754\ub4e4\uae30 / Shake",
    "hand shake: 12 mm @ 4 Hz (peak 0.8 g) + 12 deg wobble"
   ],
   [
-   58.81,
+   58.77,
    "3. \ud754\ub4e4\uae30 / Shake",
    "vigorous: 15 mm @ 6 Hz (peak 2.2 g) + 20 deg wobble"
   ],
@@ -281,7 +281,7 @@
    "back on the floor"
   ],
   [
-   66.13,
+   66.1,
    "5. \ub099\ud558 / Drop",
    "the hand lets go 3 cm above the floor"
   ],

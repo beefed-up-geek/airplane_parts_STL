@@ -1,6 +1,6 @@
 {
  "mass_kg": 0.188,
- "clutch_Nm": 0.08,
+ "clutch_Nm": 0.075,
  "motor_rad_s": 15.312,
  "motor_Nm_per_rad_s": 0.0258,
  "speed_driving_a_bolt_rev_s": 2.4,
@@ -115,7 +115,15 @@
    "airplane_lower_wing": 11.2,
    "airplane_upper_wing": 7.3
   },
-  "not_measurable_from_video": "clutch torque (kept at 0.08 N m), no-load speed (set so that the loaded speed is 2.4 rev/s)",
-  "spin_up": "1.8 rev/s in the first 0.25 s after the trigger, 2.3-2.6 after"
+  "not_measurable_from_video": "no-load speed (set so that the loaded speed is 2.4 rev/s); the clutch torque comes from the string pull test",
+  "spin_up": "1.8 rev/s in the first 0.25 s after the trigger, 2.3-2.6 after",
+  "string_pull_test": {
+   "method": "a string tied to the yellow bit holder, its other end on a spring gauge; drill switched on until the clutch slipped",
+   "gauge_N": 8.0,
+   "string_on": "the yellow bit holder's shaft, 18.2 mm across (the 32.6 mm collar behind it would give 0.13 N m)",
+   "radius_m": 0.0094,
+   "radius_note": "9.1 mm shaft radius + about 0.3 mm for the string",
+   "clutch_Nm": 0.075
+  }
  }
 }

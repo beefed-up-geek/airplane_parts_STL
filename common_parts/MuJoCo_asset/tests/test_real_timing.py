@@ -1,6 +1,7 @@
 """Compare the drill and the bolt driving of both models with what was measured on videos of the real assembly
 (drill_info.json, "measured").
 
+  0. the string pull test done on the real drill: a string wound on the yellow bit holder pulls a spring gauge (8 N)
   1. drill on a bench: speed, spin-up, speed under load, clutch slip and click rate
   2. the two assembly tests (run them first): turns/s, mm per turn, mm/s and seconds per bolt against the videos
   3. a seated bolt holds with the drill gone and comes out again when the drill turns backwards
@@ -15,6 +16,32 @@ sys.path.insert(0, COMMON)
 from drill_lib import DrillController, INFO
 M = INFO["measured"]; TWO_PI = 2 * np.pi
 out = {"measured_on_video": M, "simulation": {}, "checks": {}}
+
+# ---------------------------------------------------------------- 0. string pull test (as on the real drill)
+SP = M["string_pull_test"]
+def string_pull(r=SP["radius_m"], k_gauge=200.0, sec=3.0):
+    """Drill clamped in a vise, trigger held; a string wound on the bit holder (radius r) pulls a spring gauge
+    (k_gauge N/m, a 10 N gauge with about 5 cm travel).  Returns the gauge reading over the last 1.5 s."""
+    m = mujoco.MjModel.from_xml_path(os.path.join(COMMON, "drill.xml")); d = mujoco.MjData(m); m.opt.gravity[:] = 0
+    dc = DrillController(m); tv = m.jnt_dofadr[m.joint("drill_trigger").id]; qs = m.jnt_qposadr[dc.js]; th0 = d.qpos[qs]
+    T = []
+    for _ in range(int(sec / m.opt.timestep)):
+        d.qfrc_applied[:] = 0; d.qfrc_applied[tv] = 0.06
+        t = max(0.0, k_gauge * r * (d.qpos[qs] - th0)); d.qfrc_applied[dc.vs] = -t * r
+        dc.apply(d); mujoco.mj_step(m, d)
+        d.qvel[:6] = 0; d.qpos[:7] = [0, 0, 0, 1, 0, 0, 0]          # the vise
+        T.append(t)
+    h = np.array(T[len(T) // 2:])
+    peaks = [h[i] for i in range(1, len(h) - 1) if h[i] >= h[i - 1] and h[i] > h[i + 1] and h[i] > 0.6 * h.max()]
+    return {"gauge_mean_N": round(float(h.mean()), 2), "gauge_low_N": round(float(h.min()), 2), "gauge_peak_N": round(float(np.mean(peaks)), 2),
+            "static_clutch_torque_over_radius_N": round(INFO["clutch_Nm"] / r, 2)}
+pull = string_pull()
+pull_soft = string_pull(k_gauge=100.0); pull_stiff = string_pull(k_gauge=400.0)
+out["simulation"]["string_pull_test"] = {"gauge_200N_per_m": pull, "gauge_100N_per_m": pull_soft, "gauge_400N_per_m": pull_stiff,
+                                          "real_drill_gauge_N": SP["gauge_N"]}
+C0 = {}
+C0["clutch_torque_over_radius_equals_real_gauge_8N_within_5pct"] = bool(abs(pull["static_clutch_torque_over_radius_N"] / SP["gauge_N"] - 1) < 0.05)
+C0["real_8N_inside_the_simulated_gauge_swing_for_every_gauge_stiffness"] = bool(all(p["gauge_mean_N"] - 0.5 <= SP["gauge_N"] <= p["gauge_peak_N"] for p in (pull, pull_soft, pull_stiff)))
 
 # ---------------------------------------------------------------- 1. drill on a bench
 m = mujoco.MjModel.from_xml_path(os.path.join(COMMON, "drill.xml")); d = mujoco.MjData(m)
@@ -42,7 +69,7 @@ out["simulation"]["drill_bench"] = {"no_load_rev_s": round(free, 3), "time_to_90
     "spindle_rev_s_held_still": round(float(np.abs(r4[:, 1]).mean()), 4), "clutch_slipping_when_held": bool(r4[:, 3].all()),
     "clutch_clicks_per_s": round(click_rate, 1), "torque_limit_range_Nm": [round(float(lim.min()), 4), round(float(lim.max()), 4)],
     "time_to_stop_after_release_s": round(t_stop, 3), "reverse_rev_s": round(rev, 3)}
-C = out["checks"]
+C = out["checks"]; C.update(C0)
 drive_meas = M["spindle_rev_s_from_travel_over_4.5mm"]
 C["drill_speed_driving_within_measured_range"] = bool(min(drive_meas) - 0.05 <= light <= max(drive_meas) + 0.1)
 C["drill_speed_within_5pct_of_measured_mean_of_the_three_long_runs"] = bool(abs(light / np.mean(drive_meas[:3]) - 1) < 0.05)
