@@ -1,0 +1,215 @@
+{
+ "holes": {
+  "socket_rear": {
+   "max_tilt_deg": 2.5,
+   "max_tip_offset_mm": 2.0,
+   "trials": [
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.03,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 1.5,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.13,
+     "ok": true
+    },
+    {
+     "tilt_deg": 2.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.11,
+     "ok": true
+    },
+    {
+     "tilt_deg": 5.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": -0.02,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.05,
+     "ok": true
+    },
+    {
+     "tilt_deg": 20.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": -2.18,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.0,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": -2.36,
+     "ok": true
+    }
+   ]
+  },
+  "socket_middle": {
+   "max_tilt_deg": 3.5,
+   "max_tip_offset_mm": 2.0,
+   "trials": [
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.03,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 1.5,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.01,
+     "ok": true
+    },
+    {
+     "tilt_deg": 3.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.05,
+     "ok": true
+    },
+    {
+     "tilt_deg": 6.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 1.29,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 1.23,
+     "ok": true
+    },
+    {
+     "tilt_deg": 20.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": -6.77,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.91,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": -6.51,
+     "ok": true
+    }
+   ]
+  },
+  "socket_front": {
+   "max_tilt_deg": 3.5,
+   "max_tip_offset_mm": 2.0,
+   "trials": [
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 2.03,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 1.5,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 1.87,
+     "ok": true
+    },
+    {
+     "tilt_deg": 3.0,
+     "offset_mm": 0.0,
+     "expected": "goes in",
+     "captured": true,
+     "tip_below_mouth_mm": 1.91,
+     "ok": true
+    },
+    {
+     "tilt_deg": 6.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.12,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.07,
+     "ok": true
+    },
+    {
+     "tilt_deg": 20.0,
+     "offset_mm": 0.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.31,
+     "ok": true
+    },
+    {
+     "tilt_deg": 0.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.25,
+     "ok": true
+    },
+    {
+     "tilt_deg": 10.0,
+     "offset_mm": 5.0,
+     "expected": "stays out",
+     "captured": false,
+     "tip_below_mouth_mm": 0.43,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "pass": true
+}

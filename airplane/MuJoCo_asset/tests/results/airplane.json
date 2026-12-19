@@ -2,27 +2,27 @@
  "bolts": {
   "bolt_3": {
    "socket": "socket_lower_wing",
-   "turns_total": 2.26,
-   "time_s": 3.28,
-   "travel_mm": 22.3,
-   "seat_gap_mm": -0.968,
-   "clamp_force_N": 23.62
+   "turns_total": 2.35,
+   "time_s": 3.37,
+   "travel_mm": 27.79,
+   "seat_gap_mm": -0.964,
+   "clamp_force_N": 23.68
   },
   "bolt_1": {
    "socket": "socket_upper_wing",
-   "turns_total": 1.17,
-   "time_s": 2.13,
-   "travel_mm": 18.2,
-   "seat_gap_mm": -0.392,
-   "clamp_force_N": 24.69
+   "turns_total": 1.09,
+   "time_s": 2.15,
+   "travel_mm": 17.46,
+   "seat_gap_mm": -0.296,
+   "clamp_force_N": 12.18
   },
   "bolt_2": {
    "socket": "socket_top_rear",
-   "turns_total": 6.3,
+   "turns_total": 6.16,
    "time_s": 7.35,
    "travel_mm": 28.35,
-   "seat_gap_mm": -0.079,
-   "clamp_force_N": 38.01
+   "seat_gap_mm": -0.078,
+   "clamp_force_N": 36.94
   }
  },
  "loose_parts": {
@@ -44,35 +44,35 @@
  "assembled_vs_reference_pose": {
   "lower_wing": {
    "shift_mm": 0.922,
-   "rot_deg": 0.885
+   "rot_deg": 0.899
   },
   "upper_wing": {
-   "shift_mm": 0.648,
-   "rot_deg": 0.881
+   "shift_mm": 0.569,
+   "rot_deg": 0.784
   }
  },
  "flip_shake": {
   "max_part_shift_mm": {
-   "lower_wing": 0.349,
-   "upper_wing": 0.251
+   "lower_wing": 0.362,
+   "upper_wing": 0.402
   },
   "max_part_rotation_deg": {
-   "lower_wing": 0.804,
-   "upper_wing": 0.309
+   "lower_wing": 0.78,
+   "upper_wing": 0.809
   },
   "final_part_shift_mm": {
-   "lower_wing": 0.308,
-   "upper_wing": 0.119
+   "lower_wing": 0.322,
+   "upper_wing": 0.202
   },
   "max_bolt_backoff_deg": {
    "bolt_3": 0.0,
-   "bolt_1": 0.165,
+   "bolt_1": 4.906,
    "bolt_2": 0.0
   },
   "final_bolt_slide_change_mm": {
-   "bolt_3": 0.0027,
-   "bolt_1": -0.0025,
-   "bolt_2": 0.0
+   "bolt_3": -0.0027,
+   "bolt_1": 0.0565,
+   "bolt_2": -0.0
   },
   "bolts_still_in_their_holes": true,
   "max_propeller_axis_tilt_deg": 0.0,
@@ -81,9 +81,9 @@
    2.17
   ],
   "clamp_force_N_after": {
-   "bolt_3": 10.61,
-   "bolt_1": 20.35,
-   "bolt_2": 38.01
+   "bolt_3": 7.31,
+   "bolt_1": 4.7,
+   "bolt_2": 36.94
   }
  },
  "propeller": {
@@ -95,20 +95,20 @@
  },
  "drop": {
   "part_shift_after_drop_mm": {
-   "lower_wing": 0.002,
-   "upper_wing": 0.036
+   "lower_wing": 0.005,
+   "upper_wing": 0.072
   },
   "part_rot_after_drop_deg": {
-   "lower_wing": 0.005,
-   "upper_wing": 0.047
+   "lower_wing": 0.012,
+   "upper_wing": 0.117
   },
   "fuselage_pitch_on_table_deg": -11.16,
   "fuselage_height_m": 0.11
  },
  "sim": {
   "timestep_s": 0.001,
-  "sim_time_s": 71.36,
-  "wall_time_s": 133.3,
+  "sim_time_s": 71.47,
+  "wall_time_s": 75.1,
   "warnings": 0,
   "mujoco": "4.1.0"
  },
@@ -139,67 +139,67 @@
    "drill from below: bolt_3 clamps the lower wing to the fuselage"
   ],
   [
-   17.85,
+   17.95,
    "1. \uc870\ub9bd / Assembly",
    "upper wing comes down"
   ],
   [
-   21.55,
+   21.65,
    "1. \uc870\ub9bd / Assembly",
    "bolt_1 from above into the front top hole"
   ],
   [
-   25.91,
+   25.97,
    "1. \uc870\ub9bd / Assembly",
    "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post"
   ],
   [
-   31.12,
+   31.25,
    "1. \uc870\ub9bd / Assembly",
    "bolt_2 into the second top hole"
   ],
   [
-   35.48,
+   35.57,
    "1. \uc870\ub9bd / Assembly",
    "drill: bolt_2 threads into the fuselage"
   ],
   [
-   47.12,
+   47.22,
    "1. \uc870\ub9bd / Assembly",
    "hands released: only the three bolts hold the units together"
   ],
   [
-   48.11,
+   48.25,
    "2. \ub4a4\uc9d1\uae30 / Flip",
    "upside down"
   ],
   [
-   50.82,
+   50.92,
    "2. \ub4a4\uc9d1\uae30 / Flip",
    "nose down"
   ],
   [
-   53.13,
+   53.23,
    "2. \ub4a4\uc9d1\uae30 / Flip",
    "nose up, then wing down"
   ],
   [
-   58.11,
+   58.24,
    "3. \ud754\ub4e4\uae30 / Shake",
    "hand shake: 12 mm @ 4 Hz (peak 0.8 g) + 12 deg wobble"
   ],
   [
-   61.51,
+   61.64,
    "3. \ud754\ub4e4\uae30 / Shake",
    "vigorous: 15 mm @ 6 Hz (peak 2.2 g) + 20 deg wobble"
   ],
   [
-   65.93,
+   66.03,
    "4. \ud504\ub85c\ud3a0\ub7ec / Propeller",
    "torque pulse spins the propeller, then it coasts"
   ],
   [
-   67.78,
+   67.88,
    "5. \ub099\ud558 / Drop",
    "the jig lets go 3 cm above the table"
   ]

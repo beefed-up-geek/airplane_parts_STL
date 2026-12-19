@@ -137,8 +137,10 @@
    "tighten": "hinge angle decreasing (clockwise seen from the head)",
    "thread_friction_Nm": 0.006,
    "thread_friction_per_axial_load_m": 0.0016,
-   "s_capture_m": 0.0233,
-   "s_release_m": 0.0263,
+   "s_capture_m": 0.0288,
+   "s_release_m": 0.0318,
+   "max_tilt_deg": 2.5,
+   "max_tip_offset_m": 0.002,
    "s_park_m": 0.06,
    "seat_friction_radius_m": 0.009,
    "seat_friction": 0.1
@@ -166,8 +168,10 @@
    "tighten": "hinge angle decreasing (clockwise seen from the head)",
    "thread_friction_Nm": 0.006,
    "thread_friction_per_axial_load_m": 0.0016,
-   "s_capture_m": 0.02334,
-   "s_release_m": 0.02634,
+   "s_capture_m": 0.0288,
+   "s_release_m": 0.0318,
+   "max_tilt_deg": 3.5,
+   "max_tip_offset_m": 0.002,
    "s_park_m": 0.06,
    "seat_friction_radius_m": 0.009,
    "seat_friction": 0.1
@@ -195,8 +199,10 @@
    "tighten": "hinge angle decreasing (clockwise seen from the head)",
    "thread_friction_Nm": 0.006,
    "thread_friction_per_axial_load_m": 0.0016,
-   "s_capture_m": 0.0233,
-   "s_release_m": 0.0263,
+   "s_capture_m": 0.0288,
+   "s_release_m": 0.0318,
+   "max_tilt_deg": 3.5,
+   "max_tip_offset_m": 0.002,
    "s_park_m": 0.06,
    "seat_friction_radius_m": 0.009,
    "seat_friction": 0.1
@@ -214,9 +220,10 @@
  },
  "bolt_length_below_flange_m": 0.0293,
  "capture": {
-  "max_tilt_deg": 10.0,
-  "max_tip_offset_m": 0.003,
+  "max_tilt_deg": 3.0,
+  "max_tip_offset_m": 0.002,
   "funnel_radius_m": 0.007,
-  "funnel_height_m": 0.03
+  "funnel_height_m": 0.03,
+  "note": "per-hole limits are in sockets[*]: max_tilt_deg from a collision analysis of the bolt in the hole (largest tilt with half a turn of thread engaged), max_tip_offset_m from the taper of the bolt tip (4.0 mm tip radius in a 6.45 mm hole)"
  }
 }

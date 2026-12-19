@@ -1,0 +1,31 @@
+{
+ "method": "Collision check of the bolt STL against the stacked part STLs around each hole (assembled pose). Bolt poses: unscrewed by u from the seated pose, tilted about a point in the middle of the internal thread, shifted sideways up to 0.8 mm; a pose is free if the overlap volume is below 0.4 mm3.",
+ "bolt": {
+  "tip_face_radius_mm": 4.0,
+  "crest_radius_mm": 6.13
+ },
+ "holes": {
+  "socket_upper_wing": {
+   "max_tilt_deg_tip_reaching_the_thread": 3.5,
+   "max_tilt_deg_half_a_turn_engaged": 2.5,
+   "max_tilt_deg_one_turn_engaged": null,
+   "sideways_clearance_of_a_straight_bolt_mm": 0.3,
+   "overlap_mm3_when_pulled_1.5mm_without_turning": 10.4
+  },
+  "socket_top_rear": {
+   "max_tilt_deg_tip_reaching_the_thread": 5,
+   "max_tilt_deg_half_a_turn_engaged": 2,
+   "max_tilt_deg_one_turn_engaged": 2,
+   "sideways_clearance_of_a_straight_bolt_mm": null,
+   "overlap_mm3_when_pulled_1.5mm_without_turning": 47.2
+  },
+  "socket_lower_wing": {
+   "max_tilt_deg_tip_reaching_the_thread": 5,
+   "max_tilt_deg_half_a_turn_engaged": 3.5,
+   "max_tilt_deg_one_turn_engaged": 2,
+   "sideways_clearance_of_a_straight_bolt_mm": 0.8,
+   "overlap_mm3_when_pulled_1.5mm_without_turning": 47.2
+  }
+ },
+ "notes": "socket_top_rear: the thread starts right at the mouth, so there is no bore above it to measure a clearance in. socket_upper_wing: only 0.79 turns engage in total."
+}

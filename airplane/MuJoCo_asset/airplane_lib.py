@@ -32,6 +32,9 @@ class Socket:
     def __init__(self, m, d, name, bolts, prefix=""):
         self.m, self.name, self.prefix = m, name, prefix
         info = INFO["sockets"][name]
+        # how far off the bolt may be and still go in (from a collision analysis of the bolt and hole shapes)
+        self.max_tilt = info.get("max_tilt_deg", CAP["max_tilt_deg"])
+        self.max_off = info.get("max_tip_offset_m", CAP["max_tip_offset_m"])
         self.bid = m.body(prefix + name).id
         self.pid = m.body_parentid[self.bid]
         self.js = m.joint(f"{prefix}{name}_slide").id
@@ -159,7 +162,7 @@ class Socket:
             if self.cooldown > 0: return
             for bolt in free_bolts:
                 s, tip, tilt, _, _ = self.bolt_coords(d, bolt)
-                if self.s_eng - 0.001 < s < self.s_cap and tip < CAP["max_tip_offset_m"] and tilt < CAP["max_tilt_deg"]:
+                if self.s_eng - 0.001 < s < self.s_cap and tip < self.max_off and tilt < self.max_tilt:
                     self.capture(d, bolt); break
             return
         s, w = d.qpos[self.qs], d.qvel[self.vh]
@@ -215,8 +218,11 @@ class Sockets:
                 for s in self.sockets.values():
                     if s.bolt is not None: continue
                     sb, tip, tilt, _, lat = s.bolt_coords(d, b)
-                    if (s.s_eng - 0.002 < sb < TIP + CAP["funnel_height_m"] and tip < CAP["funnel_radius_m"] and tilt < 30.0) or \
-                       (sb < TIP and lat < CAP["funnel_radius_m"] and tilt < 30.0 and sb > s.s_eng - 0.002):
+                    # a bolt lined up with the hole (within the limits) passes the hull that covers the hole; a bolt that
+                    # is too tilted or too far off-centre keeps colliding and stays on top.  Just after a release the
+                    # bolt is still inside the hole, so it is let out without the test.
+                    if (s.s_eng - 0.002 < sb < TIP + CAP["funnel_height_m"] and tip < s.max_off and tilt < s.max_tilt) or \
+                       (s.cooldown > 0 and sb < TIP + 0.005 and lat < CAP["funnel_radius_m"] and tilt < 30.0 and sb > s.s_eng - 0.002):
                         st = 1; break
             self.m.geom_conaffinity[gh] = 0 if st == 0 else 1
             self.m.geom_conaffinity[gf] = 1 if st == 2 else 0
