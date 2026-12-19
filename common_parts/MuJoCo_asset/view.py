@@ -2,7 +2,7 @@
 
   - bolt holes (Sockets in airplane_lib / roadster_lib): a loose bolt pushed into a hole is captured, threads in when
     turned clockwise (screw coupling, load-dependent thread friction, stick-slip lock) and comes free when unscrewed
-  - drill (drill_lib.DrillController): trigger switch (on at 60 % travel) -> spindle 1 rev/s, 0.08 N m ratcheting clutch
+  - drill (drill_lib.DrillController): trigger switch (on at 60 % travel) -> spindle about 2.4 rev/s, 0.08 N m ratcheting clutch
 
 Try it: double-click the yellow drill trigger and Ctrl + right-drag to press it: the chuck spins.
 

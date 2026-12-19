@@ -140,7 +140,7 @@
   </body>
   <body name="drill_rotor" pos="0 -6e-05 -0.00239" quat="1.01263e-05 0.999976 -0.00150011 0.00675018">
     <inertial pos="-0.03 0 0" mass="0.02" diaginertia="2e-6 4e-6 4e-6"/>
-    <joint name="drill_spindle" type="hinge" axis="1 0 0" armature="0.00025" damping="1e-4"/>
+    <joint name="drill_spindle" type="hinge" axis="1 0 0" armature="5e-5" damping="1e-4"/>
     <geom class="dr_visual" mesh="drill_drill_rotor_chuck_red" rgba="0.5569 0.102 0.1882 1"/>
     <geom class="dr_visual" mesh="drill_drill_rotor_yellow" rgba="0.9412 0.6902 0.1373 1"/>
     <geom class="dr_col" name="drill_collar" type="cylinder" size="0.011 0.012" pos="-0.062 0 0" quat="0.7071068 0 0.7071068 0"/>
@@ -225,7 +225,7 @@
 <exclude body1="drill_trigger" body2="foam_back_3c"/>
   </contact>
   <actuator>
-<velocity name="drill_motor" joint="drill_spindle" kv="0.1" ctrlrange="-20 20" forcelimited="true" forcerange="-0.08 0.08"/>
+<velocity name="drill_motor" joint="drill_spindle" kv="0.0258" ctrlrange="-20 20" forcelimited="true" forcerange="-0.08 0.08"/>
   </actuator>
   <sensor>
 <jointpos name="trigger_angle" joint="drill_trigger"/>

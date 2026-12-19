@@ -69,8 +69,8 @@
   "socket_upper_wing": {
    "parent": "landing_gear",
    "clamped": "upper_wing",
-   "s_engage_m": 0.003544,
-   "turns_after_engagement": 0.79,
+   "s_engage_m": 0.0073,
+   "turns_after_engagement": 1.62,
    "head_axis_airplane_frame": [
     0.0,
     0.0,
@@ -90,13 +90,14 @@
    "seat_friction_radius_m": 0.009,
    "seat_friction": 0.1,
    "max_tilt_deg": 2.5,
-   "max_tip_offset_m": 0.002
+   "max_tip_offset_m": 0.002,
+   "s_engage_source": "travel of the bolt while driven, measured from a video of the real assembly"
   },
   "socket_lower_wing": {
    "parent": "fuselage",
    "clamped": "lower_wing",
-   "s_engage_m": 0.0078,
-   "turns_after_engagement": 1.73,
+   "s_engage_m": 0.0112,
+   "turns_after_engagement": 2.49,
    "head_axis_airplane_frame": [
     0.0,
     0.0,
@@ -116,7 +117,8 @@
    "seat_friction_radius_m": 0.009,
    "seat_friction": 0.1,
    "max_tilt_deg": 3.5,
-   "max_tip_offset_m": 0.002
+   "max_tip_offset_m": 0.002,
+   "s_engage_source": "travel of the bolt while driven, measured from a video of the real assembly"
   },
   "socket_top_rear": {
    "parent": "fuselage",

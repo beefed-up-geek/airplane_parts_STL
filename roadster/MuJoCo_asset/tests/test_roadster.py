@@ -4,7 +4,7 @@ roll, drop.
   0. the chassis (on its four wheels), the body shell, the seat, the trunk lid and three bolts lie apart on the floor.
      The body shell is lifted: nothing else may move (the parts are not attached to each other).
   1. assembly.  Hands are mocap welds (hold_<body>); bolts are tightened by the drill model (drill.xml): it is held on the
-     bolt head, its trigger is pressed, the motor turns the bit at 1 rev/s until the clutch ratchets.
+     bolt head, its trigger is pressed, the motor turns the bit (about 2.4 rev/s) until the clutch ratchets.
        - a hand keeps the chassis from rolling away; the body shell comes down over the three posts
        - trunk lid onto the rear post, bolt_1 through it into the post
        - seat onto the middle post, bolt_2 through it into the post
@@ -185,20 +185,33 @@ def drive(bolt, handle_dir, caption):
     drill_to(d.xpos[b] + d.xmat[b].reshape(3, 3)[:, 2] * 0.019, -z, handle_dir, 0.8)
     FIRM[0] = True
     t0 = T[0]; trigger[0] = True; slip_t = None; s_start = float(d.qpos[so.qs]); th0 = float(d.qpos[so.qh])
+    log = []
     while True:
         step(10, lambda t: (press(bolt, handle_dir), hold_ch()))
+        log.append((T[0], float(d.qpos[so.qs]), float(d.qpos[so.qh]), bool(so.engaged), bool(DC.slipping), DC.motor_phase, DC.speed(d)))
         depth = float((d.site_xpos[TIP] - (d.xpos[b] + d.xmat[b].reshape(3, 3)[:, 2] * 0.0017)) @ d.xmat[b].reshape(3, 3)[:, 2])
         if DC.slipping and so.engaged and d.qpos[so.qs] < 0.0006:
             slip_t = slip_t or T[0]
         else:
             slip_t = None
-        if slip_t and T[0] - slip_t > 0.8:
+        if slip_t and T[0] - slip_t > 0.65:      # the real drill is held about 0.5-0.8 s after the bolt seats
             break
         if T[0] - t0 > 20:
             raise RuntimeError(f"{bolt} did not seat: s={d.qpos[so.qs]*1000:.2f} mm engaged={so.engaged} bolt={so.bolt} depth={depth*1000:.2f} mm")
     trigger[0] = False
     res = {"socket": so.name, "turns_total": round((th0 - float(d.qpos[so.qh])) / (2 * np.pi), 2), "time_s": round(T[0] - t0, 2),
            "travel_mm": round((s_start - float(d.qpos[so.qs])) * 1000, 2), "seat_gap_mm": round(float(d.qpos[so.qs]) * 1000, 3)}
+    L = np.array(log, float); eng = L[L[:, 3] > 0]; s0 = eng[0, 1]
+    mid = eng[(eng[:, 1] < 0.85 * s0) & (eng[:, 1] > 0.15 * s0)]
+    sl = L[L[:, 4] > 0]; sl = sl[sl[:, 0] >= slip_t - 1e-9]
+    res["time_trigger_to_seated_s"] = round(float(slip_t - t0), 2)
+    res["time_thread_caught_to_seated_s"] = round(float(slip_t - eng[0, 0]), 2)
+    res["spindle_rev_s_while_driving"] = round(float(-(mid[-1, 2] - mid[0, 2]) / (mid[-1, 0] - mid[0, 0]) / (2 * np.pi)), 3)
+    res["bolt_travel_speed_mm_s"] = round(float(-(mid[-1, 1] - mid[0, 1]) / (mid[-1, 0] - mid[0, 0]) * 1000), 2)
+    res["mm_per_turn"] = round(float((mid[-1, 1] - mid[0, 1]) / (mid[-1, 2] - mid[0, 2]) * 2 * np.pi * 1000), 3)
+    res["clutch_clicks_per_s"] = round(float((sl[-1, 5] - sl[0, 5]) / (2 * np.pi) * DC.n_teeth / (sl[-1, 0] - sl[0, 0])), 1)
+    res["spindle_rev_s_when_seated"] = round(float(np.abs(sl[len(sl) // 2:, 6]).mean() / (2 * np.pi)), 3)
+    res["time_held_after_seated_s"] = round(float(T[0] - slip_t), 2)
     step(int(0.3 / DT), lambda t: (press(bolt, handle_dir, lead=0.0), hold_ch()))
     b_pos = d.xpos[b].copy(); zz = d.xmat[b].reshape(3, 3)[:, 2].copy()
     drill_to(b_pos + zz * 0.12, -zz, handle_dir, 0.8)

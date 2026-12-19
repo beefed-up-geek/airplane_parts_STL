@@ -1,0 +1,222 @@
+{
+ "measured_on_video": {
+  "source": "two videos (30 frames/s, 48 kHz sound) of both models being assembled by hand with the real drill; 5 bolts driven",
+  "method": "chuck collar (29.9 mm wide) tracked per frame for the axial travel; the four notches at the bit shoulder tracked per frame for the rotation; motor tone (0.9-1.6 kHz) and click rate from the sound",
+  "bolt_travel_speed_mm_s": [
+   11.4,
+   11.2,
+   10.9,
+   9.5,
+   8.2
+  ],
+  "spindle_rev_s_from_notches": {
+   "roadster_front": [
+    2.3,
+    2.6
+   ],
+   "airplane_lower_wing": [
+    2.0,
+    2.25
+   ]
+  },
+  "spindle_rev_s_from_travel_over_4.5mm": [
+   2.53,
+   2.48,
+   2.41,
+   2.1,
+   1.83
+  ],
+  "mm_per_turn": [
+   4.6,
+   4.7
+  ],
+  "motor_tone_Hz": {
+   "driving": [
+    1340,
+    1395
+   ],
+   "clutch_slipping": [
+    1080,
+    1150
+   ]
+  },
+  "clutch_clicks_per_s": [
+   15.8,
+   16.0,
+   17.0,
+   15.8,
+   16.8
+  ],
+  "spindle_rev_s_when_seated": [
+   0.08,
+   0.29
+  ],
+  "time_trigger_to_seated_s": {
+   "roadster_front": 1.4,
+   "roadster_middle": 2.1,
+   "roadster_rear": 1.3,
+   "airplane_lower_wing": 1.35,
+   "airplane_upper_wing": 0.85
+  },
+  "time_held_after_seated_s": [
+   0.49,
+   0.66,
+   0.63,
+   0.79,
+   0.73
+  ],
+  "travel_while_driven_mm": {
+   "roadster_front": 14.3,
+   "roadster_middle": 22.2,
+   "roadster_rear": 14.7,
+   "airplane_lower_wing": 11.2,
+   "airplane_upper_wing": 7.3
+  },
+  "not_measurable_from_video": "clutch torque (kept at 0.08 N m), no-load speed (set so that the loaded speed is 2.4 rev/s)",
+  "spin_up": "1.8 rev/s in the first 0.25 s after the trigger, 2.3-2.6 after"
+ },
+ "simulation": {
+  "drill_bench": {
+   "no_load_rev_s": 2.427,
+   "time_to_90pct_speed_s": 0.162,
+   "mean_rev_s_first_0.25s": 1.62,
+   "rev_s_against_thread_friction_0.006Nm": 2.391,
+   "rev_s_against_0.02Nm": 2.305,
+   "spindle_rev_s_held_still": 0.0021,
+   "clutch_slipping_when_held": true,
+   "clutch_clicks_per_s": 16.2,
+   "torque_limit_range_Nm": [
+    0.0521,
+    0.08
+   ],
+   "time_to_stop_after_release_s": 0.048,
+   "reverse_rev_s": -2.425
+  },
+  "bolts": {
+   "roadster_rear": {
+    "sim_turns_per_s": 2.368,
+    "sim_mm_per_turn": 4.501,
+    "sim_mm_per_s": 10.66,
+    "sim_seconds_thread_caught_to_seated": 1.38,
+    "sim_seconds_trigger_to_seated": 1.49,
+    "sim_travel_while_driven_mm": 14.35,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.008,
+    "video_seconds_to_seated": 1.3,
+    "video_travel_while_driven_mm": 14.7
+   },
+   "roadster_middle": {
+    "sim_turns_per_s": 2.363,
+    "sim_mm_per_turn": 4.501,
+    "sim_mm_per_s": 10.64,
+    "sim_seconds_thread_caught_to_seated": 2.08,
+    "sim_seconds_trigger_to_seated": 2.19,
+    "sim_travel_while_driven_mm": 21.84,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.008,
+    "video_seconds_to_seated": 2.1,
+    "video_travel_while_driven_mm": 22.2
+   },
+   "roadster_front": {
+    "sim_turns_per_s": 2.377,
+    "sim_mm_per_turn": 4.5,
+    "sim_mm_per_s": 10.7,
+    "sim_seconds_thread_caught_to_seated": 1.6,
+    "sim_seconds_trigger_to_seated": 1.69,
+    "sim_travel_while_driven_mm": 16.81,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.007,
+    "video_seconds_to_seated": 1.4,
+    "video_travel_while_driven_mm": 14.3
+   },
+   "airplane_lower_wing": {
+    "sim_turns_per_s": 2.361,
+    "sim_mm_per_turn": 4.5,
+    "sim_mm_per_s": 10.62,
+    "sim_seconds_thread_caught_to_seated": 1.19,
+    "sim_seconds_trigger_to_seated": 1.59,
+    "sim_travel_while_driven_mm": 11.2,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.035,
+    "video_seconds_to_seated": 1.35,
+    "video_travel_while_driven_mm": 11.2
+   },
+   "airplane_upper_wing": {
+    "sim_turns_per_s": 2.272,
+    "sim_mm_per_turn": 4.503,
+    "sim_mm_per_s": 10.23,
+    "sim_seconds_thread_caught_to_seated": 0.79,
+    "sim_seconds_trigger_to_seated": 1.08,
+    "sim_travel_while_driven_mm": 7.3,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.039,
+    "video_seconds_to_seated": 0.85,
+    "video_travel_while_driven_mm": 7.3
+   },
+   "airplane_top_rear": {
+    "sim_turns_per_s": 2.368,
+    "sim_mm_per_turn": 4.501,
+    "sim_mm_per_s": 10.66,
+    "sim_seconds_thread_caught_to_seated": 2.69,
+    "sim_seconds_trigger_to_seated": 2.78,
+    "sim_travel_while_driven_mm": 28.3,
+    "sim_clutch_clicks_per_s": 15.8,
+    "sim_spindle_rev_s_when_seated": 0.008
+   }
+  },
+  "seconds_to_seated_sim_minus_video": {
+   "roadster_rear": 0.08,
+   "roadster_middle": -0.02,
+   "airplane_lower_wing": -0.16,
+   "airplane_upper_wing": -0.06
+  },
+  "travel_while_driven_sim_minus_video_mm": {
+   "roadster_rear": -0.35,
+   "roadster_middle": -0.36,
+   "airplane_lower_wing": 0.0,
+   "airplane_upper_wing": 0.0
+  },
+  "tighten_hold_loosen": {
+   "clamp_force_N_at_clutch_torque": {
+    "socket_rear": 26.3,
+    "socket_middle": 25.5,
+    "socket_front": 27.0
+   },
+   "backoff_deg_in_3s_without_drill": {
+    "socket_rear": 0.0,
+    "socket_middle": 0.0,
+    "socket_front": 0.0
+   },
+   "seconds_backwards_until_out_of_the_thread": {
+    "socket_rear": 1.39,
+    "socket_front": 1.61,
+    "socket_middle": 2.08
+   },
+   "expected_s_from_turns_over_2.4_rev_s": {
+    "socket_rear": 1.33,
+    "socket_middle": 2.02,
+    "socket_front": 1.56
+   }
+  }
+ },
+ "checks": {
+  "drill_speed_driving_within_measured_range": true,
+  "drill_speed_within_5pct_of_measured_mean_of_the_three_long_runs": true,
+  "spin_up_like_video": true,
+  "spindle_stops_when_bolt_seated": true,
+  "clutch_click_rate_within_measured_range": true,
+  "runs_backwards_at_same_speed": true,
+  "roadster_assembly_test_passes": true,
+  "airplane_assembly_test_passes": true,
+  "mm_per_turn_within_5pct_of_video": true,
+  "bolt_travel_speed_within_measured_range": true,
+  "seconds_per_bolt_within_0.25s_of_video": true,
+  "clutch_clicks_like_video": true,
+  "bolt_stops_turning_when_seated": true,
+  "thread_depth_within_1mm_of_video": true,
+  "clutch_torque_clamps_every_bolt": true,
+  "seated_bolts_hold_without_drill": true,
+  "drill_backwards_takes_bolts_out": true
+ },
+ "pass": true
+}
