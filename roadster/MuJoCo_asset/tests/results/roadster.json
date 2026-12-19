@@ -4,25 +4,25 @@
    "socket": "socket_rear",
    "turns_total": 3.21,
    "time_s": 4.21,
-   "travel_mm": 14.44,
-   "seat_gap_mm": -0.109,
-   "clamp_force_N": 37.81
+   "travel_mm": 14.43,
+   "seat_gap_mm": -0.108,
+   "clamp_force_N": 37.56
   },
   "bolt_2": {
    "socket": "socket_middle",
    "turns_total": 4.85,
    "time_s": 5.88,
    "travel_mm": 21.86,
-   "seat_gap_mm": -0.046,
-   "clamp_force_N": 35.43
+   "seat_gap_mm": -0.045,
+   "clamp_force_N": 34.98
   },
   "bolt_3": {
    "socket": "socket_front",
    "turns_total": 3.64,
    "time_s": 4.75,
    "travel_mm": 16.81,
-   "seat_gap_mm": -0.026,
-   "clamp_force_N": 35.51
+   "seat_gap_mm": -0.025,
+   "clamp_force_N": 35.47
   }
  },
  "loose_parts": {
@@ -48,43 +48,43 @@
    "rot_deg": 0.271
   },
   "trunk_lid": {
-   "shift_mm": 0.322,
+   "shift_mm": 0.321,
    "rot_deg": 0.003
   },
   "seat": {
    "shift_mm": 0.65,
-   "rot_deg": 0.865
+   "rot_deg": 0.864
   }
  },
  "assembled_vs_reference_pose": {
   "body": {
-   "shift_mm": 0.283,
+   "shift_mm": 0.278,
    "rot_deg": 0.293
   },
   "seat": {
-   "shift_mm": 0.379,
-   "rot_deg": 0.281
+   "shift_mm": 0.367,
+   "rot_deg": 0.284
   },
   "trunk_lid": {
-   "shift_mm": 0.301,
-   "rot_deg": 0.043
+   "shift_mm": 0.305,
+   "rot_deg": 0.05
   }
  },
  "flip_shake": {
   "max_part_shift_mm": {
-   "body": 0.558,
-   "seat": 0.197,
-   "trunk_lid": 0.328
+   "body": 0.559,
+   "seat": 0.199,
+   "trunk_lid": 0.308
   },
   "max_part_rotation_deg": {
-   "body": 0.401,
-   "seat": 0.41,
-   "trunk_lid": 0.284
+   "body": 0.402,
+   "seat": 0.419,
+   "trunk_lid": 0.264
   },
   "final_part_shift_mm": {
-   "body": 0.084,
-   "seat": 0.129,
-   "trunk_lid": 0.318
+   "body": 0.083,
+   "seat": 0.136,
+   "trunk_lid": 0.294
   },
   "max_bolt_backoff_deg": {
    "bolt_1": 0.0,
@@ -92,8 +92,8 @@
    "bolt_3": 0.0
   },
   "final_bolt_slide_change_mm": {
-   "bolt_1": 0.0025,
-   "bolt_2": -0.0014,
+   "bolt_1": -0.0024,
+   "bolt_2": -0.0015,
    "bolt_3": 0.0
   },
   "bolts_still_in_their_posts": true,
@@ -102,56 +102,56 @@
    2.17
   ],
   "clamp_force_N_after": {
-   "bolt_1": 37.81,
-   "bolt_2": 34.26,
-   "bolt_3": 35.51
+   "bolt_1": 36.24,
+   "bolt_2": 33.77,
+   "bolt_3": 35.47
   }
  },
  "free_wheel": {
-  "peak_rev_s": 4.3,
-  "coast_time_s_to_0.05rev_s": 1.1
+  "peak_rev_s": 3.5,
+  "coast_time_s_to_0.05rev_s": 1.28
  },
  "drop": {
   "part_shift_after_drop_mm": {
-   "body": 0.08,
-   "seat": 0.002,
+   "body": 0.074,
+   "seat": 0.001,
    "trunk_lid": 0.002
   },
   "part_rot_after_drop_deg": {
-   "body": 0.035,
-   "seat": 0.008,
+   "body": 0.034,
+   "seat": 0.007,
    "trunk_lid": 0.001
   },
-  "chassis_height_m": -0.00022,
-  "tilt_deg": 0.01
+  "chassis_height_m": -0.00021,
+  "tilt_deg": 0.011
  },
  "rolling": {
-  "distance_m_after_2.5s": 1.6052,
-  "distance_m_during_push": 0.4542,
+  "distance_m_after_2.5s": 1.5768,
+  "distance_m_during_push": 0.4452,
   "wheel_turns": {
-   "wheel_fl": 8.522,
-   "wheel_fr": 8.522,
-   "wheel_rl": 8.526,
-   "wheel_rr": 8.525
+   "wheel_fl": 8.371,
+   "wheel_fr": 8.371,
+   "wheel_rl": 8.374,
+   "wheel_rr": 8.374
   },
   "slip_ratio": {
-   "wheel_fl": 0.0038,
-   "wheel_fr": 0.0037,
+   "wheel_fl": 0.0036,
+   "wheel_fr": 0.0036,
    "wheel_rl": 0.0041,
    "wheel_rr": 0.0041
   },
-  "sideways_drift_mm": -0.07,
-  "still_moving_m_s": 0.6632,
+  "sideways_drift_mm": -0.01,
+  "still_moving_m_s": 0.654,
   "part_shift_mm": {
-   "body": 0.023,
-   "seat": 0.13,
-   "trunk_lid": 0.317
+   "body": 0.017,
+   "seat": 0.137,
+   "trunk_lid": 0.295
   }
  },
  "sim": {
   "timestep_s": 0.001,
-  "sim_time_s": 77.43,
-  "wall_time_s": 145.3,
+  "sim_time_s": 77.61,
+  "wall_time_s": 148.9,
   "warnings": 0,
   "mujoco": "4.1.0"
  },

@@ -2401,8 +2401,8 @@
 
     <!-- roadster frame: +X front, +Y left, +Z up, origin on the ground (z = 0) under the middle post -->
     <frame name="roadster_origin" pos="0 0 0" childclass="roadster">
-<body name="chassis" pos="-0.00000 -0.00000 -0.00009" quat="1.000000 -0.000000 0.000198 0.000000">
-  <inertial pos="0.08104931 0.0001856518 0.03463333" mass="0.182464" fullinertia="0.0001555143 0.001158132 0.001262379 -7.205745e-06 -5.504802e-05 7.027605e-08"/>
+<body name="chassis" pos="-0.00000 -0.00000 -0.00009" quat="1.000000 -0.000000 0.000166 0.000000">
+  <inertial pos="0.08104931 0.0001856518 0.03463333" mass="0.162" fullinertia="0.000138073 0.001028244 0.0011208 -6.397603e-06 -4.887425e-05 6.239442e-08"/>
   <freejoint name="chassis_free"/>
   <geom class="roadster_visual" mesh="roadster_chassis" rgba="0.93 0.90 0.78 1"/>
   <geom class="roadster_hull" name="hull_chassis_00" mesh="hull_chassis_00"/>
@@ -2888,7 +2888,7 @@
     <geom name="socket_front_shank" type="cylinder" size="1e-5 1e-5" pos="0 0 -0.01200" contype="0" conaffinity="0" group="3" rgba=".8 .8 .2 .3"/>
   </body>
   <body name="wheel_rl" pos="-0.031778 0.0344 0.030086" quat="0.7071068 -0.7071068 0 0">
-    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.016884" fullinertia="5.084958e-06 5.084958e-06 8.244839e-06 -1.678245e-17 -2.127807e-18 -4.449627e-17"/>
+    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.022" fullinertia="6.625722e-06 6.625722e-06 1.074306e-05 -2.186761e-17 -2.772542e-18 -5.797882e-17"/>
     <joint name="wheel_rl_axle" type="hinge" axis="0 0 1" damping="2e-5" frictionloss="5e-5" armature="1e-6"/>
     <geom class="roadster_visual" mesh="roadster_wheel__tyre" rgba="0.25 0.21 0.19 1"/>
     <geom class="roadster_visual" mesh="roadster_wheel__disc" rgba="0.10 0.14 0.18 1"/>
@@ -2896,7 +2896,7 @@
     <geom class="roadster_env" name="wheel_rl_tyre" type="cylinder" size="0.03009 0.0134" pos="0 0 0.0137"/>
   </body>
   <body name="wheel_rr" pos="-0.031778 -0.0344 0.030086" quat="0.7071068 0.7071068 0 0">
-    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.016884" fullinertia="5.084958e-06 5.084958e-06 8.244839e-06 -1.678245e-17 -2.127807e-18 -4.449627e-17"/>
+    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.022" fullinertia="6.625722e-06 6.625722e-06 1.074306e-05 -2.186761e-17 -2.772542e-18 -5.797882e-17"/>
     <joint name="wheel_rr_axle" type="hinge" axis="0 0 -1" damping="2e-5" frictionloss="5e-5" armature="1e-6"/>
     <geom class="roadster_visual" mesh="roadster_wheel__tyre" rgba="0.25 0.21 0.19 1"/>
     <geom class="roadster_visual" mesh="roadster_wheel__disc" rgba="0.10 0.14 0.18 1"/>
@@ -2904,7 +2904,7 @@
     <geom class="roadster_env" name="wheel_rr_tyre" type="cylinder" size="0.03009 0.0134" pos="0 0 0.0137"/>
   </body>
   <body name="wheel_fl" pos="0.110292 0.0344 0.030086" quat="0.7071068 -0.7071068 0 0">
-    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.016884" fullinertia="5.084958e-06 5.084958e-06 8.244839e-06 -1.678245e-17 -2.127807e-18 -4.449627e-17"/>
+    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.022" fullinertia="6.625722e-06 6.625722e-06 1.074306e-05 -2.186761e-17 -2.772542e-18 -5.797882e-17"/>
     <joint name="wheel_fl_axle" type="hinge" axis="0 0 1" damping="2e-5" frictionloss="5e-5" armature="1e-6"/>
     <geom class="roadster_visual" mesh="roadster_wheel__tyre" rgba="0.25 0.21 0.19 1"/>
     <geom class="roadster_visual" mesh="roadster_wheel__disc" rgba="0.10 0.14 0.18 1"/>
@@ -2912,7 +2912,7 @@
     <geom class="roadster_env" name="wheel_fl_tyre" type="cylinder" size="0.03009 0.0134" pos="0 0 0.0137"/>
   </body>
   <body name="wheel_fr" pos="0.110292 -0.0344 0.030086" quat="0.7071068 0.7071068 0 0">
-    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.016884" fullinertia="5.084958e-06 5.084958e-06 8.244839e-06 -1.678245e-17 -2.127807e-18 -4.449627e-17"/>
+    <inertial pos="1.807718e-13 2.311404e-13 0.01162684" mass="0.022" fullinertia="6.625722e-06 6.625722e-06 1.074306e-05 -2.186761e-17 -2.772542e-18 -5.797882e-17"/>
     <joint name="wheel_fr_axle" type="hinge" axis="0 0 -1" damping="2e-5" frictionloss="5e-5" armature="1e-6"/>
     <geom class="roadster_visual" mesh="roadster_wheel__tyre" rgba="0.25 0.21 0.19 1"/>
     <geom class="roadster_visual" mesh="roadster_wheel__disc" rgba="0.10 0.14 0.18 1"/>
@@ -4984,7 +4984,7 @@
   <geom class="roadster_bolt" name="bolt_3_c_flange" size="0.011 0.00135" pos="0 0 0.00135"/>
   <geom class="roadster_bolt" name="bolt_3_c_shank" size="0.006 0.01465" pos="0 0 -0.01465"/>
 </body>
-<body name="mocap_chassis" mocap="true" pos="-0.00000 -0.00000 -0.00009" quat="1.000000 -0.000000 0.000198 0.000000"/>
+<body name="mocap_chassis" mocap="true" pos="-0.00000 -0.00000 -0.00009" quat="1.000000 -0.000000 0.000166 0.000000"/>
 <body name="mocap_body" mocap="true" pos="0.00002 0.20005 -0.02826" quat="0.999999 0.000966 -0.000265 0.000000"/>
 <body name="mocap_seat" mocap="true" pos="0.03723 -0.19007 -0.04170" quat="0.972823 -0.003538 -0.231514 0.001772"/>
 <body name="mocap_trunk_lid" mocap="true" pos="-0.07044 -0.19013 -0.04097" quat="0.999984 -0.001662 0.005464 0.000001"/>

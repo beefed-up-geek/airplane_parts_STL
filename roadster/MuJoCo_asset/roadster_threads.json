@@ -4,20 +4,20 @@
  "pitch_mm": 4.5,
  "frame": "roadster frame: +X front, +Y left, +Z up, origin on the ground under the middle post",
  "masses_kg": {
-  "chassis": 0.182464,
+  "chassis": 0.162,
   "body": 0.14,
   "seat": 0.054,
   "trunk_lid": 0.013,
-  "wheel": 0.016884,
+  "wheel": 0.022,
   "bolt": 0.005
  },
- "mass_source": "weighed: trunk lid 13 g, seat 54 g, body 140 g, chassis with its four wheels 250 g (chassis at the mean density of the other three parts, the rest shared by the four wheels). Each body: uniform density, centre of mass and inertia from its mesh volume",
+ "mass_source": "weighed: trunk lid 13 g, seat 54 g, body 140 g, chassis with its four wheels 250 g, one wheel 22 g (so the chassis alone is 162 g). Each body: uniform density, centre of mass and inertia from its mesh volume",
  "density_g_cm3": {
   "trunk_lid": 1.0862,
   "seat": 1.0547,
   "body": 1.0412,
-  "chassis": 1.0474,
-  "wheel": 0.2852
+  "wheel": 0.3717,
+  "chassis": 0.9299
  },
  "wheels": {
   "wheel_rl": {

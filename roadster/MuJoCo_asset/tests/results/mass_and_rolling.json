@@ -4,8 +4,8 @@
    "mesh_closed": true,
    "edges_shared_by_4_faces": 0,
    "volume_cm3": 174.206,
-   "mass_g": 182.464,
-   "density_g_cm3": 1.0474,
+   "mass_g": 162.0,
+   "density_g_cm3": 0.9299,
    "centroid_of_uniform_solid_mm": [
     81.049,
     0.186,
@@ -18,16 +18,16 @@
    ],
    "com_difference_mm": 0.0,
    "principal_inertia_uniform_kg_m2": [
-    0.0001527,
-    0.001158,
-    0.001265
+    0.0001356,
+    0.001028,
+    0.001123
    ],
    "principal_inertia_model_kg_m2": [
-    0.0001527,
-    0.001158,
-    0.001265
+    0.0001356,
+    0.001028,
+    0.001123
    ],
-   "inertia_tensor_max_rel_difference": 1e-06
+   "inertia_tensor_max_rel_difference": 0.0
   },
   "body": {
    "mesh_closed": true,
@@ -120,8 +120,8 @@
    "mesh_closed": true,
    "edges_shared_by_4_faces": 0,
    "volume_cm3": 59.194,
-   "mass_g": 16.884,
-   "density_g_cm3": 0.2852,
+   "mass_g": 22.0,
+   "density_g_cm3": 0.3717,
    "centroid_of_uniform_solid_mm": [
     0.0,
     0.0,
@@ -134,16 +134,16 @@
    ],
    "com_difference_mm": 0.0,
    "principal_inertia_uniform_kg_m2": [
-    5.085e-06,
-    5.085e-06,
-    8.245e-06
+    6.626e-06,
+    6.626e-06,
+    1.074e-05
    ],
    "principal_inertia_model_kg_m2": [
-    5.085e-06,
-    5.085e-06,
-    8.245e-06
+    6.626e-06,
+    6.626e-06,
+    1.074e-05
    ],
-   "inertia_tensor_max_rel_difference": 4e-06
+   "inertia_tensor_max_rel_difference": 0.0
   }
  },
  "measured_vs_model_g": {
@@ -165,51 +165,51 @@
   ]
  },
  "density_spread_of_the_four_parts_g_cm3": [
-  1.0412,
+  0.9299,
   1.0862
  ],
  "slope_5deg": {
   "rolling_mass_kg": 0.4723,
-  "wheel_axis_inertia_kg_m2": 9.245e-06,
-  "acceleration_sim_m_s2": 0.6742,
-  "acceleration_theory_m_s2": 0.677,
-  "distance_m_in_1s": 0.5726,
+  "wheel_axis_inertia_kg_m2": 1.174e-05,
+  "acceleration_sim_m_s2": 0.6618,
+  "acceleration_theory_m_s2": 0.6646,
+  "distance_m_in_1s": 0.5614,
   "wheel_turns": [
-   3.042,
-   3.042,
-   3.043,
-   3.043
+   2.982,
+   2.982,
+   2.983,
+   2.983
   ],
   "distance_over_radius_times_angle": [
-   0.9955,
-   0.9955,
+   0.9956,
+   0.9956,
    0.9952,
    0.9952
   ]
  },
  "flat_push_0.5N_1s": {
-  "drift_at_rest_mm_in_1s": 0.0011,
-  "speed_after_push_m_s": 0.8821,
-  "speed_expected_m_s": 0.8832,
-  "distance_m_after_3s": 1.9212,
+  "drift_at_rest_mm_in_1s": 0.0002,
+  "speed_after_push_m_s": 0.865,
+  "speed_expected_m_s": 0.8661,
+  "distance_m_after_3s": 1.8888,
   "wheel_turns": [
-   10.199,
-   10.199,
-   10.203,
-   10.203
+   10.026,
+   10.026,
+   10.03,
+   10.03
   ],
   "distance_over_radius_times_angle": [
-   0.9964,
-   0.9964,
+   0.9965,
+   0.9965,
    0.996,
    0.996
   ],
-  "sideways_mm": 0.132,
+  "sideways_mm": 0.104,
   "wheel_speed_rev_s_at_end": [
-   3.194,
-   3.194,
-   3.195,
-   3.195
+   3.155,
+   3.155,
+   3.157,
+   3.157
   ]
  },
  "checks": {
