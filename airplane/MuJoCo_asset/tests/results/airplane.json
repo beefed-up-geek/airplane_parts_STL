@@ -108,10 +108,102 @@
  "sim": {
   "timestep_s": 0.001,
   "sim_time_s": 71.36,
-  "wall_time_s": 75.5,
+  "wall_time_s": 133.3,
   "warnings": 0,
   "mujoco": "4.1.0"
  },
+ "timeline": [
+  [
+   0.03,
+   "0. \ucc45\uc0c1 \uc704 \ubd80\ud488 / Loose parts",
+   "fuselage, lower wing + landing gear, upper wing and three bolts lie apart"
+  ],
+  [
+   1.02,
+   "0. \ucc45\uc0c1 \uc704 \ubd80\ud488 / Loose parts",
+   "lifting the fuselage: nothing else moves"
+  ],
+  [
+   2.51,
+   "1. \uc870\ub9bd / Assembly",
+   "lower wing + landing gear comes up under the fuselage"
+  ],
+  [
+   6.73,
+   "1. \uc870\ub9bd / Assembly",
+   "bolt_3 from below into the bottom centre hole"
+  ],
+  [
+   10.46,
+   "1. \uc870\ub9bd / Assembly",
+   "drill from below: bolt_3 clamps the lower wing to the fuselage"
+  ],
+  [
+   17.85,
+   "1. \uc870\ub9bd / Assembly",
+   "upper wing comes down"
+  ],
+  [
+   21.55,
+   "1. \uc870\ub9bd / Assembly",
+   "bolt_1 from above into the front top hole"
+  ],
+  [
+   25.91,
+   "1. \uc870\ub9bd / Assembly",
+   "drill: bolt_1 goes through the upper wing and fuselage into the landing-gear post"
+  ],
+  [
+   31.12,
+   "1. \uc870\ub9bd / Assembly",
+   "bolt_2 into the second top hole"
+  ],
+  [
+   35.48,
+   "1. \uc870\ub9bd / Assembly",
+   "drill: bolt_2 threads into the fuselage"
+  ],
+  [
+   47.12,
+   "1. \uc870\ub9bd / Assembly",
+   "hands released: only the three bolts hold the units together"
+  ],
+  [
+   48.11,
+   "2. \ub4a4\uc9d1\uae30 / Flip",
+   "upside down"
+  ],
+  [
+   50.82,
+   "2. \ub4a4\uc9d1\uae30 / Flip",
+   "nose down"
+  ],
+  [
+   53.13,
+   "2. \ub4a4\uc9d1\uae30 / Flip",
+   "nose up, then wing down"
+  ],
+  [
+   58.11,
+   "3. \ud754\ub4e4\uae30 / Shake",
+   "hand shake: 12 mm @ 4 Hz (peak 0.8 g) + 12 deg wobble"
+  ],
+  [
+   61.51,
+   "3. \ud754\ub4e4\uae30 / Shake",
+   "vigorous: 15 mm @ 6 Hz (peak 2.2 g) + 20 deg wobble"
+  ],
+  [
+   65.93,
+   "4. \ud504\ub85c\ud3a0\ub7ec / Propeller",
+   "torque pulse spins the propeller, then it coasts"
+  ],
+  [
+   67.78,
+   "5. \ub099\ud558 / Drop",
+   "the jig lets go 3 cm above the table"
+  ]
+ ],
  "checks": {
   "parts_not_attached_before_assembly": true,
   "bolts_captured_on_insertion": true,

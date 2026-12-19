@@ -103,7 +103,10 @@ def prop_axis_tilt():
 def turns(b):
     return float(-d.qpos[S[SOCK_OF[b]].qh] / (2 * np.pi))
 
+timeline = []          # [time, phase, caption] whenever the caption changes
 def record():
+    if not timeline or timeline[-1][1:] != [state["phase"], state["caption"]]:
+        timeline.append([round(T[0], 2), state["phase"], state["caption"]])
     row = {"t": round(T[0], 3), "phase": state["phase"], "prop_rev_s": round(float(d.qvel[PV] / (2 * np.pi)), 3)}
     if baseline:
         row["dev"] = {u: [round(v[0], 4), round(v[1], 4)] for u, v in part_dev(baseline["rel"]).items()}
@@ -383,6 +386,7 @@ checks = {"parts_not_attached_before_assembly": lp["sockets_empty"] and all(v < 
           "propeller_axis_tilt_under_1deg": summary["propeller"]["max_axis_tilt_deg"] < 1 and fs["max_propeller_axis_tilt_deg"] < 1,
           "intact_after_drop": all(v < 1 for v in summary["drop"]["part_shift_after_drop_mm"].values()),
           "no_warnings": warn == 0}
+summary["timeline"] = timeline
 summary["checks"] = checks; summary["pass"] = bool(all(checks.values()))
 os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
 json.dump(summary, open(os.path.join(HERE, "results", "airplane.json"), "w"), indent=1)

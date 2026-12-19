@@ -10,6 +10,7 @@ common_parts/    공용: 볼트, 드릴
    └ 각 폴더마다
        STL/            부품 외형 (mm, 닫힌 매니폴드)
        MuJoCo_asset/   MJCF + 런타임 + 검증 스크립트
+       README.md       조립 단계와 영상
 ```
 
 ## 바로 실행
@@ -43,6 +44,8 @@ python view.py ../../roadster/MuJoCo_asset/scene.xml --assembled  # 조립된 �
 | **로드스터** | 차대 → 차체 → 트렁크 덮개 → 좌석 | 뒤 기둥(트렁크 덮개), 가운데 기둥(좌석), 앞 기둥 |
 
 ## 폴더별 내용
+
+단계별 조립 설명과 영상은 각 폴더의 README에 있습니다: [복엽기](airplane/README.md) · [로드스터](roadster/README.md) · [볼트와 드릴](common_parts/README.md)
 
 ### `airplane/`
 - `STL/`: `body`, `upper_wing`, `lower_wing`, `landing_gear_base`, `wheel_left`, `wheel_right`, `propeller`

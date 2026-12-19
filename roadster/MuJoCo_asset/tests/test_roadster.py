@@ -97,7 +97,10 @@ def part_dev(ref):
         out[u] = (float(np.linalg.norm(r - r0) * 1000), float(np.degrees(np.linalg.norm(Rot.from_matrix(R0.T @ R).as_rotvec()))))
     return out
 
+timeline = []          # [time, phase, caption] whenever the caption changes
 def record():
+    if not timeline or timeline[-1][1:] != [state["phase"], state["caption"]]:
+        timeline.append([round(T[0], 2), state["phase"], state["caption"]])
     row = {"t": round(T[0], 3), "phase": state["phase"], "chassis_x": round(float(d.xpos[BID["chassis"]][0]), 4)}
     if baseline:
         row["dev"] = {u: [round(v[0], 4), round(v[1], 4)] for u, v in part_dev(baseline["rel"]).items()}
@@ -376,6 +379,7 @@ checks = {"parts_not_attached_before_assembly": lp["sockets_empty"] and all(v < 
           "rolls_on_its_wheels": ro["distance_m_after_2.5s"] > 0.3 and all(v < 0.03 for v in ro["slip_ratio"].values()),
           "intact_after_drop_and_roll": all(v < 1 for v in summary["drop"]["part_shift_after_drop_mm"].values()) and all(v < 1 for v in ro["part_shift_mm"].values()),
           "no_warnings": warn == 0}
+summary["timeline"] = timeline
 summary["checks"] = checks; summary["pass"] = bool(all(checks.values()))
 os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
 json.dump(summary, open(os.path.join(HERE, "results", "roadster.json"), "w"), indent=1)
