@@ -1,4 +1,4 @@
-"""Runtime helpers for the sports-car MuJoCo asset (same bolt-hole model as airplane_lib).
+"""Runtime helpers for the roadster MuJoCo asset (same bolt-hole model as airplane_lib).
 
 The three bolts (bolt_1..3) are free bodies.  Each threaded post of the chassis has a hidden "socket": a light carrier body on a
 slide + hinge along the hole axis that carries the thread model (screw coupling, thread friction, flange/seat contact).
@@ -17,7 +17,7 @@ Hand:     mocap weld "hold_<body>" for scripted grasps of the parts and bolts.
 import numpy as np, mujoco, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INFO = json.load(open(os.path.join(HERE, "car_threads.json")))
+INFO = json.load(open(os.path.join(HERE, "roadster_threads.json")))
 LEAD = INFO["screw_lead_m_per_rad"]
 TIP = INFO["bolt_length_below_flange_m"]
 CAP = INFO["capture"]

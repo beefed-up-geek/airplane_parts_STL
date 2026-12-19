@@ -25,7 +25,7 @@ from scipy.spatial.transform import Rotation as Rot
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT)
+sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
 from drill_lib import DrillController
 
 VIDEO = "--video" in sys.argv

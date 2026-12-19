@@ -1,9 +1,9 @@
-<mujoco model="sports_car_and_drill_scene">
-  <!-- Example scene: the sports-car parts and three bolts lying apart (car.xml) and the drill (drill.xml) on the floor.
-       Load with:  python -m mujoco.viewer --mjcf=scene.xml   (or python view.py scene_car.xml, which also runs the drill switch/clutch and the bolt holes) -->
-  <include file="car.xml"/>
+<mujoco model="roadster_and_drill_scene">
+  <!-- Example scene: the roadster parts and three bolts lying apart (roadster.xml) and the drill (drill.xml) on the floor.
+       Load with:  python -m mujoco.viewer --mjcf=scene.xml   (or python ../../common_parts/MuJoCo_asset/view.py scene.xml, which also runs the drill switch/clutch and the bolt holes) -->
+  <include file="roadster.xml"/>
   <asset>
-    <model name="drill" file="drill.xml"/>
+    <model name="drill" file="../../common_parts/MuJoCo_asset/drill.xml"/>
     <texture type="skybox" builtin="gradient" rgb1="0.80 0.86 0.92" rgb2="0.35 0.42 0.50" width="512" height="3072"/>
     <texture name="grid" type="2d" builtin="checker" rgb1="0.80 0.80 0.80" rgb2="0.72 0.72 0.72" width="512" height="512"/>
     <material name="floor" texture="grid" texrepeat="10 10" reflectance="0.1"/>

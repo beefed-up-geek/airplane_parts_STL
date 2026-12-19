@@ -2,7 +2,7 @@
  "units": "m",
  "screw_lead_m_per_rad": 0.000716197243913529,
  "pitch_mm": 4.5,
- "frame": "car frame: +X front, +Y left, +Z up, origin on the ground under the middle post",
+ "frame": "roadster frame: +X front, +Y left, +Z up, origin on the ground under the middle post",
  "masses_kg": {
   "chassis": 0.183,
   "body": 0.141,
@@ -15,7 +15,7 @@
  "wheels": {
   "wheel_rl": {
    "joint": "wheel_rl_axle",
-   "axle_point_car_frame_m": [
+   "axle_point_m": [
     -0.03178,
     0.0344,
     0.03009
@@ -24,7 +24,7 @@
   },
   "wheel_rr": {
    "joint": "wheel_rr_axle",
-   "axle_point_car_frame_m": [
+   "axle_point_m": [
     -0.03178,
     -0.0344,
     0.03009
@@ -33,7 +33,7 @@
   },
   "wheel_fl": {
    "joint": "wheel_fl_axle",
-   "axle_point_car_frame_m": [
+   "axle_point_m": [
     0.11029,
     0.0344,
     0.03009
@@ -42,7 +42,7 @@
   },
   "wheel_fr": {
    "joint": "wheel_fr_axle",
-   "axle_point_car_frame_m": [
+   "axle_point_m": [
     0.11029,
     -0.0344,
     0.03009
@@ -113,17 +113,17 @@
    "post": "rear",
    "s_engage_m": 0.01435,
    "turns_after_engagement": 3.19,
-   "head_axis_car_frame": [
+   "head_axis_roadster_frame": [
     0.0,
     0.0,
     1.0
    ],
-   "bearing_point_car_frame_m": [
+   "bearing_point_roadster_frame_m": [
     -0.060995,
     2e-06,
     0.05184
    ],
-   "thread_z_car_frame_m": [
+   "thread_z_roadster_frame_m": [
     0.03389,
     0.03839
    ],
@@ -142,17 +142,17 @@
    "post": "middle",
    "s_engage_m": 0.02184,
    "turns_after_engagement": 4.85,
-   "head_axis_car_frame": [
+   "head_axis_roadster_frame": [
     0.0,
     0.0,
     1.0
    ],
-   "bearing_point_car_frame_m": [
+   "bearing_point_roadster_frame_m": [
     0.0,
     0.0,
     0.056
    ],
-   "thread_z_car_frame_m": [
+   "thread_z_roadster_frame_m": [
     0.04554,
     0.05004
    ],
@@ -171,17 +171,17 @@
    "post": "front",
    "s_engage_m": 0.01681,
    "turns_after_engagement": 3.74,
-   "head_axis_car_frame": [
+   "head_axis_roadster_frame": [
     0.0,
     0.0,
     1.0
    ],
-   "bearing_point_car_frame_m": [
+   "bearing_point_roadster_frame_m": [
     0.069721,
     2e-06,
     0.05659
    ],
-   "thread_z_car_frame_m": [
+   "thread_z_roadster_frame_m": [
     0.0411,
     0.0456
    ],

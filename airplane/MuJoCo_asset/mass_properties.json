@@ -48,15 +48,5 @@
    "mass_g": 5,
    "com_rule": "uniform material: volume centroid"
   }
- },
- "drill": {
-  "mass_g": 188,
-  "com_rule": "start (top) of the trigger = trigger pivot",
-  "com_mm": [
-   -138.0,
-   0.0,
-   -39.0
-  ],
-  "note": "includes the foam pads, chuck and trigger"
  }
 }

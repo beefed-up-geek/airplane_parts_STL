@@ -1,0 +1,14 @@
+{
+ "source": "measured by the owner on the real parts (mass on a scale, centre of mass by balancing)",
+ "frame": "airplane frame, mm: +X nose, +Y left, +Z up, origin on the upper-wing bolt axis at nose-axis height; drill frame, mm: origin at the bit tip, +X along the bit, -Z towards the handle",
+ "drill": {
+  "mass_g": 188,
+  "com_rule": "start (top) of the trigger = trigger pivot",
+  "com_mm": [
+   -138.0,
+   0.0,
+   -39.0
+  ],
+  "note": "includes the foam pads, chuck and trigger"
+ }
+}

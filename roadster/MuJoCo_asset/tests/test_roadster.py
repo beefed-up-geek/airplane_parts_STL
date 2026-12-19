@@ -1,4 +1,4 @@
-"""Sports-car asset test: everything starts loose on the floor; assemble with three bolts and the drill; flip, shake,
+"""Roadster asset test: everything starts loose on the floor; assemble with three bolts and the drill; flip, shake,
 roll, drop.
 
   0. the chassis (on its four wheels), the body shell, the seat, the trunk lid and three bolts lie apart on the floor.
@@ -18,7 +18,7 @@ Pass: parts separate before assembly; every bolt is captured, threads in and sea
 < 5 deg and creep < 0.1 mm; parts stay within 2 mm / 2 deg of their assembled pose (and settle back within 1 mm); the car
 rolls without slipping on its four wheels and coasts; no MuJoCo warnings.
 
-usage: python test_car.py [--video]     -> results/car.json (+ videos/car.mp4)
+usage: python test_roadster.py [--video]     -> results/roadster.json (+ videos/roadster.mp4)
 """
 import os, sys, json, time
 import numpy as np, mujoco
@@ -26,8 +26,9 @@ from scipy.spatial.transform import Rotation as Rot, Slerp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
-from car_lib import Sockets, Hand, rel_pose, INFO
+COMMON = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "common_parts", "MuJoCo_asset")
+sys.path.insert(0, ROOT); sys.path.insert(0, COMMON); sys.path.insert(0, os.path.join(COMMON, "tests"))
+from roadster_lib import Sockets, Hand, rel_pose, INFO
 from drill_lib import DrillController
 
 VIDEO = "--video" in sys.argv
@@ -40,12 +41,12 @@ DRILL_HOME = [0.40, 0.02, 0.05]
 
 
 def build():
-    spec = mujoco.MjSpec.from_file(os.path.join(ROOT, "car.xml"))
+    spec = mujoco.MjSpec.from_file(os.path.join(ROOT, "roadster.xml"))
     spec.visual.global_.offwidth, spec.visual.global_.offheight = 1280, 720
     wb = spec.worldbody
     wb.add_geom(name="floor", type=mujoco.mjtGeom.mjGEOM_PLANE, size=[3, 3, 0.1], rgba=[0.74, 0.72, 0.68, 1], friction=[0.6, 0.01, 0.0005])
     wb.add_light(pos=[0.6, -0.8, 1.4], dir=[-0.4, 0.6, -1], diffuse=[0.6, 0.6, 0.6], castshadow=True)
-    dspec = mujoco.MjSpec.from_file(os.path.join(ROOT, "drill.xml"))
+    dspec = mujoco.MjSpec.from_file(os.path.join(COMMON, "drill.xml"))
     fr = wb.add_frame(pos=DRILL_HOME, quat=[0.5, 0.5, 0.5, 0.5])
     fr.attach_body(dspec.body("drill"), "drill/", "")
     wb.add_body(name="drill_hand", mocap=True, pos=DRILL_HOME, quat=[0.5, 0.5, 0.5, 0.5])
@@ -80,7 +81,7 @@ P_UP = np.array([0.0, 0.0, 0.36])
 T = [0.0]; log = []; state = {"phase": "", "caption": ""}; baseline = {}; trigger = [False]
 if VIDEO:
     from render_util import VideoWriter, Overlay, CamRig
-    frames = VideoWriter(os.path.join(HERE, "videos", "car.mp4"), fps=30)
+    frames = VideoWriter(os.path.join(HERE, "videos", "roadster.mp4"), fps=30)
     renderer = mujoco.Renderer(m, 720, 1280); cam = CamRig(lookat=[0.08, 0, 0.04], distance=1.0, azimuth=140, elevation=-30); ov = Overlay()
 
 def minjerk(s):
@@ -377,7 +378,7 @@ checks = {"parts_not_attached_before_assembly": lp["sockets_empty"] and all(v < 
           "no_warnings": warn == 0}
 summary["checks"] = checks; summary["pass"] = bool(all(checks.values()))
 os.makedirs(os.path.join(HERE, "results"), exist_ok=True)
-json.dump(summary, open(os.path.join(HERE, "results", "car.json"), "w"), indent=1)
+json.dump(summary, open(os.path.join(HERE, "results", "roadster.json"), "w"), indent=1)
 print(json.dumps(summary, indent=1))
 if VIDEO:
     frames.close()

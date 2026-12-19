@@ -151,7 +151,7 @@
  "sim": {
   "timestep_s": 0.001,
   "sim_time_s": 77.52,
-  "wall_time_s": 154.0,
+  "wall_time_s": 150.7,
   "warnings": 0,
   "mujoco": "4.1.0"
  },

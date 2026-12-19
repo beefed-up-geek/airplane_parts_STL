@@ -25,7 +25,8 @@ from scipy.spatial.transform import Rotation as Rot, Slerp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, ROOT); sys.path.insert(0, HERE)
+COMMON = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "common_parts", "MuJoCo_asset")
+sys.path.insert(0, ROOT); sys.path.insert(0, COMMON); sys.path.insert(0, os.path.join(COMMON, "tests"))
 from airplane_lib import Sockets, Hand, rel_pose, INFO
 from drill_lib import DrillController
 
@@ -44,7 +45,7 @@ def build():
     wb.add_geom(name="table", type=mujoco.mjtGeom.mjGEOM_BOX, size=[0.5, 0.45, 0.02], pos=[0.05, 0, -0.02],
                 rgba=[0.62, 0.5, 0.38, 1], friction=[0.6, 0.01, 0.0005])
     wb.add_light(pos=[0.6, -0.8, 1.4], dir=[-0.4, 0.6, -1], diffuse=[0.6, 0.6, 0.6], castshadow=True)
-    dspec = mujoco.MjSpec.from_file(os.path.join(ROOT, "drill.xml"))
+    dspec = mujoco.MjSpec.from_file(os.path.join(COMMON, "drill.xml"))
     fr = wb.add_frame(pos=[0.36, 0.22, 0.05], quat=[0.5, 0.5, 0.5, 0.5])
     fr.attach_body(dspec.body("drill"), "drill/", "")
     wb.add_body(name="drill_hand", mocap=True, pos=[0.36, 0.22, 0.05], quat=[0.5, 0.5, 0.5, 0.5])

@@ -1,9 +1,9 @@
 <mujoco model="biplane_and_drill_scene">
   <!-- Example scene: the biplane parts and three bolts lying apart (airplane.xml) and the drill (drill.xml) on the floor.
-       Load with:  python -m mujoco.viewer --mjcf=scene.xml   (or python view.py, which also runs the drill switch/clutch and the bolt holes) -->
+       Load with:  python -m mujoco.viewer --mjcf=scene.xml   (or python ../../common_parts/MuJoCo_asset/view.py scene.xml, which also runs the drill switch/clutch and the bolt holes) -->
   <include file="airplane.xml"/>
   <asset>
-    <model name="drill" file="drill.xml"/>
+    <model name="drill" file="../../common_parts/MuJoCo_asset/drill.xml"/>
     <texture type="skybox" builtin="gradient" rgb1="0.80 0.86 0.92" rgb2="0.35 0.42 0.50" width="512" height="3072"/>
     <texture name="grid" type="2d" builtin="checker" rgb1="0.80 0.80 0.80" rgb2="0.72 0.72 0.72" width="512" height="512"/>
     <material name="floor" texture="grid" texrepeat="10 10" reflectance="0.1"/>
